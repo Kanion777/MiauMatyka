@@ -208,8 +208,24 @@ header #home.header-miau:active{transform:scale(.97)}
 .journey-track button.journey-stop:active{transform:scale(.93)}
 .journey-track button.journey-stop:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
 @media(max-width:480px){header #home.header-miau{flex-basis:68px;width:68px}.header-miau img{border-radius:16px}}
+
+/* 0.9.14 — the original mascot becomes a character on the task card. */
+body.task-view header #home.header-miau{display:none}
+.task-view header{min-height:44px;margin-bottom:12px}
+.task-card .miau-note.miau-integrated{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,30%,146px);align-items:end;gap:8px;min-height:128px;padding:0;margin:6px 0 12px}
+.task-card .miau-integrated .miau-copy{grid-column:1;grid-row:1;align-self:center;gap:5px}
+.task-card .miau-integrated .miau-copy strong{padding-left:6px}
+.task-card .miau-integrated .miau-copy>span{border-radius:17px 4px 17px 17px;padding:10px 12px}
+.task-card .miau-integrated .miau-copy>span::before{left:auto;right:-6px;border-left:0;border-right:7px solid transparent}
+.task-card .miau-integrated .miau-avatar{grid-column:2;grid-row:1;position:relative;align-self:end;width:100%;height:auto;aspect-ratio:220/209;margin:0;flex:none;border:0;border-radius:0;transform-origin:50% 100%;z-index:2;filter:drop-shadow(0 3px 3px #39285d18)}
+.task-card .miau-integrated .miau-avatar img.miau-mini{width:100%;height:100%;aspect-ratio:220/209;object-fit:fill;border:0;border-radius:0;box-shadow:none;background:transparent;clip-path:polygon(0.00% 100.00%,1.36% 94.26%,2.27% 89.47%,7.73% 86.12%,10.91% 80.86%,12.73% 75.60%,14.55% 71.29%,13.64% 66.99%,14.55% 63.16%,17.27% 59.81%,21.82% 57.89%,22.73% 53.11%,21.36% 49.28%,19.09% 43.54%,17.73% 37.80%,14.09% 33.01%,10.45% 27.75%,8.18% 22.01%,8.18% 18.66%,11.36% 16.75%,15.91% 16.27%,21.82% 17.70%,26.82% 20.10%,30.91% 15.79%,35.45% 12.92%,38.18% 11.48%,39.09% 4.31%,40.91% 0.48%,42.73% 0.48%,45.45% 3.35%,48.18% 7.18%,50.91% 11.96%,52.73% 14.35%,58.18% 15.79%,63.18% 18.66%,66.82% 23.44%,69.09% 28.23%,70.00% 34.93%,69.09% 39.71%,66.82% 44.50%,65.45% 47.85%,66.36% 53.59%,68.64% 56.94%,72.73% 58.85%,75.45% 62.20%,77.27% 56.94%,79.55% 51.67%,78.18% 48.33%,78.64% 44.02%,80.45% 40.19%,83.64% 37.80%,87.27% 37.32%,91.36% 38.28%,94.09% 40.19%,95.91% 43.54%,96.36% 47.37%,95.00% 52.15%,94.09% 55.98%,94.09% 61.72%,94.55% 67.94%,93.18% 74.16%,90.91% 79.43%,87.73% 84.69%,84.09% 89.95%,80.91% 94.74%,77.73% 100.00%)}
+.task-card .miau-integrated .miau-cutout-motion{border:0!important;border-radius:0!important;background:transparent;box-shadow:none;object-fit:fill!important}
+.task-card .miau-integrated.miau-arriving .miau-avatar{animation:miauCharacterEntrance 1.05s cubic-bezier(.22,.75,.24,1) both}
+@keyframes miauCharacterEntrance{0%{transform:translateY(4px) scale(.9);opacity:.5}24%,43%{transform:translateY(-3px) scale(1.09);opacity:1}85%{transform:translateY(0) scale(1.015);opacity:1}100%{transform:none;opacity:1}}
+@media(max-width:365px){.task-card .miau-note.miau-integrated{grid-template-columns:minmax(0,1fr) 96px;gap:5px}.task-card .miau-integrated .miau-copy>span{padding:9px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.task-card .miau-integrated.miau-arriving .miau-avatar{animation:none!important;opacity:1;transform:none}}
 </style></head>
-<body><main><header><div><div class="tag">Matematyczna akademia</div><h1><a id="brandHome" href="./" aria-label="MiauMatyka – strona główna">MiauMatyka ✦</a></h1></div><button class="header-miau" id="home" type="button" aria-label="Miau — wróć do strony głównej"><img id="headerMiau" src="miau-v2.webp" width="220" height="208" alt=""></button></header><section class="panel hero"><button id="miauTap" class="miau-tap" type="button" aria-label="Przybij łapkę z Miau"><img id="cat" class="cat" src="miau-v2.webp" width="220" height="208" alt="Miau, kotek w fioletowej bluzie i słuchawkach"></button><div><div class="tag">Miau • Twój przewodnik</div><p id="speech" aria-live="polite">Hej! Odkrywajmy matematykę razem. Nie musisz się spieszyć — liczy się zrozumienie!</p></div></section><section id="screen"></section><footer>Bez konta, reklam i trackerów. Postępy pozostają w tej przeglądarce. Wersja 0.9.13.</footer></main>
+<body><main><header><div><div class="tag">Matematyczna akademia</div><h1><a id="brandHome" href="./" aria-label="MiauMatyka – strona główna">MiauMatyka ✦</a></h1></div><button class="header-miau" id="home" type="button" aria-label="Miau — wróć do strony głównej"><img id="headerMiau" src="miau-v2.webp" width="220" height="208" alt=""></button></header><section class="panel hero"><button id="miauTap" class="miau-tap" type="button" aria-label="Przybij łapkę z Miau"><img id="cat" class="cat" src="miau-v2.webp" width="220" height="208" alt="Miau, kotek w fioletowej bluzie i słuchawkach"></button><div><div class="tag">Miau • Twój przewodnik</div><p id="speech" aria-live="polite">Hej! Odkrywajmy matematykę razem. Nie musisz się spieszyć — liczy się zrozumienie!</p></div></section><section id="screen"></section><footer>Bez konta, reklam i trackerów. Postępy pozostają w tej przeglądarce. Wersja 0.9.14.</footer></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), screen=$("screen"), key="miaumatyka-v1";
@@ -249,6 +265,8 @@ function miauPose(motion,t){
  if(motion==="think")return {head:.15*env,paw:0,blink};
  return {head:0,paw:0,blink,ear:motion==="idle"?.34*Math.sin(5*Math.PI*t)*env:0};
 }
+const MIAU_OUTLINE=[[0,209],[3,197],[5,187],[17,180],[24,169],[28,158],[32,149],[30,140],[32,132],[38,125],[48,121],[50,111],[47,103],[42,91],[39,79],[31,69],[23,58],[18,46],[18,39],[25,35],[35,34],[48,37],[59,42],[68,33],[78,27],[84,24],[86,9],[90,1],[94,1],[100,7],[106,15],[112,25],[116,30],[128,33],[139,39],[147,49],[152,59],[154,73],[152,83],[147,93],[144,100],[146,112],[151,119],[160,123],[166,130],[170,119],[175,108],[172,101],[173,92],[177,84],[184,79],[192,78],[201,80],[207,84],[211,91],[212,99],[209,109],[207,117],[207,129],[208,142],[205,155],[200,166],[193,177],[185,188],[178,198],[171,209]];
+function traceMiau(ctx){ctx.beginPath();for(let i=0;i<MIAU_OUTLINE.length;i++){const [x,y]=MIAU_OUTLINE[i];if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath()}
 function paintMiau(source,target,fields,pose){
  const w=MIAU_W,h=MIAU_H;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
@@ -257,8 +275,10 @@ function paintMiau(source,target,fields,pose){
   const sy=Math.max(0,Math.min(h-1,y+fields[i+1]*pose.head+fields[i+3]*pose.paw+fields[i+5]*pose.blink+fields[i+7]*(pose.ear||0)));
   const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy;
   const a=(iy*w+ix)*4,b=(iy*w+Math.min(w-1,ix+1))*4,c=(Math.min(h-1,iy+1)*w+ix)*4,d=(Math.min(h-1,iy+1)*w+Math.min(w-1,ix+1))*4;
-  for(let n=0;n<3;n++)target[j+n]=(source[a+n]*(1-fx)+source[b+n]*fx)*(1-fy)+(source[c+n]*(1-fx)+source[d+n]*fx)*fy;
-  target[j+3]=255;
+  const wa=(1-fx)*(1-fy),wb=fx*(1-fy),wc=(1-fx)*fy,wd=fx*fy;
+  const aa=source[a+3]*wa,ab=source[b+3]*wb,ac=source[c+3]*wc,ad=source[d+3]*wd,alpha=aa+ab+ac+ad;
+  for(let n=0;n<3;n++)target[j+n]=alpha?(source[a+n]*aa+source[b+n]*ab+source[c+n]*ac+source[d+n]*ad)/alpha:0;
+  target[j+3]=alpha;
  }
 }
 function animateMiau(el,motion){
@@ -275,11 +295,11 @@ function animateMiau(el,motion){
  let layer,ctx,source,out;
  try{
   layer=document.createElement("canvas");layer.width=MIAU_W;layer.height=MIAU_H;ctx=layer.getContext("2d",{willReadFrequently:true});if(!ctx){fallback();return}
-  ctx.drawImage(el,0,0,MIAU_W,MIAU_H);source=ctx.getImageData(0,0,MIAU_W,MIAU_H).data;out=ctx.createImageData(MIAU_W,MIAU_H);
+  if(el.classList.contains("miau-cutout")){ctx.save();traceMiau(ctx);ctx.clip();ctx.drawImage(el,0,0,MIAU_W,MIAU_H);ctx.restore()}else ctx.drawImage(el,0,0,MIAU_W,MIAU_H);source=ctx.getImageData(0,0,MIAU_W,MIAU_H).data;out=ctx.createImageData(MIAU_W,MIAU_H);
   miauFields||=makeMiauFields();
  }catch(e){fallback();return}
  const parent=el.parentElement,oldOpacity=el.style.opacity,style=window.getComputedStyle(el);
- layer.className="miau-motion-canvas";layer.setAttribute("aria-hidden","true");
+ layer.className="miau-motion-canvas"+(el.classList.contains("miau-cutout")?" miau-cutout-motion":"");layer.setAttribute("aria-hidden","true");
  Object.assign(layer.style,{left:el.offsetLeft+"px",top:el.offsetTop+"px",width:el.offsetWidth+"px",height:el.offsetHeight+"px",borderRadius:style.borderRadius,border:style.border,objectFit:style.objectFit,objectPosition:style.objectPosition});
  parent.append(layer);el.style.opacity="0";
  let raf=0,start=null,last=-Infinity,stopped=false;
@@ -298,7 +318,7 @@ function scheduleMiauBlink(){
  if(typeof window.setTimeout!=="function")return;
  if(miauIdleTimer!==null)window.clearTimeout(miauIdleTimer);
  if(miauReduced())return;
- miauIdleTimer=window.setTimeout(()=>{const cat=document.body.classList.contains("home-view")?$("cat"):$("headerMiau");if(cat&&!document.hidden&&!miauRuns.has(cat)&&cat.offsetWidth)animateMiau(cat,"idle");scheduleMiauBlink()},r(4500,7500));
+ miauIdleTimer=window.setTimeout(()=>{const cat=document.body.classList.contains("home-view")?$("cat"):document.body.classList.contains("task-view")?screen.querySelector(".miau-cutout"):$("headerMiau");if(cat&&!document.hidden&&!miauRuns.has(cat)&&cat.offsetWidth)animateMiau(cat,"idle");scheduleMiauBlink()},r(4500,7500));
 }
 
 function say(s,m=""){ $("speech").textContent=s;$("cat").setAttribute("class","cat "+m); }
@@ -384,7 +404,10 @@ let historyCards=[],cardIndex=-1,solved=false;
 
 const miauMessages={"0":["Rozgrzej łapki! Czas na matematyczny debiut! 🐾🎤","Mikrofon gotowy, łapki gotowe. Zaczynamy! 🎤😺","Miau, czas na pierwszy hit tej lekcji! 🎶✨","Nawet największa gwiazda zaczyna od próby. 💜⭐"],"1":["Pierwszy hit zaliczony! Miau jest Twoim największym fanem. 🎉😻","Jedno zadanie za nami. Mój ogon już łapie rytm! 🎵🐾","Pierwszy krok choreografii gotowy. Lecimy dalej! 💃✨","Miau! Pierwsza matematyczna nuta trafiona. 🎶😺"],"2":["Te rachunki mają lepszy rytm niż mój ulubiony K-pop! 🎧🎶","Dwa hity za nami! Rozgrzewka łapek działa. 🐾💪","Miau robi fan chant: da-sz ra-dę! 📣💜","Jeszcze trzy zadania i finał. Koci zespół kibicuje! 🐱✨"],"3":["Dwa zadania do finału! Moje łapki już tańczą choreografię! 💃🎵","Trzy hity na koncie! Mój ogon tańczy w rytm. 🎶😸","Finał już blisko. Miau szykuje lightstick! 💜✨","Jeszcze dwa zadania. Kocia ekipa trzyma łapki! 🐾🤞"],"4":["Ostatnie zadanie! Czas na wielki finał! 🎤⭐","Jeszcze jeden hit! Miau szykuje konfetti. 🎉🐱","Ostatni krok choreografii. Dasz radę! 💃💜","Jedno zadanie do bisu. Kocie łapki gotowe do braw! 👏🐾"],"5":["Standing ovation! Nawet mój ogon bije brawo! 👏😻","Pięć na pięć! Miau robi zwycięski taniec. 🏆💃","Wielki finał! Koci fandom szaleje! 🎊🎶","Konfetti dla Ciebie, chrupki dla Miau! Lekcja gotowa. 🎉🐟"],"wrong":["Spokojnie! Nawet idole K-popu muszą ćwiczyć przed koncertem. 💜🎤","Ups! Moja łapka też czasem trafia w zły klawisz. 🙈🐾","Każdy kotek ma dziewięć żyć, a Ty masz kolejną próbę! 🐱💪","To tylko próba, nie koncert. Spróbuj jeszcze raz! 🎶🤍","Miau też czasem gubi rytm. Znajdźmy go razem! 🎧🐾","Koci fandom nie znika po jednej pomyłce. Kibicuję Ci! 🫶😺"],"next":["Jeden koncert za nami! Czas na kolejny hit? 🎤✨","Matematyczna gwiazda w trasie koncertowej! ⭐🎶","Nie chowaj jeszcze łapek! Kolejna misja czeka! 🐾😸","Miau ma już playlistę na następną lekcję! 🎧💜","Koci fandom prosi o bis! Może następna lekcja? 👏🎵"],"all":["Wszystkie sześć lekcji! Miau ogłasza wielką trasę koncertową! 🏆🎤","Cała akademia zaliczona! Mój ogon tańczy z radości. 🎊😻"],"practice":["Miau jest Twoim największym fanem. Ćwiczymy! 💜🐱","Łapki w rytm, głowa do liczenia! 🐾🎶","Czas na matematyczny hit! 🎤✨"],"practiceDone":["Miau! Kolejny hit zaliczony. 🎉😸","Koci fandom bije brawo! 👏💜","Dobra robota! Mój ogon tańczy. 💃🐾"]};
 function pickMiau(kind,previous=""){const pool=miauMessages[kind]||miauMessages.practice;const choices=pool.filter(x=>x!==previous);return choices[r(0,choices.length-1)]||pool[0]}
-function miauBubble(){return '<div class="miau-note"><span class="miau-avatar"><img class="miau-mini" src="miau-v2.webp" width="220" height="208" alt=""></span><div class="miau-copy"><strong>Miau</strong><span id="miauNoteText" aria-live="polite"></span></div></div>'}
+function miauBubble(){
+ const taskView=document.body.classList.contains("task-view");
+ return '<div class="miau-note'+(taskView?' miau-integrated':'')+'"><span class="miau-avatar"><img class="miau-mini'+(taskView?' miau-cutout':'')+'" src="miau-v2.webp" width="220" height="209" alt="'+(taskView?'Miau, koci przewodnik':'')+'"></span><div class="miau-copy"><strong>Miau</strong><span id="miauNoteText" aria-live="polite"></span></div></div>'
+}
 function presentMiau(el,message,motion="greet"){
  if(!el||el.textContent===message)return false;
  el.textContent=message;
