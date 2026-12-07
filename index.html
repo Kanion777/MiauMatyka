@@ -194,8 +194,22 @@ img.miau-think{animation:miauThink 1.15s ease-in-out 1;transform-origin:50% 80%}
 @media(min-width:700px){.miau-note .miau-avatar{flex-basis:46px;width:46px;height:46px}.lesson-summary .miau-avatar{flex-basis:60px;width:60px;height:60px}}
 @media(max-width:480px){.miau-note .miau-avatar{flex-basis:36px;width:36px;height:36px}.lesson-summary .miau-avatar{flex-basis:60px;width:60px;height:60px}}
 @media(prefers-reduced-motion:reduce){.miau-note.miau-arriving .miau-avatar,.miau-note.miau-arriving .miau-copy{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* 0.9.13 — clickable paw navigation and a living header mascot */
+#brandHome,#brandHome:link,#brandHome:visited,#brandHome:hover,#brandHome:active,#brandHome:focus{color:inherit;text-decoration:none!important}
+#brandHome:focus-visible{outline:2px solid #8657c9;outline-offset:5px;border-radius:4px}
+header #home.header-miau{position:relative;display:block;flex:0 0 84px;width:84px;min-height:0;padding:0;border:0;border-radius:19px;background:transparent;box-shadow:none;line-height:0;overflow:visible}
+body.home-view header #home.header-miau{display:none}
+.header-miau img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:19px;border:2px solid #fff;box-shadow:0 4px 12px #50378f24}
+header #home.header-miau:hover{filter:none}
+header #home.header-miau:active{transform:scale(.97)}
+.journey-track button.journey-stop{padding:0;min-height:44px;width:100%;box-shadow:none;line-height:0;cursor:pointer;transition:transform .15s ease}
+.journey-track button.journey-stop:hover{filter:none;transform:translateY(-2px)}
+.journey-track button.journey-stop:active{transform:scale(.93)}
+.journey-track button.journey-stop:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+@media(max-width:480px){header #home.header-miau{flex-basis:68px;width:68px}.header-miau img{border-radius:16px}}
 </style></head>
-<body><main><header><div><div class="tag">Matematyczna akademia</div><h1><a id="brandHome" href="./" aria-label="MiauMatyka – strona główna">MiauMatyka ✦</a></h1></div><button class="secondary" id="home">Menu</button></header><section class="panel hero"><button id="miauTap" class="miau-tap" type="button" aria-label="Przybij łapkę z Miau"><img id="cat" class="cat" src="miau-v2.webp" width="220" height="208" alt="Miau, kotek w fioletowej bluzie i słuchawkach"></button><div><div class="tag">Miau • Twój przewodnik</div><p id="speech" aria-live="polite">Hej! Odkrywajmy matematykę razem. Nie musisz się spieszyć — liczy się zrozumienie!</p></div></section><section id="screen"></section><footer>Bez konta, reklam i trackerów. Postępy pozostają w tej przeglądarce. Wersja 0.9.12.</footer></main>
+<body><main><header><div><div class="tag">Matematyczna akademia</div><h1><a id="brandHome" href="./" aria-label="MiauMatyka – strona główna">MiauMatyka ✦</a></h1></div><button class="header-miau" id="home" type="button" aria-label="Miau — wróć do strony głównej"><img id="headerMiau" src="miau-v2.webp" width="220" height="208" alt=""></button></header><section class="panel hero"><button id="miauTap" class="miau-tap" type="button" aria-label="Przybij łapkę z Miau"><img id="cat" class="cat" src="miau-v2.webp" width="220" height="208" alt="Miau, kotek w fioletowej bluzie i słuchawkach"></button><div><div class="tag">Miau • Twój przewodnik</div><p id="speech" aria-live="polite">Hej! Odkrywajmy matematykę razem. Nie musisz się spieszyć — liczy się zrozumienie!</p></div></section><section id="screen"></section><footer>Bez konta, reklam i trackerów. Postępy pozostają w tej przeglądarce. Wersja 0.9.13.</footer></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), screen=$("screen"), key="miaumatyka-v1";
@@ -209,13 +223,15 @@ const MIAU_W=220,MIAU_H=209;
 function miauReduced(){return typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches}
 function miauWeight(x,y,cx,cy,rx,ry){const d=((x-cx)/rx)**2+((y-cy)/ry)**2;return d>=1?0:(1-d)**2}
 function makeMiauFields(){
- const fields=new Float32Array(MIAU_W*MIAU_H*6);
+ const fields=new Float32Array(MIAU_W*MIAU_H*8);
  const eyes=[[86,94,-.35,15,12],[118,67,-.72,13,12]];
  for(let y=0;y<MIAU_H;y++)for(let x=0;x<MIAU_W;x++){
-  const i=(y*MIAU_W+x)*6,edge=Math.min(1,x/7,(MIAU_W-1-x)/7,y/7,(MIAU_H-1-y)/7);
+  const i=(y*MIAU_W+x)*8,edge=Math.min(1,x/7,(MIAU_W-1-x)/7,y/7,(MIAU_H-1-y)/7);
   const h=miauWeight(x,y,95,72,89,101)*edge,p=miauWeight(x,y,192,103,34,48)*edge;
   fields[i]=(y-125)*h;fields[i+1]=-(x-100)*h;
   fields[i+2]=(y-142)*p;fields[i+3]=-(x-190)*p;
+  const earL=miauWeight(x,y,35,43,26,27)*edge,earR=miauWeight(x,y,96,18,24,29)*edge;
+  fields[i+6]=(y-65)*earL-(y-43)*earR;fields[i+7]=-(x-54)*earL+(x-103)*earR;
   for(const [cx,cy,a,rx,ry] of eyes){
    const co=Math.cos(a),si=Math.sin(a),dx=x-cx,dy=y-cy,u=dx*co+dy*si,v=-dx*si+dy*co;
    const w=miauWeight(u,v,0,0,rx,ry),d=(v<0?-1:1)*w*4.8;
@@ -227,18 +243,18 @@ function makeMiauFields(){
 function miauPose(motion,t){
  t=Math.max(0,Math.min(1,t));
  const env=Math.sin(Math.PI*t),pulse=(c,w)=>Math.max(0,1-Math.abs(t-c)/w)**1.5;
- const blink=motion==="blink"?pulse(.5,.46):Math.max(pulse(.28,.11),motion==="celebrate"?pulse(.72,.1):0);
+ const blink=motion==="idle"?pulse(.38,.17):motion==="blink"?pulse(.5,.46):Math.max(pulse(.28,.11),motion==="celebrate"?pulse(.72,.1):0);
  if(motion==="greet")return {head:.065*Math.sin(t*2*Math.PI)*env,paw:.29*Math.sin(t*5*Math.PI)*env,blink};
  if(motion==="celebrate")return {head:.12*Math.sin(t*4*Math.PI)*env,paw:.31*Math.sin(t*6*Math.PI)*env,blink};
  if(motion==="think")return {head:.15*env,paw:0,blink};
- return {head:0,paw:0,blink};
+ return {head:0,paw:0,blink,ear:motion==="idle"?.34*Math.sin(5*Math.PI*t)*env:0};
 }
 function paintMiau(source,target,fields,pose){
  const w=MIAU_W,h=MIAU_H;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const k=y*w+x,i=k*6,j=k*4;
-  const sx=Math.max(0,Math.min(w-1,x+fields[i]*pose.head+fields[i+2]*pose.paw+fields[i+4]*pose.blink));
-  const sy=Math.max(0,Math.min(h-1,y+fields[i+1]*pose.head+fields[i+3]*pose.paw+fields[i+5]*pose.blink));
+  const k=y*w+x,i=k*8,j=k*4;
+  const sx=Math.max(0,Math.min(w-1,x+fields[i]*pose.head+fields[i+2]*pose.paw+fields[i+4]*pose.blink+fields[i+6]*(pose.ear||0)));
+  const sy=Math.max(0,Math.min(h-1,y+fields[i+1]*pose.head+fields[i+3]*pose.paw+fields[i+5]*pose.blink+fields[i+7]*(pose.ear||0)));
   const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy;
   const a=(iy*w+ix)*4,b=(iy*w+Math.min(w-1,ix+1))*4,c=(Math.min(h-1,iy+1)*w+ix)*4,d=(Math.min(h-1,iy+1)*w+Math.min(w-1,ix+1))*4;
   for(let n=0;n<3;n++)target[j+n]=(source[a+n]*(1-fx)+source[b+n]*fx)*(1-fy)+(source[c+n]*(1-fx)+source[d+n]*fx)*fy;
@@ -250,7 +266,7 @@ function animateMiau(el,motion){
  const previous=miauRuns.get(el);if(previous)previous();
  el.classList.remove("miau-greet","miau-celebrate","miau-think");
  if(miauReduced())return;
- const fallback=()=>{if(motion!=="blink"){void el.offsetWidth;el.classList.add("miau-"+motion)}};
+ const fallback=()=>{if(motion!=="blink"&&motion!=="idle"){void el.offsetWidth;el.classList.add("miau-"+motion)}};
  if(typeof window.requestAnimationFrame!=="function"||typeof window.getComputedStyle!=="function"||!el.parentElement||!el.complete||!el.naturalWidth){
   if(el.parentElement&&!el.complete&&typeof el.addEventListener==="function"){const load=()=>{if(el.isConnected&&el.offsetWidth)animateMiau(el,motion)};el.addEventListener("load",load,{once:true});miauRuns.set(el,()=>el.removeEventListener("load",load))}
   fallback();return;
@@ -267,7 +283,7 @@ function animateMiau(el,motion){
  Object.assign(layer.style,{left:el.offsetLeft+"px",top:el.offsetTop+"px",width:el.offsetWidth+"px",height:el.offsetHeight+"px",borderRadius:style.borderRadius,border:style.border,objectFit:style.objectFit,objectPosition:style.objectPosition});
  parent.append(layer);el.style.opacity="0";
  let raf=0,start=null,last=-Infinity,stopped=false;
- const duration=motion==="blink"?340:motion==="think"?1250:motion==="celebrate"?1750:1900;
+ const duration=motion==="idle"?1050:motion==="blink"?340:motion==="think"?1250:motion==="celebrate"?1750:1900;
  const stop=()=>{if(stopped)return;stopped=true;window.cancelAnimationFrame(raf);layer.remove();el.style.opacity=oldOpacity;miauRuns.delete(el)};
  miauRuns.set(el,stop);
  function tick(now){
@@ -282,7 +298,7 @@ function scheduleMiauBlink(){
  if(typeof window.setTimeout!=="function")return;
  if(miauIdleTimer!==null)window.clearTimeout(miauIdleTimer);
  if(miauReduced())return;
- miauIdleTimer=window.setTimeout(()=>{if(document.body.classList.contains("home-view")){const cat=$("cat");if(!document.hidden&&!miauRuns.has(cat))animateMiau(cat,"blink");scheduleMiauBlink()}},r(6500,10000));
+ miauIdleTimer=window.setTimeout(()=>{const cat=document.body.classList.contains("home-view")?$("cat"):$("headerMiau");if(cat&&!document.hidden&&!miauRuns.has(cat)&&cat.offsetWidth)animateMiau(cat,"idle");scheduleMiauBlink()},r(4500,7500));
 }
 
 function say(s,m=""){ $("speech").textContent=s;$("cat").setAttribute("class","cat "+m); }
@@ -339,15 +355,15 @@ let previousHomeCheer="";
 function journeyPaw(n,i){
  const done=n>=LESSON_GOAL,pct=Math.max(0,Math.min(1,n/LESSON_GOAL)),clip="pawProgress"+i;
  const shape='<ellipse cx="9.5" cy="21" rx="6.8" ry="9.5" transform="rotate(-27 9.5 21)"/><ellipse cx="23" cy="11.5" rx="7.5" ry="10" transform="rotate(-10 23 11.5)"/><ellipse cx="41" cy="11.5" rx="7.5" ry="10" transform="rotate(10 41 11.5)"/><ellipse cx="54.5" cy="21" rx="6.8" ry="9.5" transform="rotate(27 54.5 21)"/><path d="M32 25C23 25 21 32 15 38C8 45 12 54 21 55C26 56 29 53 32 53C35 53 38 56 43 55C52 54 56 45 49 38C43 32 41 25 32 25Z"/>';
- return '<div class="journey-stop l'+i+(done?' stage-done':n>0?' stage-started':'')+'" aria-hidden="true"><svg class="journey-paw" viewBox="0 0 64 58" focusable="false"><defs><clipPath id="'+clip+'"><rect x="0" y="0" width="'+(64*pct)+'" height="58"/></clipPath></defs><g class="paw-base">'+shape+'</g><g class="paw-fill" clip-path="url(#'+clip+')">'+shape+'</g><text class="paw-label" x="32" y="43" text-anchor="middle" dominant-baseline="middle">'+(done?'✓':i+1)+'</text></svg></div>';
+ return '<button type="button" id="pawLesson'+i+'" class="journey-stop l'+i+(done?' stage-done':n>0?' stage-started':'')+'" aria-label="Lekcja '+(i+1)+', '+n+' z '+LESSON_GOAL+' zadań. '+(done?'Powtórz':n?'Kontynuuj':'Zacznij')+'" title="Otwórz lekcję '+(i+1)+'"><svg class="journey-paw" viewBox="0 0 64 58" focusable="false"><defs><clipPath id="'+clip+'"><rect x="0" y="0" width="'+(64*pct)+'" height="58"/></clipPath></defs><g class="paw-base">'+shape+'</g><g class="paw-fill" clip-path="url(#'+clip+')">'+shape+'</g><text class="paw-label" x="32" y="43" text-anchor="middle" dominant-baseline="middle">'+(done?'✓':i+1)+'</text></svg></button>';
 }
 function homeProgressMarkup(){
  const counts=lessons.map((_,i)=>lessonCount(i)),total=counts.filter(n=>n>=LESSON_GOAL).length,solvedCount=counts.reduce((a,b)=>a+b,0),percent=Math.round(total/lessons.length*100);
  const pool=homeCheers[total],choices=pool.filter(x=>x!==previousHomeCheer);previousHomeCheer=choices[r(0,choices.length-1)]||pool[0];
- return '<section class="home-progress progress-stage"><div class="home-progress-top"><div><div class="journey-tag">TWOJA MATEMATYCZNA TRASA</div><h2>Twój postęp</h2></div><div class="journey-score"><strong>'+total+'<small>/'+lessons.length+'</small></strong><span>lekcji</span></div></div><div class="journey-meter" role="progressbar" aria-label="Ukończone lekcje" aria-valuemin="0" aria-valuemax="6" aria-valuenow="'+total+'"><div class="journey-track">'+counts.map(journeyPaw).join("")+'</div></div><div class="journey-detail"><span>'+solvedCount+' / '+(LESSON_GOAL*lessons.length)+' zadań do zaliczenia lekcji</span><strong>'+percent+'% lekcji</strong></div><div class="journey-cheer"><img src="miau-v2.webp" alt="" width="44" height="44"><div><strong>Miau</strong><p>'+previousHomeCheer+'</p></div></div></section>';
+ return '<section class="home-progress progress-stage"><div class="home-progress-top"><div><div class="journey-tag">TWOJA MATEMATYCZNA TRASA</div><h2>Twój postęp</h2></div><div class="journey-score"><strong>'+total+'<small>/'+lessons.length+'</small></strong><span>lekcji</span></div></div><div class="journey-meter" role="group" aria-label="Wybierz lekcję. Ukończono '+total+' z 6"><div class="journey-track">'+counts.map(journeyPaw).join("")+'</div></div><div class="journey-detail"><span>'+solvedCount+' / '+(LESSON_GOAL*lessons.length)+' zadań do zaliczenia lekcji</span><strong>'+percent+'% lekcji</strong></div><div class="journey-cheer"><img src="miau-v2.webp" alt="" width="44" height="44"><div><strong>Miau</strong><p>'+previousHomeCheer+'</p></div></div></section>';
 }
 function home(){document.body.classList.remove("task-view");document.body.classList.add("home-view");historyCards=[];cardIndex=-1;say("Hej! Poćwiczymy dziś razem? 🎧🐾");animateMiau($("cat"),"greet");scheduleMiauBlink();screen.innerHTML=homeProgressMarkup()+'<div class="section-title"><h2>Wybierz lekcję</h2><span>6 tematów</span></div><div class="lesson-grid" id="tiles"></div><div class="section-title"><h2>Trening</h2></div><div class="quick-modes" id="modes"></div><div class="home-links" id="homeLinks"></div>';
-lessons.forEach((l,i)=>{const a=lessonLooks[i],m=lessonCount(i),done=m>=LESSON_GOAL;let b=btn("",()=>openLesson(i));b.className="tile lesson-card l"+i+(done?" lesson-done":m>0?" lesson-started":"");b.innerHTML='<div class="lesson-card-top"><div class="tag">Lekcja '+(i+1)+'</div><span class="lesson-status">'+(done?"✓ Zaliczone":m>0?"W trakcie":"Nowa")+'</span></div>'+lessonIllustration(i)+'<strong>'+a.title+'</strong><div class="lesson-mini-progress" aria-hidden="true">'+Array.from({length:LESSON_GOAL},(_,n)=>'<i class="'+(n<m?"done":"")+'"></i>').join("")+'</div><div class="lesson-bottom"><small>'+m+'/'+LESSON_GOAL+' zadań</small><span class="lesson-cta">'+(done?"Powtórz":m>0?"Kontynuuj":"Zacznij")+' <span aria-hidden="true">→</span></span></div>'; $("tiles").append(b)});
+lessons.forEach((l,i)=>{$("pawLesson"+i).onclick=()=>openLesson(i);const a=lessonLooks[i],m=lessonCount(i),done=m>=LESSON_GOAL;let b=btn("",()=>openLesson(i));b.className="tile lesson-card l"+i+(done?" lesson-done":m>0?" lesson-started":"");b.innerHTML='<div class="lesson-card-top"><div class="tag">Lekcja '+(i+1)+'</div><span class="lesson-status">'+(done?"✓ Zaliczone":m>0?"W trakcie":"Nowa")+'</span></div>'+lessonIllustration(i)+'<strong>'+a.title+'</strong><div class="lesson-mini-progress" aria-hidden="true">'+Array.from({length:LESSON_GOAL},(_,n)=>'<i class="'+(n<m?"done":"")+'"></i>').join("")+'</div><div class="lesson-bottom"><small>'+m+'/'+LESSON_GOAL+' zadań</small><span class="lesson-cta">'+(done?"Powtórz":m>0?"Kontynuuj":"Zacznij")+' <span aria-hidden="true">→</span></span></div>'; $("tiles").append(b)});
 [["↻","Trening mieszany",()=>startMixed(false)],["↔","O ile czy ile razy?",startComparison],["✦","Powtórz trudniejsze",()=>startMixed(true)]].forEach(([icon,label,fn])=>{const b=btn("",fn);b.innerHTML='<span class="quick-icon" aria-hidden="true">'+icon+'</span><strong>'+label+'</strong>';$( "modes").append(b)});
 $("homeLinks").append(btn("Moje postępy",()=>dashboard(false),true),btn("Statystyki",()=>dashboard(true),true));window.scrollTo(0,0)}
 
