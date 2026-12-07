@@ -253,8 +253,33 @@ body.task-view header #home.header-miau{display:none}
 .help-sheet .sheet-content>.actions button{min-height:48px;padding:10px 12px;font-size:15px}
 @media(max-width:365px){.sheet-stage{font-size:9px;gap:3px}.sheet-miau-row{grid-template-columns:minmax(0,1fr) 68px}.help-sheet .sheet-message{padding:10px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.help-sheet[open]{animation:none!important}}
+
+/* 0.9.16 — consistent left-to-right chat layout and living portraits */
+.task-card .miau-note.miau-integrated{grid-template-columns:clamp(104px,30%,146px) minmax(0,1fr)}
+.task-card .miau-integrated .miau-avatar{grid-column:1}
+.task-card .miau-integrated .miau-copy{grid-column:2}
+.task-card .miau-integrated .miau-copy>span{border-radius:4px 17px 17px 17px}
+.task-card .miau-integrated .miau-copy>span::before{left:-6px;right:auto;border-right:0;border-left:7px solid transparent}
+.sheet-miau-row{grid-template-columns:clamp(68px,23%,112px) minmax(0,1fr)}
+.sheet-mascot{grid-column:1;grid-row:1}
+.sheet-chat{grid-column:2;grid-row:1}
+.help-sheet .sheet-message{border-radius:4px 16px 16px 16px}
+.help-sheet .sheet-message::after{left:-5px;right:auto;border-right:0;border-left:7px solid transparent}
+.journey-miau{position:relative;display:block;flex:none;width:42px;height:42px;margin-top:13px;border-radius:50%}
+.journey-miau img{display:block;width:100%;height:100%;margin:0;object-fit:cover}
+.lesson-art-wrap{display:flex;align-items:center;justify-content:center;width:100%;height:88px;margin:0 auto 7px;container-type:size}
+.lesson-art-inner{position:relative;display:block;flex:none;width:min(100cqw,227.2727cqh);aspect-ratio:200/88}
+.lesson-card .lesson-art-inner .lesson-art{width:100%;height:100%;margin:0;display:block}
+.lesson-miau{position:absolute;display:block;left:60.5%;top:11.364%;width:34%;aspect-ratio:1;border:1.5px solid #ffffffb8;border-radius:50%;box-sizing:border-box;box-shadow:0 2px 6px #0002}
+.lesson-miau-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.lesson-miau .miau-motion-canvas,.journey-miau .miau-motion-canvas{border-radius:50%}
+.miau-avatar,.sheet-mascot,.journey-miau{cursor:pointer}
+@media(min-width:700px){.lesson-art-wrap{height:104px}.journey-miau{width:46px;height:46px}}
+@media(max-width:480px){.lesson-art-wrap{height:68px}.journey-miau{width:36px;height:36px}}
+@media(max-width:365px){.task-card .miau-note.miau-integrated{grid-template-columns:96px minmax(0,1fr)}.sheet-miau-row{grid-template-columns:68px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lesson-miau-img,.journey-miau img{animation:none!important;transform:none!important}}
 </style></head>
-<body><main><header><div><div class="tag">Matematyczna akademia</div><h1><a id="brandHome" href="./" aria-label="MiauMatyka – strona główna">MiauMatyka ✦</a></h1></div><button class="header-miau" id="home" type="button" aria-label="Miau — wróć do strony głównej"><img id="headerMiau" src="miau-v2.webp" width="220" height="208" alt=""></button></header><section class="panel hero"><button id="miauTap" class="miau-tap" type="button" aria-label="Przybij łapkę z Miau"><img id="cat" class="cat" src="miau-v2.webp" width="220" height="208" alt="Miau, kotek w fioletowej bluzie i słuchawkach"></button><div><div class="tag">Miau • Twój przewodnik</div><p id="speech" aria-live="polite">Hej! Odkrywajmy matematykę razem. Nie musisz się spieszyć — liczy się zrozumienie!</p></div></section><section id="screen"></section><footer>Bez konta, reklam i trackerów. Postępy pozostają w tej przeglądarce. Wersja 0.9.15.</footer></main>
+<body><main><header><div><div class="tag">Matematyczna akademia</div><h1><a id="brandHome" href="./" aria-label="MiauMatyka – strona główna">MiauMatyka ✦</a></h1></div><button class="header-miau" id="home" type="button" aria-label="Miau — wróć do strony głównej"><img id="headerMiau" src="miau-v2.webp" width="220" height="208" alt=""></button></header><section class="panel hero"><button id="miauTap" class="miau-tap" type="button" aria-label="Przybij łapkę z Miau"><img id="cat" class="cat" src="miau-v2.webp" width="220" height="208" alt="Miau, kotek w fioletowej bluzie i słuchawkach"></button><div><div class="tag">Miau • Twój przewodnik</div><p id="speech" aria-live="polite">Hej! Odkrywajmy matematykę razem. Nie musisz się spieszyć — liczy się zrozumienie!</p></div></section><section id="screen"></section><footer>Bez konta, reklam i trackerów. Postępy pozostają w tej przeglądarce. Wersja 0.9.16.</footer></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), screen=$("screen"), key="miaumatyka-v1";
@@ -336,18 +361,35 @@ function animateMiau(el,motion){
  const stop=()=>{if(stopped)return;stopped=true;window.cancelAnimationFrame(raf);layer.remove();el.style.opacity=oldOpacity;miauRuns.delete(el)};
  miauRuns.set(el,stop);
  function tick(now){
-  if(stopped)return;if(!el.isConnected||!el.offsetWidth||document.hidden||miauReduced()){stop();return}
+  if(stopped)return;if(document.hidden||miauReduced()||!miauVisible(el,document.querySelector("dialog.help-sheet[open]"))){stop();return}
   if(start===null)start=now;const t=(now-start)/duration;if(t>=1){stop();return}
   if(now-last>=40){paintMiau(source,out.data,miauFields,miauPose(motion,t));ctx.putImageData(out,0,0);last=now}
   raf=window.requestAnimationFrame(tick);
  }
  raf=window.requestAnimationFrame(tick);
 }
+const miauLastIdle=new WeakMap();
+const miauSelector="#cat,#headerMiau,.miau-mini,.help-miau,.journey-miau img,.lesson-miau-img";
+function miauVisible(el,dialog=null){
+ if(!el||!el.isConnected||!el.offsetWidth||!el.complete||!el.naturalWidth)return false;
+ if(dialog&&!dialog.contains(el))return false;
+ const b=el.getBoundingClientRect();
+ return b.width>0&&b.height>0&&b.bottom>0&&b.right>0&&b.top<window.innerHeight&&b.left<window.innerWidth;
+}
+function chooseIdleMiau(images,dialog=null){
+ return Array.from(images).filter(el=>miauVisible(el,dialog)&&!miauRuns.has(el)).sort((a,b)=>(miauLastIdle.get(a)||0)-(miauLastIdle.get(b)||0))[0];
+}
 function scheduleMiauBlink(){
  if(typeof window.setTimeout!=="function")return;
  if(miauIdleTimer!==null)window.clearTimeout(miauIdleTimer);
- if(miauReduced())return;
- miauIdleTimer=window.setTimeout(()=>{const cat=document.body.classList.contains("home-view")?$("cat"):document.body.classList.contains("task-view")?screen.querySelector(".miau-cutout"):$("headerMiau");if(cat&&!document.hidden&&!miauRuns.has(cat)&&cat.offsetWidth)animateMiau(cat,"idle");scheduleMiauBlink()},r(4500,7500));
+ miauIdleTimer=window.setTimeout(()=>{
+  if(!document.hidden&&!miauReduced()){
+   const dialog=document.querySelector("dialog.help-sheet[open]");
+   const cat=chooseIdleMiau(document.querySelectorAll(miauSelector),dialog);
+   if(cat){miauLastIdle.set(cat,Date.now());animateMiau(cat,"idle")}
+  }
+  scheduleMiauBlink();
+ },r(1700,2400));
 }
 
 function say(s,m=""){ $("speech").textContent=s;$("cat").setAttribute("class","cat "+m); }
@@ -397,7 +439,7 @@ const lessonLooks=[
  {title:"Ile razy więcej lub mniej",art:'<g fill="#fff" stroke="#bca0ed"><rect x="6" y="16" width="30" height="25" rx="6"/><rect x="40" y="16" width="30" height="25" rx="6"/><rect x="74" y="16" width="30" height="25" rx="6"/></g><g fill="#8d65d1"><rect x="11" y="21" width="20" height="15" rx="4"/><rect x="45" y="21" width="20" height="15" rx="4"/><rect x="79" y="21" width="20" height="15" rx="4"/><rect x="6" y="51" width="30" height="25" rx="6"/></g><text x="70" y="69" font-size="17" font-weight="800" fill="#6336ab">3 ×</text>',cat:"#faf5ff",ear:"#c2a3f4",accent:"#6336ab"},
  {title:"Zadania tekstowe",art:'<path d="M9 15h83q7 0 7 7v29q0 7-7 7H33L20 69V58H9q-5 0-5-7V22q0-7 5-7Z" fill="#fff8f4" stroke="#e9b29b" stroke-width="1.5"/><path d="M16 28h55M16 38h45M16 48h32" stroke="#c27a5c" stroke-width="3" stroke-linecap="round"/><text x="83" y="47" text-anchor="middle" font-size="26" font-weight="850" fill="#a34724">?</text>',cat:"#fff5ee",ear:"#efb294",accent:"#a34724"}
 ];
-function lessonIllustration(i){const a=lessonLooks[i];return '<svg class="lesson-art" viewBox="0 0 200 88" aria-hidden="true" focusable="false"><rect x="1" y="3" width="111" height="82" rx="14" fill="#ffffff" opacity=".94"/>'+a.art+'<circle cx="155" cy="44" r="37" fill="#ffffff" opacity=".8"/><defs><clipPath id="miauClip'+i+'"><circle cx="155" cy="44" r="34"/></clipPath></defs><image href="miau-v2.webp" x="121" y="10" width="68" height="68" preserveAspectRatio="xMidYMid slice" clip-path="url(#miauClip'+i+')"/><circle cx="155" cy="44" r="34" fill="none" stroke="'+a.accent+'" stroke-width="1.5" opacity=".7"/></svg>'}
+function lessonIllustration(i){const a=lessonLooks[i];return '<span class="lesson-art-wrap" aria-hidden="true"><span class="lesson-art-inner"><svg class="lesson-art" viewBox="0 0 200 88" focusable="false"><rect x="1" y="3" width="111" height="82" rx="14" fill="#ffffff" opacity=".94"/>'+a.art+'</svg><span class="lesson-miau"><img class="lesson-miau-img" src="miau-v2.webp" width="220" height="209" alt="" draggable="false"></span></span></span>'}
 
 const homeCheers=[["Każda gwiazda ma swój debiut. Zaczynamy pierwszy hit! 🎤🐾","Miau szykuje mikrofon! Wybierz lekcję i zaczynamy. 🎧✨"],["Pierwszy hit na playliście! Mój ogon już tańczy. 🎶😺","Jedna lekcja za nami. Koci fandom bije brawo! 👏💜"],["Dwa hity gotowe! Miau robi taniec radości. 💃🐾","Dwie lekcje zaliczone! Nasz koci zespół nabiera rytmu. 🎵😸"],["Połowa trasy koncertowej! Miau macha lightstickiem! 💜🎤","Trzy z sześciu! Mój ogon tańczy półmetkową choreografię. 🪩🐱"],["Cztery hity! Jeszcze dwa i wielki finał. 🎶⭐","Koci fandom szaleje! Zostały tylko dwie lekcje. 🙌🐾"],["Ostatnia lekcja do finału! Miau szykuje konfetti. 🎉🐱","Pięć hitów na koncie. Czas na wielki bis! ✨🎤"],["Cała trasa zaliczona! Miau robi taniec zwycięstwa! 🏆🎊","Sześć na sześć! Nawet mój ogon bije brawo! 👏😻"]];
 let previousHomeCheer="";
@@ -409,7 +451,7 @@ function journeyPaw(n,i){
 function homeProgressMarkup(){
  const counts=lessons.map((_,i)=>lessonCount(i)),total=counts.filter(n=>n>=LESSON_GOAL).length,solvedCount=counts.reduce((a,b)=>a+b,0),percent=Math.round(total/lessons.length*100);
  const pool=homeCheers[total],choices=pool.filter(x=>x!==previousHomeCheer);previousHomeCheer=choices[r(0,choices.length-1)]||pool[0];
- return '<section class="home-progress progress-stage"><div class="home-progress-top"><div><div class="journey-tag">TWOJA MATEMATYCZNA TRASA</div><h2>Twój postęp</h2></div><div class="journey-score"><strong>'+total+'<small>/'+lessons.length+'</small></strong><span>lekcji</span></div></div><div class="journey-meter" role="group" aria-label="Wybierz lekcję. Ukończono '+total+' z 6"><div class="journey-track">'+counts.map(journeyPaw).join("")+'</div></div><div class="journey-detail"><span>'+solvedCount+' / '+(LESSON_GOAL*lessons.length)+' zadań do zaliczenia lekcji</span><strong>'+percent+'% lekcji</strong></div><div class="journey-cheer"><img src="miau-v2.webp" alt="" width="44" height="44"><div><strong>Miau</strong><p>'+previousHomeCheer+'</p></div></div></section>';
+ return '<section class="home-progress progress-stage"><div class="home-progress-top"><div><div class="journey-tag">TWOJA MATEMATYCZNA TRASA</div><h2>Twój postęp</h2></div><div class="journey-score"><strong>'+total+'<small>/'+lessons.length+'</small></strong><span>lekcji</span></div></div><div class="journey-meter" role="group" aria-label="Wybierz lekcję. Ukończono '+total+' z 6"><div class="journey-track">'+counts.map(journeyPaw).join("")+'</div></div><div class="journey-detail"><span>'+solvedCount+' / '+(LESSON_GOAL*lessons.length)+' zadań do zaliczenia lekcji</span><strong>'+percent+'% lekcji</strong></div><div class="journey-cheer"><span class="journey-miau"><img src="miau-v2.webp" alt="" width="44" height="44"></span><div><strong>Miau</strong><p>'+previousHomeCheer+'</p></div></div></section>';
 }
 function home(){document.body.classList.remove("task-view");document.body.classList.add("home-view");historyCards=[];cardIndex=-1;say("Hej! Poćwiczymy dziś razem? 🎧🐾");animateMiau($("cat"),"greet");scheduleMiauBlink();screen.innerHTML=homeProgressMarkup()+'<div class="section-title"><h2>Wybierz lekcję</h2><span>6 tematów</span></div><div class="lesson-grid" id="tiles"></div><div class="section-title"><h2>Trening</h2></div><div class="quick-modes" id="modes"></div><div class="home-links" id="homeLinks"></div>';
 lessons.forEach((l,i)=>{$("pawLesson"+i).onclick=()=>openLesson(i);const a=lessonLooks[i],m=lessonCount(i),done=m>=LESSON_GOAL;let b=btn("",()=>openLesson(i));b.className="tile lesson-card l"+i+(done?" lesson-done":m>0?" lesson-started":"");b.innerHTML='<div class="lesson-card-top"><div class="tag">Lekcja '+(i+1)+'</div><span class="lesson-status">'+(done?"✓ Zaliczone":m>0?"W trakcie":"Nowa")+'</span></div>'+lessonIllustration(i)+'<strong>'+a.title+'</strong><div class="lesson-mini-progress" aria-hidden="true">'+Array.from({length:LESSON_GOAL},(_,n)=>'<i class="'+(n<m?"done":"")+'"></i>').join("")+'</div><div class="lesson-bottom"><small>'+m+'/'+LESSON_GOAL+' zadań</small><span class="lesson-cta">'+(done?"Powtórz":m>0?"Kontynuuj":"Zacznij")+' <span aria-hidden="true">→</span></span></div>'; $("tiles").append(b)});
@@ -529,5 +571,7 @@ function visualLab(t){
 function feedback(t,dismiss=true){const f=$("feedback");f.classList.remove("hide");f.replaceChildren();const msg=document.createElement("span");msg.textContent=t;f.append(msg);if(dismiss){const close=btn("Zamknij",()=>{f.classList.add("hide");$("number")?.focus({preventScroll:true})},true);close.classList.add("feedback-close");f.append(close)}}
 function chooseOp(op){if(op!==task.op){assisted=true;feedback(task.hint+"\nWróć do pytania i wybierz inne działanie.");say("Dobrze, że próbujesz. Sprawdźmy, czego szukamy.","think");return}$("ops").querySelectorAll("button").forEach(b=>b.disabled=true);$("answer").innerHTML='<p>Teraz oblicz wynik.</p><form id="form"><label for="number">Twój wynik</label><br><input id="number" type="number" step="1" required inputmode="numeric"><div class="actions"><button>Sprawdź rozumowanie</button></div></form>';$("form").onsubmit=e=>{e.preventDefault();check()};if(phase===2){feedback(task.hint);say("To właściwe działanie. Teraz spróbuj policzyć.")}else say("Dobre działanie! Teraz oblicz wynik.")}
 function check(){if(solved)return;let v=$("number").value;if(v==="")return;if(Number(v)!==task.ans){record(current,false,false);assisted=true;showMiau("wrong",true);feedback("Jeszcze nie. "+task.hint+"\nSpróbuj ponownie lub poproś Miau o pomoc.");say("Spróbuj ponownie.","think");$("number").focus({preventScroll:true});$("number").select();return}record(current,true,!assisted);if(lessonComplete(current)){progressData[current]={...(progressData[current]||{}),completed:true};save();}solved=true;finishCard();stashTask();say("Miau! Świetnie!","happy")}
-$("miauTap").addEventListener("click",greetMiau);$("home").onclick=home;$("brandHome").addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();home();window.scrollTo(0,0)});home();if("serviceWorker" in navigator && location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
+$("miauTap").addEventListener("click",greetMiau);
+document.addEventListener("click",e=>{const el=e.target.closest?.(".miau-avatar,.sheet-mascot,.journey-miau");if(el){const img=el.querySelector("img");if(img&&!miauReduced())animateMiau(img,"greet")}});
+$("home").onclick=home;$("brandHome").addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();home();window.scrollTo(0,0)});home();if("serviceWorker" in navigator && location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script></body></html>
