@@ -1,3 +1,9 @@
-// Public web SDK configuration from Firebase Console; never put Admin SDK keys here.
-// Replace null with the web app configuration object after creating the project.
-export const firebaseConfig = null;
+// Public Firebase web configuration. No Analytics or Admin SDK credentials.
+export const firebaseConfig = {
+  "apiKey": "AIzaSyB8yVEOXX_GTMyqn1so-IZp1wdtzK5CiuI",
+  "authDomain": "miaumatyka.firebaseapp.com",
+  "projectId": "miaumatyka",
+  "storageBucket": "miaumatyka.firebasestorage.app",
+  "messagingSenderId": "273480223324",
+  "appId": "1:273480223324:web:a2d45f6174b91251a17499"
+};
