@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed() { return request.auth != null; }
+  function own(uid) { return signed() && request.auth.uid == uid; }
+  function verified() { return signed() && request.auth.token.email_verified == true; }
+  function admin() { return verified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true; }
+  function validNick() { return request.resource.data.nick is string && request.resource.data.nick.size() >= 1 && request.resource.data.nick.size() <= 32; }
+  match /admins/{uid} {
+   allow get: if own(uid);
+   allow list, create, update, delete: if false;
+  }
+  match /profiles/{uid} {
+   allow get: if own(uid) || admin();
+   allow list: if admin();
+   allow create: if own(uid) && request.resource.data.keys().hasOnly(['nick','email','status','createdAt']) && validNick() && request.resource.data.email == request.auth.token.email && request.resource.data.status == 'pending' && request.resource.data.createdAt == request.time;
+   allow update: if (own(uid) && verified() && resource.data.status == 'approved' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nick']) && validNick()) || (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && request.resource.data.status in ['pending','approved','blocked']);
+   allow delete: if false;
+  }
+
+  function approved(uid) {
+   return own(uid) && verified() &&
+     get(/databases/$(database)/documents/profiles/$(uid)).data.status == 'approved';
+  }
+  function validSession() {
+   let d = request.resource.data;
+   return d.keys().hasAll(['rev','days','topics','paws','tests','updatedAt'])
+     && d.keys().hasOnly(['rev','days','topics','paws','tests','updatedAt'])
+     && d.rev is int && d.rev > 0 && d.rev <= 1000000
+     && d.days is map && d.days.size() <= 370
+     && d.topics is map && d.topics.size() <= 200
+     && d.paws is map && d.paws.size() <= 200
+     && d.tests is list && d.tests.size() <= 200
+     && d.updatedAt == request.time;
+  }
+  match /profiles/{uid}/learningSessions/{sessionId} {
+   allow get, list: if approved(uid) || admin();
+   allow create: if approved(uid) && validSession();
+   allow update: if approved(uid) && validSession() && request.resource.data.rev > resource.data.rev;
+   allow delete: if false;
+  }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
