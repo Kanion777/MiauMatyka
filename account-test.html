@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7754cb"><title>MiauMatyka — test kont</title><link rel="icon" type="image/webp" sizes="192x192" href="miau-launch-v21-192.webp"><link rel="preload" as="image" href="miau-launch-v21-512.webp" media="(display-mode: standalone)"><link rel="apple-touch-icon" href="miau-photo-v20-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MiauMatyka"><style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,sans-serif;background:linear-gradient(135deg,#f8eeff,#eae5ff 55%,#ffe9f3);color:#292043;min-height:100vh}main{max-width:850px;margin:auto;padding:24px 16px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(28px,5vw,44px);margin:0;color:#58339b}h2{line-height:1.2}p{margin:10px 0}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:16px;background:#6945b5;color:white;padding:13px 19px;font-weight:700;min-height:48px}button:hover{filter:brightness(.93)}button:focus-visible,input:focus-visible{outline:3px solid #bd3794;outline-offset:3px}button.secondary{background:#eee4ff;color:#4e287e}button.tile{background:white;color:#352650;text-align:left;padding:20px;box-shadow:0 5px 20px #593a9912;border:1px solid #e7d8ff}button.tile strong{display:block;font-size:20px}button.tile small{display:block;margin-top:8px;font-weight:500;color:#625578}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.panel{background:#fff;border:1px solid #e9dafa;border-radius:24px;padding:22px;margin:18px 0;box-shadow:0 8px 30px #593a9910}.hero{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#fff,#f5eaff)}.cat{width:120px;flex:none;transition:transform .3s}.cat.happy{transform:rotate(-8deg) scale(1.08)}.cat.think{transform:rotate(7deg)}.tag{font-size:13px;color:#6945b5;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.steps{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.step{padding:6px 11px;border-radius:24px;background:#eee8fa;font-size:13px}.step.active{background:#6945b5;color:white}.equation{font-size:clamp(22px,5vw,34px);font-weight:750;color:#59339c;margin:18px 0;white-space:pre-line}.feedback{border-left:4px solid #a887e6;padding:10px 14px;background:#f8f2ff;border-radius:8px;white-space:pre-line}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}input{width:100%;max-width:260px;border:2px solid #c5a9ed;border-radius:12px;padding:12px;background:#fff;color:#292043}progress{width:100%;height:12px;accent-color:#7754cb}footer{font-size:13px;color:#625578;margin-top:20px}.hide{display:none}@media(max-width:480px){.cat{width:84px}.panel{padding:16px}.hero{gap:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.lab{padding:16px;margin:18px 0;background:#faf3ff;border:1px solid #dfc9fa;border-radius:18px}.lab h3{margin:0;color:#58339b}.lab-grid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.lab-grid button{background:#eee4ff;color:#45266f;flex:1 1 90px}.lab-track{background:#eee4ff;border-radius:8px;height:24px;margin:5px 0 12px;overflow:hidden}.lab-fill{height:100%;background:#9369d5}.lab-chip{padding:6px;background:#e9dcff;border-radius:8px;display:inline-block}.lab button:disabled{opacity:.5}.lab-places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.lab-places div{text-align:center;background:#eee4ff;border-radius:8px;padding:6px 2px}.lab-places small{display:block;font-size:10px}.lab-places strong{font-size:24px}.star-bank{background:#fff;border:2px dashed #c5a9ed;border-radius:14px;padding:12px;margin:10px 0}.star-pieces{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;color:#ad7100;font-size:19px;line-height:1.2}.star-bank .star-pieces{justify-content:flex-start}.star-bowls{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin:12px 0}.star-bowl{background:#fff!important;color:#45266f!important;border:2px solid #e3d4fa!important;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:108px}.star-bowl.star-ready{border-color:#9664d8!important;background:#f4eaff!important}.star-bowl:disabled{opacity:1!important}.star-tray{width:100%;min-height:38px;background:#efe4ff;border-radius:0 0 22px 22px;padding:6px}.star-bowl small{font-size:13px}.group-card{background:white;border:1px solid #dfc9fa;border-radius:12px;padding:9px;text-align:center;min-width:0}.group-items{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:26px;color:#9563ca}.group-card small{display:block}.feedback-close{display:block;margin-top:8px;min-height:40px;padding:6px 12px}.step.active{outline:2px solid #6945b5;outline-offset:2px}.lab summary{cursor:pointer;padding:8px 0}@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.star-bowls{grid-template-columns:repeat(2,minmax(0,1fr))}.actions button{flex:1 1 auto}} 
+.task-view main{padding-top:14px}.task-view .hero{display:none}.task-view .task-card{max-width:620px;margin:16px auto;padding:clamp(16px,4vw,28px);touch-action:pan-y;overflow-wrap:anywhere}.task-card h2{font-size:clamp(16px,3vw,20px);margin:6px 0 0;color:#625578}.task-card .equation{margin:22px 0;font-size:clamp(24px,5vw,36px)}.task-card .tag{letter-spacing:.025em}.task-card form label{font-weight:700}.task-card input{max-width:none;min-height:60px;font-size:26px;margin:6px 0 0;text-align:center}.task-card .actions{margin-top:12px;display:grid;grid-template-columns:1fr;gap:8px}.task-card button{min-height:52px;width:100%}.task-card .feedback{margin:12px 0;line-height:1.45}.task-card .feedback-close{min-height:40px;width:auto}.task-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;border-top:1px solid #eee4fa;padding-top:10px}.task-nav small{color:#625578;text-align:right}.task-nav button{width:auto;min-height:44px;padding:8px 12px}.task-nav button:disabled{opacity:.45;cursor:default}.help-sheet{position:fixed;inset:auto 0 0;width:min(100%,640px);max-width:100%;max-height:88dvh;margin:0 auto;border:1px solid #e9dafa;border-radius:24px 24px 0 0;padding:0;background:#fff;color:#292043;overflow:auto;overscroll-behavior:contain;box-shadow:0 -10px 40px #29204335}.help-sheet[open]{animation:sheet-in .2s ease-out}.help-sheet::backdrop{background:#29204370}.sheet-head{position:sticky;top:0;background:#fff;z-index:1;padding:12px 18px;border-bottom:1px solid #eee4fa;touch-action:none}.sheet-handle{display:block;width:40px;height:5px;border-radius:4px;background:#c5a9ed;margin:0 auto 10px}.sheet-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.sheet-title h2{margin:0;font-size:21px}.sheet-title button{min-height:44px;padding:8px 13px}.sheet-content{padding:16px 18px max(20px,env(safe-area-inset-bottom))}.sheet-message{white-space:pre-line;background:#f8f2ff;border-radius:14px;padding:14px;margin:0 0 12px}.sheet-content>.actions button{flex:1 1 100%}.sheet-content .lab{margin:12px 0;padding:12px}.sheet-content .lab .equation{font-size:clamp(18px,4vw,25px)}.sheet-content .lab-grid button{min-height:48px}.sheet-content .lab-fill{animation:fill-in .35s ease-out;transform-origin:left}.group-items span{animation:dot-in .25s ease-out both}.group-items span:nth-child(2n){animation-delay:.06s}.group-items span:nth-child(3n){animation-delay:.12s}.lab-places{grid-template-columns:repeat(5,minmax(0,1fr))}.lab-places small{overflow-wrap:anywhere}@keyframes sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}@keyframes fill-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes dot-in{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}@media(max-width:480px){.task-view main{padding:12px 12px 32px}.task-view h1{font-size:27px}.task-view header .tag{display:none}.task-card .equation{margin:18px 0}.help-sheet{max-height:92dvh}.sheet-content .star-bowls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){.help-sheet[open],.lab-fill,.group-items span{animation:none!important}}
+h1 a{color:inherit;text-decoration:none;display:inline-block}h1 a:focus-visible{outline:3px solid #bd3794;outline-offset:4px;border-radius:5px}h1 a:hover{text-decoration:underline;text-underline-offset:4px}
+/* 0.9.1: finite lessons and cumulative progress */
+:root{color-scheme:light;--ink:#272342;--muted:#665d7a;--primary:#6845c6}
+body{background:radial-gradient(ellipse at 95% 0%,#e0dbff 0,transparent 38%),radial-gradient(ellipse at 0% 40%,#ffe8ef 0,transparent 42%),#f7f6fc;color:var(--ink)}
+main{max-width:880px;padding:24px 18px 44px}
+header{margin-bottom:20px}header h1{font-weight:850;letter-spacing:-.055em;color:#352456}header .tag{font-size:10px;letter-spacing:.13em;color:#67578b}
+button{background:var(--primary);border-radius:15px;box-shadow:none}button.secondary{background:#eee9fb;color:#493280}button:disabled{cursor:default}
+body.home-view header #home{display:none}
+body.home-view .hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#302257,#6245b0 75%,#8657c9);color:#fff;border:0;border-radius:26px;padding:20px 24px;min-height:145px;margin:0 0 16px;box-shadow:0 12px 30px #4e398c28;flex-direction:row-reverse;justify-content:space-between}
+.home-view .hero:before{content:"";position:absolute;right:-50px;top:-85px;width:230px;height:230px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff0b;pointer-events:none}
+.home-view .hero>div,.home-view .hero .cat{position:relative;z-index:1}.home-view .hero .tag{color:#e6d9ff;font-size:11px}.home-view .hero p{font-size:clamp(20px,4vw,27px);font-weight:800;line-height:1.25;max-width:360px;letter-spacing:-.025em;margin:8px 0}.home-view .hero .cat{width:125px;filter:drop-shadow(0 6px 6px #24194040)}
+.home-progress{background:white;border:1px solid #eee9f5;border-radius:19px;padding:14px 17px;margin-bottom:24px;box-shadow:0 4px 18px #3a245808}
+.home-progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.home-progress-top strong{font-size:15px}.home-progress-top span{font-size:13px;font-weight:700;color:#5d478a}.home-progress progress{display:block;height:8px}
+.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 0 12px}.section-title h2{margin:0;font-size:23px;letter-spacing:-.04em}.section-title span{font-size:12px;color:var(--muted)}
+#tiles.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+button.tile.lesson-card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;overflow:hidden;isolation:isolate;min-width:0;min-height:190px;padding:16px;border:1px solid var(--edge);border-radius:22px;background:var(--paper);color:#272342;box-shadow:0 5px 16px #39285d0a;text-align:left;transition:transform .16s ease,box-shadow .16s ease}
+button.tile.lesson-card:hover{filter:none;transform:translateY(-2px);box-shadow:0 9px 20px #39285d18}button.tile.lesson-card:active{transform:scale(.985)}
+.lesson-card .tag{color:var(--accent);font-size:10px;letter-spacing:.08em}.lesson-card strong{font-size:clamp(15px,2.4vw,21px);line-height:1.2;letter-spacing:-.025em;max-width:100%;margin:5px 0 8px;overflow-wrap:break-word}
+.lesson-art{width:100%;height:88px;display:block;margin:0 auto 7px;overflow:visible}.lesson-card .lesson-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}.lesson-card .lesson-bottom small{margin:0;color:#544963;font-size:11px;font-weight:650}.lesson-arrow{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#ffffffb8;color:var(--accent);flex:none;font-size:19px}
+.lesson-dots{display:flex;gap:4px;align-items:center}.lesson-dots i{width:7px;height:7px;border-radius:50%;background:var(--edge);border:1px solid var(--accent)}.lesson-dots i.done{background:var(--accent)}
+.l0{--paper:#ffe6ed;--edge:#f4b9cf;--accent:#a12762}.l1{--paper:#e0f7ef;--edge:#a8e1cf;--accent:#126b55}.l2{--paper:#fff1cf;--edge:#f3d48b;--accent:#8a5109}.l3{--paper:#e3edff;--edge:#b6caf6;--accent:#3159ae}.l4{--paper:#ece4ff;--edge:#d0b9fa;--accent:#6336ab}.l5{--paper:#ffe9df;--edge:#efc4b0;--accent:#a34724}
+.quick-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick-modes button{min-width:0;display:flex;align-items:center;text-align:left;gap:11px;padding:13px;font-size:14px;line-height:1.25;border-radius:17px}.quick-modes button:first-child{background:#6344bd;color:#fff}.quick-modes button:nth-child(2){background:#fce5f1;color:#842855}.quick-modes button:nth-child(3){background:#e8e7fa;color:#42357d;grid-column:1/-1}.quick-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;background:#ffffff75;border-radius:12px;font-size:19px}.quick-modes button:first-child .quick-icon{background:#ffffff24}.quick-modes strong{font-size:14px}
+.home-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 8px}.home-links button{background:#fff;border:1px solid #e5dff2;color:#513886;min-height:48px;font-size:14px}
+.task-view .task-card{border:1px solid #e8e2f5;box-shadow:0 8px 25px #38245a0c}.task-view .task-card h2{color:#51416f}.help-sheet .sheet-title h2{color:#432e78}.panel:not(.hero){box-shadow:0 5px 22px #3b265b0a}
+@media(min-width:700px){#tiles.lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lesson-art{height:104px}.lesson-card{min-height:215px!important}.quick-modes{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-modes button:nth-child(3){grid-column:auto}}
+@media(max-width:480px){main{padding:16px 12px 32px}.home-view .hero{padding:16px;min-height:122px}.home-view .hero .cat{width:94px}.section-title h2{font-size:21px}#tiles.lesson-grid{gap:9px}button.tile.lesson-card{padding:11px;min-height:178px;border-radius:18px}.lesson-art{height:75px}.lesson-card strong{font-size:15px}.lesson-card .lesson-bottom small{font-size:10px}.quick-modes button{padding:10px;gap:8px}.quick-icon{width:29px;height:29px}.home-links{margin-top:18px}}
+@media(max-width:330px){#tiles.lesson-grid{grid-template-columns:1fr}.lesson-art{height:95px}}
+@media(prefers-reduced-motion:reduce){button.tile.lesson-card{transition:none!important}}
+
+
+/* Compact activity and progress metrics */
+#metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#metrics .metric-card{min-width:0;margin:0;padding:10px 12px;border:1px solid #e6ddf7;border-radius:14px;background:#f8f3ff;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+#metrics .metric-label{font-size:12px;line-height:1.25;color:#665578;font-weight:650;overflow-wrap:anywhere}
+#metrics .metric-value{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:#58339b;font-variant-numeric:tabular-nums}
+#metrics .metric-card:nth-child(2){background:#e9f8f2;border-color:#cbe9dc}
+#metrics .metric-card:nth-child(2) .metric-value{color:#126b55}
+#metrics .metric-card:nth-child(3){background:#eaf1ff;border-color:#d6e2fc}
+#metrics .metric-card:nth-child(3) .metric-value{color:#3159ae}
+#metrics .metric-card:nth-child(4){background:#fff1df;border-color:#f5dfbd}
+#metrics .metric-card:nth-child(4) .metric-value{color:#8a5109}
+.metric-note{font-size:12px;line-height:1.45;color:#665d7a;margin:8px 0 0}
+@media(min-width:700px){#metrics:has(> .metric-card:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){#metrics .metric-card{padding:9px 10px}.metric-note{font-size:12px}}
+
+/* Compact task navigation with an explicit exit */
+.task-card .task-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.task-card .task-nav button{width:100%;min-height:44px;padding:8px 10px}
+.task-card .task-nav .end-practice{background:#16745a;color:#fff}
+.task-card .task-nav small{grid-column:1/-1;text-align:center;font-size:12px}
+.task-card .task-nav small:empty{display:none}
+
+/* Miau: compact feedback and progress */
+.task-card .lesson-progress-line{display:flex;align-items:center;gap:10px;margin:6px 0 0}
+.lesson-progress-line progress{display:block;flex:1;min-width:0;height:10px}
+.lesson-progress-line .progress-percent{font-weight:750;font-size:13px;color:#6845c6;min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.miau-note{display:flex;align-items:center;gap:9px;padding:8px 10px;margin:10px 0 12px;border-radius:13px;background:#f4edff;border:1px solid #e8dafa;color:#4f3479}
+.miau-mini{width:42px;height:42px;flex:none}
+.miau-copy{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:13px;line-height:1.35}
+.miau-copy strong{font-size:11px;color:#6845a4;letter-spacing:.02em}
+@media(min-width:700px){.miau-mini{width:48px;height:48px}.miau-copy{font-size:14px}}
+
+/* Photo mascot: consistent, small and locally hosted */
+img.cat{object-fit:cover;aspect-ratio:1; height:auto;border-radius:22px;border:2px solid #fff9}
+.home-view .hero img.cat{width:125px;max-width:37%;height:auto;object-fit:cover}
+img.miau-mini{object-fit:cover;object-position:48% 42%;border-radius:50%;border:1px solid #d5c3f1}
+.lesson-summary .miau-mini{width:76px;height:76px;border-radius:17px}
+.lesson-summary .miau-note{padding:10px}
+.sheet-title h2{display:flex;align-items:center;gap:8px}
+.help-miau{object-fit:cover;border-radius:50%;flex:none}
+@media(max-width:480px){.home-view .hero img.cat{width:96px}.lesson-summary .miau-mini{width:64px;height:64px}}
+
+/* 0.9.6 — a compact, playful journey and clearer lesson states */
+.home-progress.progress-stage{padding:15px 16px 13px;border:1px solid #e6dcf8;border-radius:22px;background:linear-gradient(145deg,#fff 30%,#f7f0ff);box-shadow:0 6px 20px #593a9910}
+.progress-stage .home-progress-top{align-items:center;margin-bottom:12px}
+.journey-tag{font-size:9px;font-weight:800;letter-spacing:.09em;color:#7753b2}
+.progress-stage h2{margin:3px 0 0;font-size:21px;letter-spacing:-.04em}
+.journey-score{text-align:right;line-height:1;display:flex;flex-direction:column;gap:4px}
+.journey-score strong{font-size:29px;font-weight:850;color:#58339b;letter-spacing:-.05em}
+.journey-score strong small{font-size:17px;color:#8773a9;font-weight:650}
+.journey-score span{font-size:11px;color:#665d7a}
+.journey-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.journey-stop{position:relative;display:grid;place-items:center;height:29px;border-radius:9px;background:var(--paper);border:1px solid var(--edge);overflow:hidden;color:var(--accent);font-size:12px;font-weight:800;isolation:isolate}
+.journey-stop .journey-fill{position:absolute;inset:0 auto 0 0;background:var(--accent);opacity:.19;z-index:-1;transition:width .25s ease}
+.journey-stop.stage-done{color:#fff;background:var(--accent);border-color:var(--accent)}
+.journey-stop.stage-done .journey-fill{opacity:0}
+.journey-detail{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 10px;font-size:11px;color:#665d7a;line-height:1.3}
+.journey-detail strong{color:#58339b;white-space:nowrap}
+.journey-cheer{display:flex;align-items:center;gap:9px;padding:8px 10px;background:#fff;border:1px solid #e9dff9;border-radius:13px}
+.journey-cheer img{width:44px;height:44px;object-fit:cover;border-radius:50%;flex:none}
+.journey-cheer strong{display:block;color:#7753b2;font-size:10px;font-weight:800}
+.journey-cheer p{font-size:12px;line-height:1.35;color:#493280;font-weight:650;margin:2px 0 0}
+.lesson-card .lesson-card-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.lesson-status{font-size:10px;line-height:1.2;font-weight:750;color:var(--accent);white-space:nowrap}
+.lesson-done .lesson-status{color:#fff;background:var(--accent);padding:4px 6px;border-radius:20px}
+.lesson-card .lesson-mini-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:5px 0 7px}
+.lesson-mini-progress i{height:5px;border-radius:5px;background:#ffffffa8;border:1px solid var(--edge)}
+.lesson-mini-progress i.done{background:var(--accent);border-color:var(--accent)}
+.lesson-card .lesson-cta{font-size:11px;font-weight:800;color:var(--accent);white-space:nowrap}
+.lesson-card .lesson-cta span{font-size:14px}
+.lesson-card .lesson-bottom small{font-size:11px}
+button.tile.lesson-card.lesson-done{border:2px solid var(--accent)}
+@media(max-width:480px){.home-progress.progress-stage{padding:13px 12px}.journey-stop{height:26px}.lesson-card .lesson-status{font-size:9px}.lesson-card .lesson-cta{font-size:10px}.lesson-card .lesson-bottom small{font-size:10px}.lesson-card .lesson-art{height:68px}.lesson-card strong{margin:4px 0 5px}}
+@media(max-width:365px){.lesson-card .lesson-card-top{flex-wrap:wrap}.lesson-card .lesson-bottom{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.journey-fill{transition:none!important}}
+
+/* 0.9.7 — concert-inspired lesson cards and messenger-style Miau */
+.lesson-card.l0{--card-start:#80204e;--card-end:#a82d65}
+.lesson-card.l1{--card-start:#104c40;--card-end:#176c55}
+.lesson-card.l2{--card-start:#70420d;--card-end:#99601b}
+.lesson-card.l3{--card-start:#203e80;--card-end:#365ba4}
+.lesson-card.l4{--card-start:#48237d;--card-end:#7040a6}
+.lesson-card.l5{--card-start:#80331f;--card-end:#a3472d}
+button.tile.lesson-card{background:linear-gradient(125deg,var(--card-start),var(--card-end));color:#fff;border:1px solid #ffffff24;box-shadow:0 6px 16px #2b204a22;isolation:isolate}
+button.tile.lesson-card::before{content:"";position:absolute;z-index:-1;pointer-events:none;right:-65px;top:-75px;width:210px;height:210px;border-radius:50%;border:1px solid #ffffff25;box-shadow:0 0 0 20px #ffffff0b,0 0 0 44px #ffffff0b}
+button.tile.lesson-card::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(ellipse at 85% 20%,#ffffff12,transparent 58%)}
+button.tile.lesson-card:hover{box-shadow:0 10px 24px #2b204a30}
+button.tile.lesson-card.lesson-done{border:2px solid #fff9}
+.lesson-card .tag,.lesson-card .lesson-status,.lesson-card .lesson-bottom small,.lesson-card .lesson-cta{color:#fff}
+.lesson-card .tag{font-weight:750;opacity:.92}
+.lesson-card .lesson-status{background:#0002;border:1px solid #ffffff38;padding:3px 6px;border-radius:20px}
+.lesson-card.lesson-done .lesson-status{background:#fff;color:var(--card-start);border-color:#fff}
+.lesson-card strong{color:#fff;text-shadow:0 1px 2px #0001}
+.lesson-card .lesson-mini-progress i{background:#ffffff35;border:1px solid #ffffff36;height:5px}
+.lesson-card .lesson-mini-progress i.done{background:#fff;border-color:#fff}
+.lesson-card .lesson-cta{background:#ffffff18;border-radius:10px;padding:4px 6px}
+.lesson-card .lesson-cta span{font-size:13px}
+.lesson-card .lesson-art{filter:drop-shadow(0 3px 5px #0002)}
+.journey-cheer,.task-card .miau-note,.lesson-summary .miau-note{display:flex;align-items:flex-start;gap:10px;background:transparent;border:0;border-radius:0;padding:2px 0;margin:10px 0 12px;color:#29243c}
+.journey-cheer img,.miau-note img.miau-mini{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 5px #39285d25;flex:none;margin-top:13px}
+.journey-cheer>div,.miau-copy{position:relative;min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.journey-cheer strong,.miau-copy strong{font:650 11px/1.2 system-ui,sans-serif;color:#665578;letter-spacing:0;padding-left:9px}
+.journey-cheer p,.miau-copy>span{display:block;position:relative;margin:0;padding:9px 12px;border-radius:4px 17px 17px 17px;background:#eee7fa;color:#29243c;font:500 14px/1.45 system-ui,sans-serif;overflow-wrap:break-word}
+.journey-cheer p::before,.miau-copy>span::before{content:"";position:absolute;top:0;left:-5px;border-top:8px solid #eee7fa;border-left:7px solid transparent}
+.lesson-summary .miau-note img.miau-mini{width:60px;height:60px;border-radius:50%}
+@media(min-width:700px){.journey-cheer p,.miau-copy>span{font-size:15px}.journey-cheer img,.miau-note img.miau-mini{width:46px;height:46px}}
+@media(max-width:480px){.lesson-card .lesson-status{font-size:9px;padding:3px 4px}.lesson-card .lesson-cta{padding:3px 4px}.journey-cheer,.task-card .miau-note{gap:8px}.journey-cheer img,.miau-note img.miau-mini{width:36px;height:36px}.journey-cheer p,.miau-copy>span{font-size:14px}}
+@media(max-width:365px){.lesson-card .lesson-card-top{flex-wrap:wrap}.lesson-card .lesson-bottom{flex-wrap:wrap}}
+
+/* 0.9.9 — cat paw milestones, each filled by its own lesson progress */
+.journey-track{gap:4px;align-items:center}
+.journey-track .journey-stop,.journey-track .journey-stop.stage-done{height:auto;min-width:0;background:transparent;border:0;border-radius:0;overflow:visible}
+.journey-paw{display:block;width:100%;max-width:53px;height:auto;aspect-ratio:64/58;overflow:visible}
+.journey-paw .paw-base{fill:var(--paper);stroke:var(--edge);stroke-width:1.2}
+.journey-paw .paw-fill{fill:var(--accent);opacity:.28;stroke:none}
+.journey-paw .paw-label{fill:var(--accent);font-family:system-ui,sans-serif;font-size:17px;font-weight:800}
+.stage-done .journey-paw .paw-base{fill:var(--accent);stroke:var(--accent)}
+.stage-done .journey-paw .paw-fill{opacity:1}
+.stage-done .journey-paw .paw-label{fill:#fff;font-size:19px}
+@media(max-width:480px){.journey-paw{max-width:47px}}
+
+/* 0.9.10 — lightweight, event-driven photo mascot motion */
+.hero .miau-tap{padding:0;border:0;background:transparent;box-shadow:none;border-radius:22px;display:block;flex:none;width:120px;max-width:37%;min-height:0;line-height:0;overflow:visible}
+.hero .miau-tap:hover{filter:none}
+.hero .miau-tap:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hero .miau-tap img.cat,.home-view .hero .miau-tap img.cat{display:block;width:100%;max-width:100%;height:auto;transform-origin:50% 80%;will-change: auto}
+.home-view .hero .miau-tap{width:125px}
+.hero .miau-tap .cat.happy,.hero .miau-tap .cat.think{transform:none}
+.home-view .hero img.cat.miau-greet{animation:miauGreeting 1.65s ease-in-out 1}
+.home-view .hero img.cat:not(.miau-greet){animation:none}
+img.miau-celebrate{animation:miauCelebrate 1.45s ease-in-out 1;transform-origin:50% 80%}
+img.miau-think{animation:miauThink 1.15s ease-in-out 1;transform-origin:50% 80%}
+@keyframes miauGreeting{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-3px) rotate(-5deg)}36%{transform:translateY(-5px) rotate(5deg)}54%{transform:translateY(-3px) rotate(-4deg)}72%{transform:translateY(-2px) rotate(3deg)}}
+@keyframes miauCelebrate{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-5px) rotate(-7deg) scale(1.05)}36%{transform:translateY(0) rotate(4deg)}54%{transform:translateY(-5px) rotate(7deg) scale(1.05)}72%{transform:translateY(0) rotate(-4deg)}}
+@keyframes miauThink{0%,100%{transform:rotate(0)}35%,65%{transform:rotate(7deg)}}
+@media(max-width:480px){.hero .miau-tap{width:84px}.home-view .hero .miau-tap{width:96px}}
+@media(prefers-reduced-motion:reduce){.hero .miau-tap img.cat,.miau-mini,.help-miau{animation:none!important;transition:none!important;transform:none!important}}
+
+/* 0.9.11 — motion canvas overlays the original portrait without shifting UI */
+.hero .miau-tap,.miau-note,.sheet-title h2{position:relative}
+.miau-motion-canvas{position:absolute;display:block;box-sizing:border-box;pointer-events:none;z-index:2;max-width:none;transform:none;animation:none}
+
+/* 0.9.12 — mascot entrance, followed by a messenger bubble; layout stays stable. */
+.task-card .miau-note,.lesson-summary .miau-note{min-height:110px;box-sizing:border-box;align-items:flex-start}
+.miau-note .miau-avatar{position:relative;display:block;flex:0 0 42px;width:42px;height:42px;margin-top:13px;border-radius:50%;transform-origin:50% 50%;z-index:3}
+.miau-note .miau-avatar img.miau-mini{display:block;width:100%;height:100%;margin:0;box-sizing:border-box;border-radius:50%}
+.lesson-summary .miau-avatar{flex-basis:60px;width:60px;height:60px}
+.miau-note.miau-arriving .miau-avatar{animation:miauAvatarEntrance 1.05s cubic-bezier(.22,.75,.24,1) both}
+.miau-note.miau-arriving .miau-copy{animation:miauBubbleEntrance 1.05s ease both}
+@keyframes miauAvatarEntrance{
+ 0%{transform:translate(var(--miau-enter-x,0px),var(--miau-enter-y,0px)) scale(calc(var(--miau-enter-scale,2.5)*.86));opacity:.45}
+ 16%,40%{transform:translate(var(--miau-enter-x,0px),var(--miau-enter-y,0px)) scale(var(--miau-enter-scale,2.5));opacity:1}
+ 85%{transform:translate(0,0) scale(1.04);opacity:1}
+ 100%{transform:translate(0,0) scale(1);opacity:1}
+}
+@keyframes miauBubbleEntrance{
+ 0%,45%{opacity:0;transform:translateX(-7px) translateY(3px) scale(.97)}
+ 100%{opacity:1;transform:translateX(0) translateY(0) scale(1)}
+}
+@media(min-width:700px){.miau-note .miau-avatar{flex-basis:46px;width:46px;height:46px}.lesson-summary .miau-avatar{flex-basis:60px;width:60px;height:60px}}
+@media(max-width:480px){.miau-note .miau-avatar{flex-basis:36px;width:36px;height:36px}.lesson-summary .miau-avatar{flex-basis:60px;width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){.miau-note.miau-arriving .miau-avatar,.miau-note.miau-arriving .miau-copy{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* 0.9.13 — clickable paw navigation and a living header mascot */
+#brandHome,#brandHome:link,#brandHome:visited,#brandHome:hover,#brandHome:active,#brandHome:focus{color:inherit;text-decoration:none!important}
+#brandHome:focus-visible{outline:2px solid #8657c9;outline-offset:5px;border-radius:4px}
+header #home.header-miau{position:relative;display:block;flex:0 0 84px;width:84px;min-height:0;padding:0;border:0;border-radius:19px;background:transparent;box-shadow:none;line-height:0;overflow:visible}
+body.home-view header #home.header-miau{display:none}
+.header-miau img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:19px;border:2px solid #fff;box-shadow:0 4px 12px #50378f24}
+header #home.header-miau:hover{filter:none}
+header #home.header-miau:active{transform:scale(.97)}
+.journey-track button.journey-stop{padding:0;min-height:44px;width:100%;box-shadow:none;line-height:0;cursor:pointer;transition:transform .15s ease}
+.journey-track button.journey-stop:hover{filter:none;transform:translateY(-2px)}
+.journey-track button.journey-stop:active{transform:scale(.93)}
+.journey-track button.journey-stop:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+@media(max-width:480px){header #home.header-miau{flex-basis:68px;width:68px}.header-miau img{border-radius:16px}}
+
+/* 0.9.14 — the original mascot becomes a character on the task card. */
+body.task-view header #home.header-miau{display:none}
+.task-view header{min-height:44px;margin-bottom:12px}
+.task-card .miau-note.miau-integrated{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,30%,146px);align-items:end;gap:8px;min-height:128px;padding:0;margin:6px 0 12px}
+.task-card .miau-integrated .miau-copy{grid-column:1;grid-row:1;align-self:center;gap:5px}
+.task-card .miau-integrated .miau-copy strong{padding-left:6px}
+.task-card .miau-integrated .miau-copy>span{border-radius:17px 4px 17px 17px;padding:10px 12px}
+.task-card .miau-integrated .miau-copy>span::before{left:auto;right:-6px;border-left:0;border-right:7px solid transparent}
+.task-card .miau-integrated .miau-avatar{grid-column:2;grid-row:1;position:relative;align-self:end;width:100%;height:auto;aspect-ratio:220/209;margin:0;flex:none;border:0;border-radius:0;transform-origin:50% 100%;z-index:2;filter:drop-shadow(0 3px 3px #39285d18)}
+.task-card .miau-integrated .miau-avatar img.miau-mini{width:100%;height:100%;aspect-ratio:220/209;object-fit:fill;border:0;border-radius:0;box-shadow:none;background:transparent;clip-path:polygon(0.00% 100.00%,1.36% 94.26%,2.27% 89.47%,7.73% 86.12%,10.91% 80.86%,12.73% 75.60%,14.55% 71.29%,13.64% 66.99%,14.55% 63.16%,17.27% 59.81%,21.82% 57.89%,22.73% 53.11%,21.36% 49.28%,19.09% 43.54%,17.73% 37.80%,14.09% 33.01%,10.45% 27.75%,8.18% 22.01%,8.18% 18.66%,11.36% 16.75%,15.91% 16.27%,21.82% 17.70%,26.82% 20.10%,30.91% 15.79%,35.45% 12.92%,38.18% 11.48%,39.09% 4.31%,40.91% 0.48%,42.73% 0.48%,45.45% 3.35%,48.18% 7.18%,50.91% 11.96%,52.73% 14.35%,58.18% 15.79%,63.18% 18.66%,66.82% 23.44%,69.09% 28.23%,70.00% 34.93%,69.09% 39.71%,66.82% 44.50%,65.45% 47.85%,66.36% 53.59%,68.64% 56.94%,72.73% 58.85%,75.45% 62.20%,77.27% 56.94%,79.55% 51.67%,78.18% 48.33%,78.64% 44.02%,80.45% 40.19%,83.64% 37.80%,87.27% 37.32%,91.36% 38.28%,94.09% 40.19%,95.91% 43.54%,96.36% 47.37%,95.00% 52.15%,94.09% 55.98%,94.09% 61.72%,94.55% 67.94%,93.18% 74.16%,90.91% 79.43%,87.73% 84.69%,84.09% 89.95%,80.91% 94.74%,77.73% 100.00%)}
+.task-card .miau-integrated .miau-cutout-motion{border:0!important;border-radius:0!important;background:transparent;box-shadow:none;object-fit:fill!important}
+.task-card .miau-integrated.miau-arriving .miau-avatar{animation:miauCharacterEntrance 1.05s cubic-bezier(.22,.75,.24,1) both}
+@keyframes miauCharacterEntrance{0%{transform:translateY(4px) scale(.9);opacity:.5}24%,43%{transform:translateY(-3px) scale(1.09);opacity:1}85%{transform:translateY(0) scale(1.015);opacity:1}100%{transform:none;opacity:1}}
+@media(max-width:365px){.task-card .miau-note.miau-integrated{grid-template-columns:minmax(0,1fr) 96px;gap:5px}.task-card .miau-integrated .miau-copy>span{padding:9px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.task-card .miau-integrated.miau-arriving .miau-avatar{animation:none!important;opacity:1;transform:none}}
+
+/* 0.9.15 — compact and responsive help panel */
+.help-sheet{overflow-wrap:normal;max-height:88dvh}
+.help-sheet .sheet-head{padding:10px 16px 13px;background:linear-gradient(135deg,#fff,#f8f2ff);border-bottom:1px solid #e8def7}
+.help-sheet .sheet-handle{margin:0 auto 10px}
+.help-sheet .sheet-title{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:12px}
+.help-sheet .sheet-heading{min-width:0}
+.sheet-kicker{font-size:9px;letter-spacing:.1em;font-weight:750;color:#7955af}
+.help-sheet .sheet-title h2{display:block;font-size:clamp(20px,5vw,25px);margin:2px 0 0;color:#432e78;line-height:1.2;overflow-wrap:normal;white-space:nowrap;letter-spacing:-.03em}
+.task-card .help-sheet .sheet-close{display:grid;place-items:center;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;background:#eee7fa;color:#56378a;border-radius:14px}
+.sheet-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px}
+.sheet-stage{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 3px;border-radius:10px;background:#eee8f5;color:#6b5c82;font-size:10px;font-weight:650;white-space:nowrap}
+.sheet-stage i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;font:750 10px/1 system-ui,sans-serif;background:#fff;color:#6845a4;flex:none}
+.sheet-stage.active{background:#6845b3;color:#fff}
+.sheet-stage.passed{background:#e2f5ee;color:#176b53}
+.sheet-stage.passed i{color:#176b53}
+.help-sheet .sheet-content{padding:14px 16px max(16px,env(safe-area-inset-bottom))}
+.sheet-miau-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(68px,23%,112px);gap:7px;align-items:end;margin:0 0 12px}
+.sheet-chat{min-width:0}
+.sheet-sender{display:block;font-size:11px;color:#6d577e;font-weight:650;padding-left:9px;margin-bottom:4px}
+.help-sheet .sheet-message{position:relative;font-size:15px;line-height:1.5;margin:0;padding:12px;background:#eee7fa;border-radius:16px 4px 16px 16px;color:#29243c;overflow-wrap:break-word}
+.help-sheet .sheet-message::after{content:"";position:absolute;top:0;right:-5px;border-top:8px solid #eee7fa;border-right:7px solid transparent}
+.sheet-mascot{position:relative;align-self:start;margin-top:18px;aspect-ratio:220/209;filter:drop-shadow(0 3px 3px #39285d18)}
+.sheet-mascot .help-miau{display:block;width:100%;height:100%;object-fit:fill;border:0;border-radius:0;box-shadow:none;background:transparent;clip-path:polygon(0.00% 100.00%,1.36% 94.26%,2.27% 89.47%,7.73% 86.12%,10.91% 80.86%,12.73% 75.60%,14.55% 71.29%,13.64% 66.99%,14.55% 63.16%,17.27% 59.81%,21.82% 57.89%,22.73% 53.11%,21.36% 49.28%,19.09% 43.54%,17.73% 37.80%,14.09% 33.01%,10.45% 27.75%,8.18% 22.01%,8.18% 18.66%,11.36% 16.75%,15.91% 16.27%,21.82% 17.70%,26.82% 20.10%,30.91% 15.79%,35.45% 12.92%,38.18% 11.48%,39.09% 4.31%,40.91% 0.48%,42.73% 0.48%,45.45% 3.35%,48.18% 7.18%,50.91% 11.96%,52.73% 14.35%,58.18% 15.79%,63.18% 18.66%,66.82% 23.44%,69.09% 28.23%,70.00% 34.93%,69.09% 39.71%,66.82% 44.50%,65.45% 47.85%,66.36% 53.59%,68.64% 56.94%,72.73% 58.85%,75.45% 62.20%,77.27% 56.94%,79.55% 51.67%,78.18% 48.33%,78.64% 44.02%,80.45% 40.19%,83.64% 37.80%,87.27% 37.32%,91.36% 38.28%,94.09% 40.19%,95.91% 43.54%,96.36% 47.37%,95.00% 52.15%,94.09% 55.98%,94.09% 61.72%,94.55% 67.94%,93.18% 74.16%,90.91% 79.43%,87.73% 84.69%,84.09% 89.95%,80.91% 94.74%,77.73% 100.00%)}
+.sheet-mascot .miau-motion-canvas{border:0!important;border-radius:0!important;background:transparent;box-shadow:none;object-fit:fill!important}
+.help-sheet .sheet-content>.actions{margin-top:12px;gap:8px}
+.help-sheet .sheet-content>.actions button{min-height:48px;padding:10px 12px;font-size:15px}
+@media(max-width:365px){.sheet-stage{font-size:9px;gap:3px}.sheet-miau-row{grid-template-columns:minmax(0,1fr) 68px}.help-sheet .sheet-message{padding:10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.help-sheet[open]{animation:none!important}}
+
+/* 0.9.16 — consistent left-to-right chat layout and living portraits */
+.task-card .miau-note.miau-integrated{grid-template-columns:clamp(104px,30%,146px) minmax(0,1fr)}
+.task-card .miau-integrated .miau-avatar{grid-column:1}
+.task-card .miau-integrated .miau-copy{grid-column:2}
+.task-card .miau-integrated .miau-copy>span{border-radius:4px 17px 17px 17px}
+.task-card .miau-integrated .miau-copy>span::before{left:-6px;right:auto;border-right:0;border-left:7px solid transparent}
+.sheet-miau-row{grid-template-columns:clamp(68px,23%,112px) minmax(0,1fr)}
+.sheet-mascot{grid-column:1;grid-row:1}
+.sheet-chat{grid-column:2;grid-row:1}
+.help-sheet .sheet-message{border-radius:4px 16px 16px 16px}
+.help-sheet .sheet-message::after{left:-5px;right:auto;border-right:0;border-left:7px solid transparent}
+.journey-miau{position:relative;display:block;flex:none;width:42px;height:42px;margin-top:13px;border-radius:50%}
+.journey-miau img{display:block;width:100%;height:100%;margin:0;object-fit:cover}
+.lesson-art-wrap{display:flex;align-items:center;justify-content:center;width:100%;height:88px;margin:0 auto 7px;container-type:size}
+.lesson-art-inner{position:relative;display:block;flex:none;width:min(100cqw,227.2727cqh);aspect-ratio:200/88}
+.lesson-card .lesson-art-inner .lesson-art{width:100%;height:100%;margin:0;display:block}
+.lesson-miau{position:absolute;display:block;left:60.5%;top:11.364%;width:34%;aspect-ratio:1;border:1.5px solid #ffffffb8;border-radius:50%;box-sizing:border-box;box-shadow:0 2px 6px #0002}
+.lesson-miau-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.lesson-miau .miau-motion-canvas,.journey-miau .miau-motion-canvas{border-radius:50%}
+.miau-avatar,.sheet-mascot,.journey-miau{cursor:pointer}
+@media(min-width:700px){.lesson-art-wrap{height:104px}.journey-miau{width:46px;height:46px}}
+@media(max-width:480px){.lesson-art-wrap{height:68px}.journey-miau{width:36px;height:36px}}
+@media(max-width:365px){.task-card .miau-note.miau-integrated{grid-template-columns:96px minmax(0,1fr)}.sheet-miau-row{grid-template-columns:68px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lesson-miau-img,.journey-miau img{animation:none!important;transform:none!important}}
+
+/* 0.9.17 — chapters and compact lesson cards */
+.chapter-switch{display:none}
+.home-view header .chapter-switch{display:block;position:relative;flex:none;z-index:20}
+.chapter-switch summary{list-style:none;display:flex;align-items:center;gap:5px;border:1px solid #dcd0ef;background:#fff9;border-radius:13px;padding:9px 10px;color:#60419a;font-size:13px;font-weight:750;cursor:pointer;white-space:nowrap;min-height:40px}
+.chapter-switch summary::-webkit-details-marker{display:none}
+.chapter-switch summary:focus-visible{outline:2px solid #8657c9;outline-offset:3px}
+.chapter-options{position:absolute;top:calc(100% + 8px);right:0;width:min(260px,80vw);background:#fff;border:1px solid #e8def4;border-radius:17px;padding:6px;box-shadow:0 12px 30px #37215728}
+.chapter-option{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;width:100%;padding:11px 10px;background:#fff;color:#432e78;border-radius:11px;min-height:44px}
+.chapter-option[aria-current="true"]{background:#eee7fa}
+.chapter-option strong,.chapter-option small{display:block}
+.chapter-option small{font-size:11px;font-weight:500;color:#67578b;margin-top:3px}
+.chapter-heading{margin:19px 0 10px}
+.chapter-heading .tag{font-size:11px;letter-spacing:.1em;color:#7955af}
+.chapter-heading h2{margin:3px 0 0;font-size:23px;letter-spacing:-.035em;color:#352456}
+.journey-track{grid-template-columns:repeat(var(--journey-columns,6),minmax(0,1fr))}
+button.tile.lesson-card{min-height:164px;gap:5px}
+.lesson-card .chapter-art{height:82px;width:100%;max-width:145px;margin:0 auto 2px}
+.lesson-card .lesson-mini-progress{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:4px 0 5px}
+.mini-paw{width:100%;max-width:19px;height:auto;justify-self:start;fill:#fff;opacity:.24}
+.mini-paw.done{opacity:1}
+.lesson-card .lesson-bottom{gap:4px}
+@media(min-width:700px){.lesson-card .chapter-art{height:96px}button.tile.lesson-card{min-height:190px!important}}
+@media(max-width:480px){.home-view header{gap:6px}.home-view header h1{font-size:clamp(23px,6.6vw,32px)}.chapter-switch summary{padding:7px;gap:4px;font-size:12px}.chapter-switch summary svg:first-child{width:14px}.chapter-heading h2{font-size:21px}.lesson-card .chapter-art{height:71px}.mini-paw{max-width:17px}}
+
+/* 0.9.18 — edge-to-edge illustration panels and quick chapter navigation */
+.lesson-card .chapter-art-panel{display:flex;align-items:center;justify-content:center;width:100%;height:88px;margin:2px 0 4px;padding:4px 7px;border-radius:13px;background:#ffffffed;overflow:hidden;box-shadow:0 3px 8px #0000000d}
+.lesson-card .chapter-art-panel .chapter-art{display:block;width:100%;height:100%;max-width:none;margin:0;filter:none}
+.task-view header .chapter-switch{display:block;position:relative;flex:none;z-index:20}
+.chapter-options{max-height:min(65dvh,460px);overflow-y:auto;overscroll-behavior:contain}
+.chapter-shortcuts-title{font-size:10px;font-weight:800;letter-spacing:.07em;color:#79649b;text-transform:uppercase;padding:10px 9px 5px}
+.chapter-lesson-link{width:100%;display:flex;align-items:center;gap:8px;min-height:44px;background:white;color:#352456;padding:8px;border-radius:10px;font-size:12px;font-weight:650;text-align:left}
+.chapter-lesson-link[aria-current="true"]{background:#eee7fa}
+.chapter-lesson-number{flex:none;display:grid;place-items:center;border-radius:8px;background:var(--paper,#eee7fa);color:var(--accent,#56378a);width:25px;height:25px;font-weight:800}
+.chapter-lesson-name{flex:1;min-width:0;line-height:1.3}
+.chapter-lesson-score{color:#7054a0;font-size:11px;font-weight:700;white-space:nowrap}
+@media(min-width:700px){.lesson-card .chapter-art-panel{height:99px}}
+@media(max-width:480px){.task-view header{gap:6px}.task-view header h1{font-size:clamp(23px,6.6vw,32px)}.lesson-card .chapter-art-panel{height:76px;padding:3px 5px}}
+
+/* 0.9.19 — consistent brand subtitle and PWA installation */
+.task-view header .tag{display:block}
+header .tag{display:block;font-size:10px;letter-spacing:.13em;color:#67578b}
+.install-app{display:none;margin:0 0 14px}
+.home-view .install-app:not([hidden]){display:block}
+.install-app[hidden]{display:none!important}
+.install-button{display:flex;align-items:center;text-align:left;width:100%;gap:10px;padding:9px 13px;background:#ffffffb8;border:1px solid #e3d8f5;box-shadow:0 4px 12px #50378f0b;border-radius:15px;color:#56378a;min-height:52px}
+.install-button img{width:32px;height:32px;object-fit:cover;border-radius:9px;flex:none}
+.install-button>span{display:block;flex:1;min-width:0}
+.install-button strong{display:block;font-size:13px;font-weight:750}
+.install-button small{display:block;color:#716083;font-weight:500;font-size:11px;line-height:1.3}
+.install-button>svg{flex:none}
+.install-dialog{width:min(420px,calc(100% - 24px));max-height:85dvh;border:1px solid #e3d8f5;border-radius:24px;padding:18px;background:#fff;color:#29243c;box-shadow:0 20px 60px #38245a35}
+.install-dialog::backdrop{background:#29204370}
+.install-dialog-head{display:flex;align-items:center;gap:10px}
+.install-dialog-head img{border-radius:12px;flex:none}
+.install-dialog-head h2{flex:1;font-size:20px;margin:0;color:#432e78}
+.install-close{background:#eee7fa;color:#56378a;display:grid;place-items:center;min-height:40px;width:40px;padding:0;flex:none;border-radius:12px;font-size:24px}
+#installInstructions{font-size:15px;line-height:1.6;margin:18px 0}
+.install-note{font-size:13px;color:#67578b}
+#installDone{width:100%;margin-top:8px}
+@media(max-width:480px){.task-view header .tag{font-size:9px}.install-button{padding:8px 11px}}
+
+/* 0.9.21 — a short, non-blocking launch transition for installed MiauMatyka */
+.launch-screen{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 43%,#fff 0%,#f8eeff 53%,#eae5ff 100%);color:#352456}
+.launch-preview .launch-screen{display:flex;animation:launchFinish 1.25s ease both}
+@media(display-mode:standalone){.launch-screen{display:flex;animation:launchFinish 1.25s ease both}}
+.launch-content{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;padding:20px;isolation:isolate}
+.launch-halo{position:absolute;width:clamp(260px,80vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d5b9ff88,transparent 68%);z-index:-1;animation:launchHalo 1.1s ease-out both}
+.launch-portrait{width:clamp(148px,53vw,220px);aspect-ratio:1;overflow:hidden;border-radius:23%;background:#f8eeff;box-shadow:0 12px 38px #6845b330;animation:launchPortrait 1s cubic-bezier(.18,.72,.24,1) both}
+.launch-portrait img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.16)}
+.launch-brand{font-size:clamp(29px,8vw,40px);font-weight:850;letter-spacing:-.055em;line-height:1.15;animation:launchText .7s .12s ease both}
+.launch-brand span{color:#9465d3}
+.launch-subtitle{font-size:10px;font-weight:700;letter-spacing:.18em;color:#7955af;animation:launchText .7s .18s ease both}
+@keyframes launchPortrait{0%{opacity:.55;transform:scale(.78) translateY(7px)}55%{opacity:1;transform:scale(1.035) translateY(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes launchText{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes launchHalo{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1.08)}}
+@keyframes launchFinish{0%,68%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.launch-screen,.launch-preview .launch-screen{display:none!important;animation:none!important}}
+
+/* 0.9.22 — a single earned-paw progress model and chapter finale */
+.lesson-paw-meter{display:flex;align-items:center;gap:12px;margin:10px 0 6px;color:var(--accent,#6945b5)}
+.lesson-paw-track{display:grid;grid-template-columns:repeat(var(--paw-count,5),minmax(0,1fr));align-items:center;gap:5px;flex:1}
+.lesson-paw-meter .mini-paw{width:100%;max-width:31px;height:auto;fill:currentColor;opacity:.19;justify-self:center}
+.lesson-paw-meter .mini-paw.done{opacity:1}
+.paw-count{font-weight:800;font-size:13px;white-space:nowrap}
+.review-session,.final-task-counter{font-size:12px;color:#67578b;margin:5px 0}
+.final-task-counter{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chapter-final-card{border:1px solid #e4d7fa;background:linear-gradient(130deg,#fff,#eee5ff);border-radius:20px;padding:17px;margin:16px 0}
+.chapter-final-card h2{margin:5px 0;font-size:22px;color:#432e78}.chapter-final-card p{font-size:14px}.chapter-final-card button{width:100%}
+.chapter-summary{text-align:center}.chapter-summary h3{color:#56378a;font-size:22px;margin:8px 0}.chapter-trophy{font-size:64px;line-height:1.15;margin:12px 0}
+.chapter-result-row{text-align:left;padding:9px 0;border-bottom:1px solid #e9e2f5;font-size:14px}.chapter-result-row .lesson-paw-meter{margin:4px 0}
+.final-rules{text-align:left;background:#f4eefb;padding:12px;border-radius:14px;font-size:14px;margin:14px 0}.final-rules p{margin:6px 0}
+.paw-reward{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;pointer-events:none;animation:pawRewardFade 1.45s ease both;color:var(--accent,#7754cb)}
+.paw-reward-inner{display:flex;flex-direction:column;align-items:center;gap:12px;animation:pawRewardTravel 1.45s cubic-bezier(.2,.72,.24,1) both;text-shadow:0 2px 6px #fff}
+.paw-reward-inner .mini-paw{width:min(54vw,220px);max-width:none;fill:currentColor;filter:drop-shadow(0 6px 18px #38245a33)}
+.paw-reward-inner strong{font-size:clamp(22px,6vw,32px);background:#fff;border-radius:30px;padding:6px 18px;box-shadow:0 4px 20px #38245a22}
+@keyframes pawRewardTravel{0%{transform:translate(var(--reward-x,-85px),var(--reward-y,-100px)) scale(.12) rotate(-18deg)}38%,65%{transform:translate(0,0) scale(1) rotate(0)}100%{transform:translate(0,-35px) scale(.8)}}
+@keyframes pawRewardFade{0%,68%{opacity:1;background:#ffffff00}38%{background:#ffffff70}100%{opacity:0;background:#ffffff00}}
+@media(prefers-reduced-motion:reduce){.paw-reward{display:none!important}}
+#accountGate[hidden],#academyMain[hidden],#accountGate [hidden]{display:none!important}#accountGate{max-width:460px;margin:24px auto;padding:18px}#accountGate input{max-width:none;width:100%}#accountGate label{display:block;font-weight:700;margin-top:12px}#accountGate .account-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#accountGate .account-avatar{width:112px;border-radius:30px}#accountGate h1{font-size:32px}#accountGate form>button{margin-top:16px;width:100%}#accountMessage{white-space:pre-line}.account-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:10px 0}.account-strip button{min-height:38px;padding:7px 12px;font-size:14px}
+</style><style>#installApp{display:none!important}.test-notice{padding:8px 16px;text-align:center;background:#eee4ff;color:#4e287e;font-size:13px}</style></head>
+<body><div class="launch-screen" id="launchScreen" aria-hidden="true"><div class="launch-content"><div class="launch-halo"></div><div class="launch-portrait"><img src="miau-launch-v21-512.webp" width="512" height="512" alt="" fetchpriority="high"></div><div class="launch-brand">MiauMatyka <span>✦</span></div><div class="launch-subtitle">MATEMATYCZNA AKADEMIA</div></div></div><div class="test-notice">Wersja testowa 0.10.0 — używaj wyłącznie kont testowych i administratora. Postępy są lokalne.</div><section id="accountGate"><article class="panel"><div class="tag">Matematyczna akademia</div><h1>MiauMatyka ✦</h1><img class="account-avatar" src="miau-launch-v21-512.webp" alt="Miau"><h2 id="accountTitle">Witaj w MiauMatyce</h2><p id="accountMessage" role="status">Sprawdzamy połączenie z Firebase…</p><form id="accountForm" hidden><div id="accountNickRow" hidden><label for="accountNick">Twój nick</label><input id="accountNick" maxlength="32" autocomplete="nickname"></div><label for="accountEmail">E-mail</label><input id="accountEmail" type="email" required autocomplete="email"><div id="accountPasswordRow"><label for="accountPassword">Hasło</label><input id="accountPassword" type="password" required autocomplete="current-password"></div><button id="accountSubmit">Zaloguj się</button></form><div id="accountControls" class="account-buttons"></div><div id="adminList"></div></article></section><main id="academyMain" hidden><header><div><div class="tag">Matematyczna akademia</div><h1><a id="brandHome" href="./" aria-label="MiauMatyka – strona główna">MiauMatyka ✦</a></h1></div><details class="chapter-switch" id="chapterSwitch"><summary aria-label="Wybierz dział"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Działy</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></summary><div class="chapter-options" id="chapterOptions"></div></details><button class="header-miau" id="home" type="button" aria-label="Miau — wróć do strony głównej"><img id="headerMiau" src="miau-v2.webp" width="220" height="208" alt=""></button></header><div class="account-strip"><strong id="accountIdentity"></strong><button class="secondary" type="button" id="accountRename">Zmień nick</button><button class="secondary" type="button" id="accountLogout">Wyloguj się</button></div><section class="panel hero"><button id="miauTap" class="miau-tap" type="button" aria-label="Przybij łapkę z Miau"><img id="cat" class="cat" src="miau-v2.webp" width="220" height="208" alt="Miau, kotek w fioletowej bluzie i słuchawkach"></button><div><div class="tag">Miau • Twój przewodnik</div><p id="speech" aria-live="polite">Hej! Odkrywajmy matematykę razem. Nie musisz się spieszyć — liczy się zrozumienie!</p></div></section><div class="install-app" id="installApp"><button id="installButton" type="button" class="install-button"><img src="miau-launch-v21-192.webp" width="32" height="32" alt=""><span><strong>Zainstaluj aplikację</strong><small>Miau na ekranie głównym</small></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><section id="screen"></section><footer>Konto Firebase · wersja robocza 0.10.0. Postępy na razie zapisują się osobno dla konta na tym urządzeniu.</footer><dialog class="install-dialog" id="installDialog" aria-labelledby="installTitle"><div class="install-dialog-head"><img src="miau-launch-v21-192.webp" width="48" height="48" alt=""><h2 id="installTitle">Zainstaluj MiauMatykę</h2><button type="button" class="install-close" id="installClose" aria-label="Zamknij">×</button></div><p id="installInstructions"></p><p class="install-note">Aplikacja otwiera się z ekranu głównego, bez sklepu z aplikacjami. 🐾</p><button id="installDone" type="button" class="secondary">Rozumiem</button></dialog></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), screen=$("screen"), key="miaumatyka-v1";
+let accountUid=null,accountNick="",progressData={};
+function save(){if(accountUid)try{localStorage.setItem(key+":"+accountUid,JSON.stringify(progressData))}catch(e){}}
+
+/* Local photo deformation: separate paw, head and eyelid movement. */
+const miauRuns=new WeakMap();
+let miauFields=null,miauIdleTimer=null;
+const MIAU_W=220,MIAU_H=209;
+function miauReduced(){return typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches}
+function miauWeight(x,y,cx,cy,rx,ry){const d=((x-cx)/rx)**2+((y-cy)/ry)**2;return d>=1?0:(1-d)**2}
+function makeMiauFields(){
+ const fields=new Float32Array(MIAU_W*MIAU_H*8);
+ const eyes=[[86,94,-.35,15,12],[118,67,-.72,13,12]];
+ for(let y=0;y<MIAU_H;y++)for(let x=0;x<MIAU_W;x++){
+  const i=(y*MIAU_W+x)*8,edge=Math.min(1,x/7,(MIAU_W-1-x)/7,y/7,(MIAU_H-1-y)/7);
+  const h=miauWeight(x,y,95,72,89,101)*edge,p=miauWeight(x,y,192,103,34,48)*edge;
+  fields[i]=(y-125)*h;fields[i+1]=-(x-100)*h;
+  fields[i+2]=(y-142)*p;fields[i+3]=-(x-190)*p;
+  const earL=miauWeight(x,y,35,43,26,27)*edge,earR=miauWeight(x,y,96,18,24,29)*edge;
+  fields[i+6]=(y-65)*earL-(y-43)*earR;fields[i+7]=-(x-54)*earL+(x-103)*earR;
+  for(const [cx,cy,a,rx,ry] of eyes){
+   const co=Math.cos(a),si=Math.sin(a),dx=x-cx,dy=y-cy,u=dx*co+dy*si,v=-dx*si+dy*co;
+   const w=miauWeight(u,v,0,0,rx,ry),d=(v<0?-1:1)*w*4.8;
+   fields[i+4]+=-si*d;fields[i+5]+=co*d;
+  }
+ }
+ return fields;
+}
+function miauPose(motion,t){
+ t=Math.max(0,Math.min(1,t));
+ const env=Math.sin(Math.PI*t),pulse=(c,w)=>Math.max(0,1-Math.abs(t-c)/w)**1.5;
+ const blink=motion==="idle"?pulse(.38,.17):motion==="blink"?pulse(.5,.46):Math.max(pulse(.28,.11),motion==="celebrate"?pulse(.72,.1):0);
+ if(motion==="greet")return {head:.065*Math.sin(t*2*Math.PI)*env,paw:.29*Math.sin(t*5*Math.PI)*env,blink};
+ if(motion==="celebrate")return {head:.12*Math.sin(t*4*Math.PI)*env,paw:.31*Math.sin(t*6*Math.PI)*env,blink};
+ if(motion==="think")return {head:.15*env,paw:0,blink};
+ return {head:0,paw:0,blink,ear:motion==="idle"?.34*Math.sin(5*Math.PI*t)*env:0};
+}
+const MIAU_OUTLINE=[[0,209],[3,197],[5,187],[17,180],[24,169],[28,158],[32,149],[30,140],[32,132],[38,125],[48,121],[50,111],[47,103],[42,91],[39,79],[31,69],[23,58],[18,46],[18,39],[25,35],[35,34],[48,37],[59,42],[68,33],[78,27],[84,24],[86,9],[90,1],[94,1],[100,7],[106,15],[112,25],[116,30],[128,33],[139,39],[147,49],[152,59],[154,73],[152,83],[147,93],[144,100],[146,112],[151,119],[160,123],[166,130],[170,119],[175,108],[172,101],[173,92],[177,84],[184,79],[192,78],[201,80],[207,84],[211,91],[212,99],[209,109],[207,117],[207,129],[208,142],[205,155],[200,166],[193,177],[185,188],[178,198],[171,209]];
+function traceMiau(ctx){ctx.beginPath();for(let i=0;i<MIAU_OUTLINE.length;i++){const [x,y]=MIAU_OUTLINE[i];if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath()}
+function paintMiau(source,target,fields,pose){
+ const w=MIAU_W,h=MIAU_H;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const k=y*w+x,i=k*8,j=k*4;
+  const sx=Math.max(0,Math.min(w-1,x+fields[i]*pose.head+fields[i+2]*pose.paw+fields[i+4]*pose.blink+fields[i+6]*(pose.ear||0)));
+  const sy=Math.max(0,Math.min(h-1,y+fields[i+1]*pose.head+fields[i+3]*pose.paw+fields[i+5]*pose.blink+fields[i+7]*(pose.ear||0)));
+  const ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy;
+  const a=(iy*w+ix)*4,b=(iy*w+Math.min(w-1,ix+1))*4,c=(Math.min(h-1,iy+1)*w+ix)*4,d=(Math.min(h-1,iy+1)*w+Math.min(w-1,ix+1))*4;
+  const wa=(1-fx)*(1-fy),wb=fx*(1-fy),wc=(1-fx)*fy,wd=fx*fy;
+  const aa=source[a+3]*wa,ab=source[b+3]*wb,ac=source[c+3]*wc,ad=source[d+3]*wd,alpha=aa+ab+ac+ad;
+  for(let n=0;n<3;n++)target[j+n]=alpha?(source[a+n]*aa+source[b+n]*ab+source[c+n]*ac+source[d+n]*ad)/alpha:0;
+  target[j+3]=alpha;
+ }
+}
+function animateMiau(el,motion){
+ if(!el)return;
+ const previous=miauRuns.get(el);if(previous)previous();
+ el.classList.remove("miau-greet","miau-celebrate","miau-think");
+ if(miauReduced())return;
+ const fallback=()=>{if(motion!=="blink"&&motion!=="idle"){void el.offsetWidth;el.classList.add("miau-"+motion)}};
+ if(typeof window.requestAnimationFrame!=="function"||typeof window.getComputedStyle!=="function"||!el.parentElement||!el.complete||!el.naturalWidth){
+  if(el.parentElement&&!el.complete&&typeof el.addEventListener==="function"){const load=()=>{if(el.isConnected&&el.offsetWidth)animateMiau(el,motion)};el.addEventListener("load",load,{once:true});miauRuns.set(el,()=>el.removeEventListener("load",load))}
+  fallback();return;
+ }
+ if(!el.offsetWidth||document.hidden)return;
+ let layer,ctx,source,out;
+ try{
+  layer=document.createElement("canvas");layer.width=MIAU_W;layer.height=MIAU_H;ctx=layer.getContext("2d",{willReadFrequently:true});if(!ctx){fallback();return}
+  if(el.classList.contains("miau-cutout")){ctx.save();traceMiau(ctx);ctx.clip();ctx.drawImage(el,0,0,MIAU_W,MIAU_H);ctx.restore()}else ctx.drawImage(el,0,0,MIAU_W,MIAU_H);source=ctx.getImageData(0,0,MIAU_W,MIAU_H).data;out=ctx.createImageData(MIAU_W,MIAU_H);
+  miauFields||=makeMiauFields();
+ }catch(e){fallback();return}
+ const parent=el.parentElement,oldOpacity=el.style.opacity,style=window.getComputedStyle(el);
+ layer.className="miau-motion-canvas"+(el.classList.contains("miau-cutout")?" miau-cutout-motion":"");layer.setAttribute("aria-hidden","true");
+ Object.assign(layer.style,{left:el.offsetLeft+"px",top:el.offsetTop+"px",width:el.offsetWidth+"px",height:el.offsetHeight+"px",borderRadius:style.borderRadius,border:style.border,objectFit:style.objectFit,objectPosition:style.objectPosition});
+ parent.append(layer);el.style.opacity="0";
+ let raf=0,start=null,last=-Infinity,stopped=false;
+ const duration=motion==="idle"?1050:motion==="blink"?340:motion==="think"?1250:motion==="celebrate"?1750:1900;
+ const stop=()=>{if(stopped)return;stopped=true;window.cancelAnimationFrame(raf);layer.remove();el.style.opacity=oldOpacity;miauRuns.delete(el)};
+ miauRuns.set(el,stop);
+ function tick(now){
+  if(stopped)return;if(document.hidden||miauReduced()||!miauVisible(el,document.querySelector("dialog.help-sheet[open]"))){stop();return}
+  if(start===null)start=now;const t=(now-start)/duration;if(t>=1){stop();return}
+  if(now-last>=40){paintMiau(source,out.data,miauFields,miauPose(motion,t));ctx.putImageData(out,0,0);last=now}
+  raf=window.requestAnimationFrame(tick);
+ }
+ raf=window.requestAnimationFrame(tick);
+}
+const miauLastIdle=new WeakMap();
+const miauSelector="#cat,#headerMiau,.miau-mini,.help-miau,.journey-miau img,.lesson-miau-img";
+function miauVisible(el,dialog=null){
+ if(!el||!el.isConnected||!el.offsetWidth||!el.complete||!el.naturalWidth)return false;
+ if(dialog&&!dialog.contains(el))return false;
+ const b=el.getBoundingClientRect();
+ return b.width>0&&b.height>0&&b.bottom>0&&b.right>0&&b.top<window.innerHeight&&b.left<window.innerWidth;
+}
+function chooseIdleMiau(images,dialog=null){
+ return Array.from(images).filter(el=>miauVisible(el,dialog)&&!miauRuns.has(el)).sort((a,b)=>(miauLastIdle.get(a)||0)-(miauLastIdle.get(b)||0))[0];
+}
+function scheduleMiauBlink(){
+ if(typeof window.setTimeout!=="function")return;
+ if(miauIdleTimer!==null)window.clearTimeout(miauIdleTimer);
+ miauIdleTimer=window.setTimeout(()=>{
+  if(!document.hidden&&!miauReduced()){
+   const dialog=document.querySelector("dialog.help-sheet[open]");
+   const cat=chooseIdleMiau(document.querySelectorAll(miauSelector),dialog);
+   if(cat){miauLastIdle.set(cat,Date.now());animateMiau(cat,"idle")}
+  }
+  scheduleMiauBlink();
+ },r(1700,2400));
+}
+
+function say(s,m=""){ $("speech").textContent=s;$("cat").setAttribute("class","cat "+m); }
+const miauGreetings=["Piąteczka! Gotowi na matematyczny hit? 🐾🎶","Miau! Dzięki za przybicie łapki! 😻💜","Hej, koci fandomie! Czas na mały trening. 🎤✨","Moje łapki już łapią rytm! A Twoje? 🎧🐾"];
+let lastMiauGreeting=-1;
+function greetMiau(){const choices=miauGreetings.map((_,i)=>i).filter(i=>i!==lastMiauGreeting);lastMiauGreeting=choices[r(0,choices.length-1)];say(miauGreetings[lastMiauGreeting]);animateMiau($("cat"),"greet")}
+
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const lessons=[
+{title:"O ile więcej, o ile mniej",icon:"↔",rule:"Porównujemy różnicę: od większej liczby odejmujemy mniejszą.",example:"18 − 12 = 6",tip:"Uzupełniaj mniejszą liczbę do większej, np. 12 + 6 = 18.",make(){let a=r(12,90),b=r(2,a-1),more=r(0,1);return {q:more?"O ile "+a+" jest większe od "+b+"?":"O ile "+b+" jest mniejsze od "+a+"?",ans:a-b,op:"−",hint:"Szukasz różnicy, a nie tego, ile razy liczby się różnią.",work:a+" − "+b+" = "+(a-b)}}},
+{title:"Mnożenie i dzielenie w pamięci",icon:"× ÷",rule:"Mnożenie to równe grupy. Dzielenie pozwala znaleźć liczbę grup lub ich wielkość.",example:"4 × 6 = 24\n24 ÷ 6 = 4",tip:"Nie pamiętasz 7 × 8? Oblicz 5 × 8 + 2 × 8.",make(){let a=r(2,12),b=r(2,10),d=r(0,1);return d?{q:a*b+" ÷ "+b+" = ?",ans:a,op:"÷",hint:"Jaka liczba pomnożona przez "+b+" daje "+a*b+"?",work:b+" × "+a+" = "+a*b+", więc "+a*b+" ÷ "+b+" = "+a}:{q:a+" × "+b+" = ?",ans:a*b,op:"×",hint:"To "+a+" grup po "+b+".",work:Array(a).fill(b).join(" + ")+" = "+a*b}}},
+{title:"Sprytne rachunki",icon:"✦",rule:"Rozbij trudne liczby na łatwiejsze i wykorzystaj znane działania.",example:"19 × 6 = 20 × 6 − 6 = 114",tip:"Możesz też rozdzielić 19 na 10 i 9. Wybierz łatwiejszą drogę.",make(){let n=r(2,9)*10-1,b=r(2,9);return {q:n+" × "+b+" = ?",ans:n*b,op:"×",hint:"Zaokrąglij "+n+" do "+(n+1)+", a potem odejmij jedną grupę.",work:(n+1)+" × "+b+" = "+(n+1)*b+"\n"+(n+1)*b+" − "+b+" = "+n*b}}},
+{title:"Mnożenie i dzielenie przez 10, 100, 1000",icon:"10ⁿ",rule:"Każde mnożenie przez 10 zwiększa wartość każdej cyfry dziesięciokrotnie. Dzielenie działa odwrotnie.",example:"23 × 100 = 2300\n2300 ÷ 100 = 23",tip:"Dla liczb całkowitych mnożenie przez 10, 100 i 1000 oznacza dopisanie odpowiednio 1, 2 lub 3 zer. Przy dzieleniu można skreślić tyle zer, jeśli liczba je ma.",make(){let a=r(2,85),b=[10,100,1000][r(0,2)],d=r(0,1);return d?{q:a*b+" ÷ "+b+" = ?",ans:a,op:"÷",hint:"Odwrotność mnożenia: podziel przez "+b+".",work:a*b+" ÷ "+b+" = "+a}:{q:a+" × "+b+" = ?",ans:a*b,op:"×",hint:"Policz zera w liczbie "+b+".",work:a+" × "+b+" = "+a*b}}},
+{title:"Ile razy więcej, ile razy mniej",icon:"⇄",rule:"Gdy pytamy ile razy, większą liczbę dzielimy przez mniejszą.",example:"24 ÷ 6 = 4\n24 jest 4 razy większe od 6.",tip:"O ile = różnica. Ile razy = iloraz. To dwa zupełnie różne pytania.",make(){let a=r(2,12),b=r(2,10),more=r(0,1);return {q:more?"Ile razy "+a*b+" jest większe od "+a+"?":"Ile razy "+a+" jest mniejsze od "+a*b+"?",ans:b,op:"÷",hint:"Sprawdź, ile grup po "+a+" mieści się w "+a*b+".",work:a*b+" ÷ "+a+" = "+b}}},
+{title:"Zadania tekstowe",icon:"♪",rule:"Najpierw ustal, co wiesz i czego szukasz. Dopiero potem wybierz działanie.",example:"3 albumy po 8 naklejek: 3 × 8 = 24",tip:"Narysuj grupy lub paski. Sprawdź, czy wynik pasuje do treści.",make(){let a=r(3,9),b=r(2,8),t=r(0,3);return [{q:"Miau ma "+a+" albumów po "+b+" naklejek. Ile naklejek ma razem?",ans:a*b,op:"×",hint:"Równe grupy — po tyle samo naklejek w każdym albumie.",work:a+" × "+b+" = "+a*b},{q:"Miau rozdziela "+a*b+" naklejek po równo między "+a+" kotków. Ile dostanie każdy?",ans:b,op:"÷",hint:"Podziel całość na równe części.",work:a*b+" ÷ "+a+" = "+b},{q:"Miau ma "+(a+b)+" naklejek, a Kiki ma "+a+". O ile więcej ma Miau?",ans:b,op:"−",hint:"Porównaj różnicę między dwiema liczbami.",work:(a+b)+" − "+a+" = "+b},{q:"Miau ma "+a*b+" naklejek, a Kiki "+a+". Ile razy więcej ma Miau?",ans:b,op:"÷",hint:"Porównujesz liczbę grup, nie różnicę.",work:a*b+" ÷ "+a+" = "+b}][t]}}
+];
+let current=0,phase=0,task=null,assisted=false,streak=0,mode="lesson",reviewMode=false,helpLevel=0;
+function btn(label,fn,secondary=false){let b=document.createElement("button");b.textContent=label;b.className=secondary?"secondary":"";b.onclick=fn;return b}
+
+const statsKey="miaumatyka-stats-v1";let stats={days:{},topics:{},tests:[]};
+function dayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function day(){return stats.days[dayKey()]||=( {visits:0,seconds:0,solved:0} )}
+function statSave(){if(accountUid)try{localStorage.setItem(statsKey+":"+accountUid,JSON.stringify(stats))}catch(e){}}
+let lastActivity=Date.now();["pointerdown","keydown","touchstart"].forEach(e=>document.addEventListener(e,()=>lastActivity=Date.now(),{passive:true}));setInterval(()=>{if(accountUid&&!document.hidden&&Date.now()-lastActivity<60000){day().seconds+=10;statSave()}},10000);
+function topic(i){return stats.topics[i]||={attempts:0,independent:0,solved:0,help:0}}
+const LESSON_GOAL=5;
+function legacyLessonCount(i){const p=progressData[i]||{};return p.completed||p.mastered>=3?LESSON_GOAL:Math.min(LESSON_GOAL,Math.max(0,Number(stats.topics[i]?.solved)||0,Number(p.mastered)||0))}
+function lessonCount(i){const n=progressData[i]?.paws;return Number.isFinite(n)?Math.min(LESSON_GOAL,Math.max(0,Math.floor(n))):legacyLessonCount(i)}
+function migratePaws(){let changed=false;lessons.forEach((_,i)=>{if(!Number.isFinite(progressData[i]?.paws)){const paws=legacyLessonCount(i);progressData[i]={...(progressData[i]||{}),paws,completed:paws>=LESSON_GOAL};changed=true}});if(changed)save()}
+migratePaws();
+function earnPaw(i){const before=lessonCount(i),paws=Math.min(LESSON_GOAL,before+1);if(paws>before){progressData[i]={...(progressData[i]||{}),paws,completed:paws>=LESSON_GOAL};save();return true}return false}
+function chapterTotals(c=activeChapter()){const ids=c.lessonIds.filter(i=>lessons[i]);const total=ids.length*LESSON_GOAL,paws=ids.reduce((sum,i)=>sum+lessonCount(i),0),done=ids.filter(i=>lessonComplete(i)).length;return {ids,total,paws,done,ready:ids.length>0&&done===ids.length,percent:total?Math.round(paws/total*100):0}}
+function chapterResult(id=activeChapterId){return stats.tests.filter(t=>t&&t.chapterId===id&&t.kind==="chapter-final").slice(-1)[0]||null}
+function chapterPassed(id=activeChapterId){return stats.tests.some(t=>t&&t.kind==="chapter-final"&&t.chapterId===id&&t.passed===true)}
+function lessonComplete(i){return lessonCount(i)>=LESSON_GOAL}
+let lessonStart=0,lessonReview=false,finalPlan=[],finalRecorded=false;
+function finalTotal(){return finalPlan.length}
+function finalCorrect(){return historyCards.filter(c=>c.solved&&c.firstTry===true&&!c.assisted).length}
+function finalAnswered(){return historyCards.filter(c=>c.solved).length}
+function isFinal(){return mode==="chapter-final"}
+function finalEnd(){return isFinal()&&cardIndex+1>=finalTotal()}
+function lastLessonCard(){return (mode==="lesson"&&lessonStart+cardIndex+1>=LESSON_GOAL)||finalEnd()}
+function lessonSummary(){const i=current,c=chapterForLesson(i),tot=chapterTotals(c),next=tot.ids.slice(tot.ids.indexOf(i)+1).find(j=>!lessonComplete(j))??tot.ids.find(j=>!lessonComplete(j)),done=historyCards.filter(c=>c.solved).length,independent=historyCards.filter(c=>c.solved&&!c.assisted).length;document.body.classList.remove("home-view","task-view");say(accountNick?"Brawo, "+accountNick+"! Lekcja ukończona!":"Miau! Lekcja ukończona!","happy");screen.innerHTML='<article class="panel lesson-summary"><div class="tag">⭐ '+(lessonReview?"Powtórka ukończona":"Lekcja ukończona")+'</div><h2>Brawo! '+lessonCount(i)+'/5 łapek</h2><p>'+lessons[i].title+'</p>'+pawMeter(lessonCount(i),i)+miauBubble()+'<p>W tej sesji: '+done+' rozwiązanych, w tym '+independent+' samodzielnie.</p><p>Ukończone lekcje: '+tot.done+'/'+tot.ids.length+'</p><div class="actions" id="summaryActions"></div></article>';presentMiau($("miauNoteText"),tot.ready?"Wszystkie łapki zdobyte! Czas na finał działu! 🏆🐾":pickMiau("next"),"celebrate");const a=$("summaryActions");if(tot.ready)a.append(btn("Podsumowanie działu →",chapterSummary));else if(next!==undefined)a.append(btn("Następna lekcja →",()=>openLesson(next)));a.append(btn("Powtórz lekcję",()=>openLesson(i),true),btn("Wróć do lekcji",home,true));window.scrollTo(0,0)}
+function record(i,solved,independent){const p=topic(i);p.attempts++;if(solved){p.solved++;day().solved++;if(independent)p.independent++;else p.help++}statSave()}
+function dashboard(parent=false){document.body.classList.remove("task-view","home-view");say(parent?"Tutaj znajdziesz statystyki nauki na tym urządzeniu.":"Zobacz, co już potrafisz i wybierz kolejną misję!");const rows=Object.values(stats.days),sum=k=>rows.reduce((n,d)=>n+(d[k]||0),0);screen.innerHTML='<div class="panel"><div class="tag">'+(parent?"Statystyki":"Moja mapa postępów")+'</div><h2>'+(parent?"Aktywność na tym urządzeniu":"Moje osiągnięcia")+'</h2><div class="grid" id="metrics"></div><p class="metric-note">Postępy i aktywność są zapisywane lokalnie. '+(parent?"Czas to przybliżony czas aktywnej strony (bez dłuższej bezczynności). Otwarcia oznaczają załadowania strony, nie unikalne sesje.":"Każda lekcja to nowa umiejętność!")+'</p></div><div class="panel"><h2>Co ćwiczyć?</h2><div id="topicRows"></div></div><div class="panel"><h2>Ostatnie 7 dni</h2><div id="activityRows"></div><div class="actions" id="dashButtons"></div></div>';
+ const metrics=parent?[["Dni aktywności",rows.filter(d=>d.seconds||d.solved).length],["Otwarcia",sum("visits")],["Czas aktywny (min)",Math.round(sum("seconds")/60)],["Ukończone zadania",sum("solved")]]:[["Ukończone lekcje",lessons.filter((_,i)=>lessonComplete(i)).length+" / "+lessons.length],["Rozwiązane zadania",sum("solved")]];
+ metrics.forEach(([label,value])=>{const x=document.createElement("div");x.className="metric-card";x.innerHTML='<div class="metric-label">'+label+'</div><div class="metric-value">'+value+'</div>';$("metrics").append(x)});
+ lessons.forEach((l,i)=>{const p=topic(i),m=lessonCount(i);const row=document.createElement("div");row.className="lab";row.innerHTML='<strong>'+l.title+'</strong><p>'+(m>=LESSON_GOAL?"⭐ Ukończona":m>0?"🐾 W trakcie":p.attempts?"🌱 Warto powtórzyć":"🌱 Do odkrycia")+'</p>'+pawMeter(m,i)+'<small>'+m+'/5 rozwiązanych zadań'+(parent?" · ukończone: "+p.solved+" · samodzielne: "+p.independent+" · z pomocą: "+p.help:"")+'</small>';row.append(document.createElement("br"),btn("Ćwicz",()=>openLesson(i),true));$("topicRows").append(row)});
+ for(let offset=6;offset>=0;offset--){const d=new Date();d.setDate(d.getDate()-offset);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),v=stats.days[k]||{};const row=document.createElement("p");row.textContent=k+" · "+Math.round((v.seconds||0)/60)+" min · "+(v.solved||0)+" zadań";$("activityRows").append(row)}
+ $("dashButtons").append(btn("Wróć do akademii",home,true),btn(parent?"Moje postępy":"Statystyki",()=>dashboard(!parent),true));if(parent)$("dashButtons").append(btn("Eksport statystyk",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({stats,progress:progressData},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="miaumatyka-postepy.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},true))
+}
+
+
+const lessonLooks=[
+ {title:"O ile więcej lub mniej",art:'<rect x="8" y="17" width="93" height="13" rx="6" fill="#ffffff"/><rect x="8" y="17" width="60" height="13" rx="6" fill="#cf4a84"/><rect x="8" y="38" width="56" height="13" rx="6" fill="#cf4a84"/><path d="M66 58v7h35v-7" fill="none" stroke="#a12762" stroke-width="2.5"/><text x="83" y="79" font-size="12" font-weight="800" text-anchor="middle" fill="#a12762">?</text>',cat:"#fff3f7",ear:"#ed9cbe",accent:"#a12762"},
+ {title:"Mnożenie i dzielenie",art:'<g fill="#fff" stroke="#70bfa8" stroke-width="1.5"><rect x="8" y="15" width="39" height="39" rx="9"/><rect x="53" y="15" width="39" height="39" rx="9"/></g><g fill="#249b7d"><circle cx="19" cy="27" r="4"/><circle cx="35" cy="27" r="4"/><circle cx="19" cy="42" r="4"/><circle cx="35" cy="42" r="4"/><circle cx="64" cy="27" r="4"/><circle cx="80" cy="27" r="4"/><circle cx="64" cy="42" r="4"/><circle cx="80" cy="42" r="4"/></g><text x="50" y="74" text-anchor="middle" font-size="17" font-weight="800" fill="#126b55">×  ÷</text>',cat:"#f4fffb",ear:"#8ad7bf",accent:"#126b55"},
+ {title:"Sprytne rachunki",art:'<rect x="7" y="14" width="88" height="30" rx="10" fill="#fffaf0"/><text x="51" y="34" text-anchor="middle" font-weight="850" font-size="15" fill="#8a5109">19 × 6</text><path d="M15 54h57l-7-6m7 6-7 6" fill="none" stroke="#a86a15" stroke-width="2.5" stroke-linecap="round"/><path d="M89 42L76 60h11l-5 18 21-25H91l7-11Z" fill="#e5a331"/><text x="40" y="75" text-anchor="middle" font-size="12" font-weight="750" fill="#8a5109">20 × 6 − 6</text>',cat:"#fffaf0",ear:"#f0c265",accent:"#8a5109"},
+ {title:"Razy i przez 10, 100, 1000",art:'<g fill="#fff" stroke="#a4bceb"><rect x="5" y="20" width="23" height="32" rx="6"/><rect x="31" y="20" width="23" height="32" rx="6"/><rect x="57" y="20" width="23" height="32" rx="6"/><rect x="83" y="20" width="23" height="32" rx="6"/></g><g font-size="17" font-weight="800" fill="#3159ae" text-anchor="middle"><text x="16" y="42">2</text><text x="42" y="42">3</text><text x="68" y="42">0</text><text x="94" y="42">0</text></g><text x="55" y="73" text-anchor="middle" font-size="14" font-weight="800" fill="#3159ae">× 100</text>',cat:"#f1f7ff",ear:"#9eb9ef",accent:"#3159ae"},
+ {title:"Ile razy więcej lub mniej",art:'<g fill="#fff" stroke="#bca0ed"><rect x="6" y="16" width="30" height="25" rx="6"/><rect x="40" y="16" width="30" height="25" rx="6"/><rect x="74" y="16" width="30" height="25" rx="6"/></g><g fill="#8d65d1"><rect x="11" y="21" width="20" height="15" rx="4"/><rect x="45" y="21" width="20" height="15" rx="4"/><rect x="79" y="21" width="20" height="15" rx="4"/><rect x="6" y="51" width="30" height="25" rx="6"/></g><text x="70" y="69" font-size="17" font-weight="800" fill="#6336ab">3 ×</text>',cat:"#faf5ff",ear:"#c2a3f4",accent:"#6336ab"},
+ {title:"Zadania tekstowe",art:'<path d="M9 15h83q7 0 7 7v29q0 7-7 7H33L20 69V58H9q-5 0-5-7V22q0-7 5-7Z" fill="#fff8f4" stroke="#e9b29b" stroke-width="1.5"/><path d="M16 28h55M16 38h45M16 48h32" stroke="#c27a5c" stroke-width="3" stroke-linecap="round"/><text x="83" y="47" text-anchor="middle" font-size="26" font-weight="850" fill="#a34724">?</text>',cat:"#fff5ee",ear:"#efb294",accent:"#a34724"}
+];
+const lessonWideArt=["<g transform=\"translate(20 9)\"><rect x=\"0\" y=\"5\" width=\"135\" height=\"12\" rx=\"6\" fill=\"#eadce4\"/><rect x=\"0\" y=\"5\" width=\"86\" height=\"12\" rx=\"6\" fill=\"#cf4a84\"/><rect x=\"0\" y=\"28\" width=\"79\" height=\"12\" rx=\"6\" fill=\"#cf4a84\"/><path d=\"M88 46v7h47v-7\" fill=\"none\" stroke=\"#a12762\" stroke-width=\"2.5\"/><text x=\"111.5\" y=\"69\" font-size=\"15\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#a12762\">?</text></g>","<g transform=\"translate(12 0)\" fill=\"#fff\" stroke=\"#70bfa8\" stroke-width=\"1.5\"><rect x=\"16\" y=\"10\" width=\"58\" height=\"44\" rx=\"10\"/><rect x=\"82\" y=\"10\" width=\"58\" height=\"44\" rx=\"10\"/></g><g transform=\"translate(12 0)\" fill=\"#249b7d\"><circle cx=\"33\" cy=\"24\" r=\"5\"/><circle cx=\"57\" cy=\"24\" r=\"5\"/><circle cx=\"33\" cy=\"41\" r=\"5\"/><circle cx=\"57\" cy=\"41\" r=\"5\"/><circle cx=\"99\" cy=\"24\" r=\"5\"/><circle cx=\"123\" cy=\"24\" r=\"5\"/><circle cx=\"99\" cy=\"41\" r=\"5\"/><circle cx=\"123\" cy=\"41\" r=\"5\"/></g><text x=\"90\" y=\"73\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#126b55\">×  ÷</text>","<rect x=\"15\" y=\"9\" width=\"150\" height=\"29\" rx=\"9\" fill=\"#fffaf0\"/><text x=\"90\" y=\"29\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"850\" fill=\"#8a5109\">19 × 6</text><path d=\"M28 49h99l-7-6m7 6-7 6\" fill=\"none\" stroke=\"#a86a15\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M146 39l-15 21h11l-5 18 23-25h-13l9-14z\" fill=\"#e5a331\"/><text x=\"79\" y=\"72\" font-size=\"14\" font-weight=\"750\" text-anchor=\"middle\" fill=\"#8a5109\">20 × 6 − 6</text>","<g fill=\"#fff\" stroke=\"#a4bceb\"><rect x=\"12\" y=\"12\" width=\"34\" height=\"35\" rx=\"7\"/><rect x=\"52\" y=\"12\" width=\"34\" height=\"35\" rx=\"7\"/><rect x=\"92\" y=\"12\" width=\"34\" height=\"35\" rx=\"7\"/><rect x=\"132\" y=\"12\" width=\"34\" height=\"35\" rx=\"7\"/></g><g font-size=\"19\" font-weight=\"800\" fill=\"#3159ae\" text-anchor=\"middle\"><text x=\"29\" y=\"36\">2</text><text x=\"69\" y=\"36\">3</text><text x=\"109\" y=\"36\">0</text><text x=\"149\" y=\"36\">0</text></g><text x=\"90\" y=\"71\" font-size=\"17\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#3159ae\">× 100</text>","<g fill=\"#fff\" stroke=\"#bca0ed\"><rect x=\"16\" y=\"10\" width=\"43\" height=\"31\" rx=\"7\"/><rect x=\"68\" y=\"10\" width=\"43\" height=\"31\" rx=\"7\"/><rect x=\"120\" y=\"10\" width=\"43\" height=\"31\" rx=\"7\"/></g><g fill=\"#8d65d1\"><rect x=\"22\" y=\"16\" width=\"31\" height=\"19\" rx=\"4\"/><rect x=\"74\" y=\"16\" width=\"31\" height=\"19\" rx=\"4\"/><rect x=\"126\" y=\"16\" width=\"31\" height=\"19\" rx=\"4\"/><rect x=\"16\" y=\"49\" width=\"43\" height=\"25\" rx=\"7\"/></g><text x=\"106\" y=\"69\" font-size=\"19\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6336ab\">3 ×</text>","<path d=\"M21 10h139q7 0 7 7v36q0 7-7 7H56L37 74V60H21q-7 0-7-7V17q0-7 7-7z\" fill=\"#fff8f4\" stroke=\"#e9b29b\" stroke-width=\"1.5\"/><path d=\"M30 25h92M30 36h77M30 47h57\" stroke=\"#c27a5c\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"144\" y=\"47\" text-anchor=\"middle\" font-size=\"29\" font-weight=\"850\" fill=\"#a34724\">?</text>"];
+function lessonIllustration(i){const a=lessonLooks[i];return '<span class="chapter-art-panel" aria-hidden="true"><svg class="lesson-art chapter-art" viewBox="0 0 180 82" focusable="false">'+(lessonWideArt[i]||'<g transform="translate(34 -3)">'+a.art+'</g>')+'</svg></span>'}
+const chapters=[{id:"1",name:"Dział 1",title:"Działania na liczbach",lessonIds:[0,1,2,3,4,5]}];
+let activeChapterId="1";
+function activeChapter(){return chapters.find(c=>c.id===activeChapterId)||chapters[0]}
+function chapterIds(){return activeChapter().lessonIds.filter(i=>lessons[i])}
+function chapterForLesson(i){return chapters.find(c=>c.lessonIds.includes(i))||activeChapter()}
+function renderChapterPicker(){
+ const box=$("chapterOptions"),menu=$("chapterSwitch");if(!box||!menu)return;
+ menu.open=false;box.replaceChildren();
+ const inTask=document.body.classList.contains("task-view");
+ chapters.forEach(c=>{const ids=c.lessonIds.filter(i=>lessons[i]);if(!ids.length)return;const done=ids.filter(i=>lessonComplete(i)).length,b=btn("",()=>{if(inTask)stashTask();activeChapterId=c.id;menu.open=false;home()});b.className="chapter-option";b.setAttribute("aria-current",c.id===activeChapterId?"true":"false");b.innerHTML='<span><strong>'+c.name+'</strong><small>'+c.title+' · '+done+'/'+ids.length+'</small></span><span aria-hidden="true">'+(c.id===activeChapterId?'✓':'→')+'</span>';box.append(b)});
+ if(inTask){const label=document.createElement("div");label.className="chapter-shortcuts-title";label.textContent="Lekcje · "+activeChapter().name;box.append(label);
+ chapterIds().forEach((i,n)=>{const b=btn("",()=>{menu.open=false;if(mode==="lesson"&&current===i)return;stashTask();openLesson(i)});b.className="chapter-lesson-link";b.setAttribute("aria-current",mode==="lesson"&&current===i?"true":"false");b.innerHTML='<span class="chapter-lesson-number l'+i+'">'+(n+1)+'</span><span class="chapter-lesson-name">'+lessonLooks[i].title+'</span><span class="chapter-lesson-score">'+(lessonCount(i)+"/"+LESSON_GOAL+(lessonComplete(i)?" ✓":""))+'</span>';box.append(b)})}
+}
+function pawMeter(n,i,goal=LESSON_GOAL,label="Zdobyte łapki"){const count=Math.max(0,Math.min(goal,n));return '<div class="lesson-paw-meter l'+i+'" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+count+'"><div class="lesson-paw-track" style="--paw-count:'+goal+'">'+Array.from({length:goal},(_,j)=>miniPaw(j<count)).join("")+'</div><span class="paw-count">'+count+'/'+goal+' 🐾</span></div>'}
+function miniPaw(done){return '<svg class="mini-paw'+(done?' done':'')+'" viewBox="0 0 64 58" focusable="false"><ellipse cx="9.5" cy="21" rx="6.8" ry="9.5" transform="rotate(-27 9.5 21)"/><ellipse cx="23" cy="11.5" rx="7.5" ry="10"/><ellipse cx="41" cy="11.5" rx="7.5" ry="10"/><ellipse cx="54.5" cy="21" rx="6.8" ry="9.5" transform="rotate(27 54.5 21)"/><path d="M32 25C23 25 21 32 15 38C8 45 12 54 21 55C26 56 29 53 32 53C35 53 38 56 43 55C52 54 56 45 49 38C43 32 41 25 32 25Z"/></svg>'}
+
+const homeCheers=[["Każda gwiazda ma swój debiut. Zaczynamy pierwszy hit! 🎤🐾","Miau szykuje mikrofon! Wybierz lekcję i zaczynamy. 🎧✨"],["Pierwszy hit na playliście! Mój ogon już tańczy. 🎶😺","Jedna lekcja za nami. Koci fandom bije brawo! 👏💜"],["Dwa hity gotowe! Miau robi taniec radości. 💃🐾","Dwie lekcje zaliczone! Nasz koci zespół nabiera rytmu. 🎵😸"],["Połowa trasy koncertowej! Miau macha lightstickiem! 💜🎤","Trzy z sześciu! Mój ogon tańczy półmetkową choreografię. 🪩🐱"],["Cztery hity! Jeszcze dwa i wielki finał. 🎶⭐","Koci fandom szaleje! Zostały tylko dwie lekcje. 🙌🐾"],["Ostatnia lekcja do finału! Miau szykuje konfetti. 🎉🐱","Pięć hitów na koncie. Czas na wielki bis! ✨🎤"],["Cała trasa zaliczona! Miau robi taniec zwycięstwa! 🏆🎊","Sześć na sześć! Nawet mój ogon bije brawo! 👏😻"]];
+let previousHomeCheer="";
+function journeyPaw(n,i,number=i+1){
+ const done=n>=LESSON_GOAL,pct=Math.max(0,Math.min(1,n/LESSON_GOAL)),clip="pawProgress"+i;
+ const shape='<ellipse cx="9.5" cy="21" rx="6.8" ry="9.5" transform="rotate(-27 9.5 21)"/><ellipse cx="23" cy="11.5" rx="7.5" ry="10" transform="rotate(-10 23 11.5)"/><ellipse cx="41" cy="11.5" rx="7.5" ry="10" transform="rotate(10 41 11.5)"/><ellipse cx="54.5" cy="21" rx="6.8" ry="9.5" transform="rotate(27 54.5 21)"/><path d="M32 25C23 25 21 32 15 38C8 45 12 54 21 55C26 56 29 53 32 53C35 53 38 56 43 55C52 54 56 45 49 38C43 32 41 25 32 25Z"/>';
+ return '<button type="button" id="pawLesson'+i+'" class="journey-stop l'+i+(done?' stage-done':n>0?' stage-started':'')+'" aria-label="Lekcja '+number+', '+n+' z '+LESSON_GOAL+' zadań. '+(done?'Powtórz':n?'Kontynuuj':'Zacznij')+'" title="Otwórz lekcję '+number+'"><svg class="journey-paw" viewBox="0 0 64 58" focusable="false"><defs><clipPath id="'+clip+'"><rect x="0" y="0" width="'+(64*pct)+'" height="58"/></clipPath></defs><g class="paw-base">'+shape+'</g><g class="paw-fill" clip-path="url(#'+clip+')">'+shape+'</g><text class="paw-label" x="32" y="43" text-anchor="middle" dominant-baseline="middle">'+(done?'✓':number)+'</text></svg></button>';
+}
+function homeProgressMarkup(){
+ const ids=chapterIds(),counts=ids.map(i=>lessonCount(i)),total=counts.filter(n=>n>=LESSON_GOAL).length,solvedCount=counts.reduce((a,b)=>a+b,0),percent=ids.length?Math.round(solvedCount/(ids.length*LESSON_GOAL)*100):0;
+ const pool=ids.length===6?homeCheers[total]:[total===ids.length?"Cały dział zaliczony! 🏆🐾":"Każde zadanie to krok do przodu! 🎶🐾"];const choices=pool.filter(x=>x!==previousHomeCheer);previousHomeCheer=choices.length?choices[r(0,choices.length-1)]:pool[0];
+ return '<section class="home-progress progress-stage"><div class="home-progress-top"><div><div class="journey-tag">TWOJA MATEMATYCZNA TRASA · '+activeChapter().name+'</div><h2>Twój postęp</h2></div><div class="journey-score"><strong>'+total+'<small>/'+ids.length+'</small></strong><span>lekcji</span></div></div><div class="journey-meter" role="group" aria-label="Wybierz lekcję. Ukończono '+total+' z '+ids.length+'"><div class="journey-track" style="--journey-columns:'+Math.min(6,Math.max(1,ids.length))+'">'+ids.map((i,n)=>journeyPaw(counts[n],i,n+1)).join("")+'</div></div><div class="journey-detail"><span>'+solvedCount+' / '+(LESSON_GOAL*ids.length)+' zadań do zaliczenia lekcji</span><strong>'+percent+'% łapek</strong></div><div class="journey-cheer"><span class="journey-miau"><img src="miau-v2.webp" alt="" width="44" height="44"></span><div><strong>Miau</strong><p>'+previousHomeCheer+'</p></div></div></section>';
+}
+function home(){document.body.classList.remove("task-view");document.body.classList.add("home-view");historyCards=[];cardIndex=-1;say(accountNick?"Cześć, "+accountNick+"! Poćwiczymy dziś razem? 🎧🐾":"Hej! Poćwiczymy dziś razem? 🎧🐾");animateMiau($("cat"),"greet");scheduleMiauBlink();renderChapterPicker();screen.innerHTML='<div class="chapter-heading"><div class="tag">'+activeChapter().name+'</div><h2>'+activeChapter().title+'</h2></div>'+homeProgressMarkup()+(chapterTotals().ready?'<div class="chapter-final-card" id="chapterFinalCard"></div>':'')+'<div class="section-title"><h2>Wybierz lekcję</h2><span>'+chapterIds().length+' tematów</span></div><div class="lesson-grid" id="tiles"></div><div class="section-title"><h2>Trening</h2></div><div class="quick-modes" id="modes"></div><div class="home-links" id="homeLinks"></div>';
+chapterIds().forEach((i,n)=>{const l=lessons[i];$("pawLesson"+i).onclick=()=>openLesson(i);const a=lessonLooks[i],m=lessonCount(i),done=m>=LESSON_GOAL;let b=btn("",()=>openLesson(i));b.className="tile lesson-card l"+i+(done?" lesson-done":m>0?" lesson-started":"");b.innerHTML='<div class="lesson-card-top"><div class="tag">Lekcja '+(n+1)+'</div><span class="lesson-status">'+(done?"✓ Zaliczone":m>0?"W trakcie":"Nowa")+'</span></div>'+lessonIllustration(i)+'<strong>'+a.title+'</strong><div class="lesson-mini-progress" aria-hidden="true">'+Array.from({length:LESSON_GOAL},(_,n)=>miniPaw(n<m)).join("")+'</div><div class="lesson-bottom"><small>'+m+'/'+LESSON_GOAL+' zadań</small><span class="lesson-cta">'+(done?"Powtórz":m>0?"Kontynuuj":"Zacznij")+' <span aria-hidden="true">→</span></span></div>'; $("tiles").append(b)});
+[["↻","Trening mieszany",()=>startMixed(false)],["↔","O ile czy ile razy?",startComparison],["✦","Powtórz trudniejsze",()=>startMixed(true)]].forEach(([icon,label,fn])=>{const b=btn("",fn);b.innerHTML='<span class="quick-icon" aria-hidden="true">'+icon+'</span><strong>'+label+'</strong>';$( "modes").append(b)});
+if($("chapterFinalCard")){const box=$("chapterFinalCard");box.innerHTML='<div class="tag">🏆 '+(chapterPassed()?"Finał zaliczony":"Wszystkie lekcje ukończone")+'</div><h2>Finał działu</h2><p>'+chapterTotals().paws+'/'+chapterTotals().total+' łapek zdobytych! '+(chapterPassed()?"Możesz wrócić do testu.":"Sprawdź, co już potrafisz.")+'</p>';box.append(btn("Podsumowanie i test →",chapterSummary))}
+$("homeLinks").append(btn("Moje postępy",()=>dashboard(false),true),btn("Statystyki",()=>dashboard(true),true));window.scrollTo(0,0)}
+
+function openLesson(i){activeChapterId=chapterForLesson(i).id;current=i;phase=3;mode="lesson";reviewMode=false;lessonReview=lessonComplete(i);lessonStart=lessonReview?0:lessonCount(i);historyCards=[];cardIndex=-1;newTask()}
+const phases=["Zrozum","Odkryj","Z Miau","Samodzielnie","Utrwal"];
+function frame(){document.body.classList.remove("home-view");document.body.classList.add("task-view");renderChapterPicker();let l=lessons[current];const label=isFinal()?"Finał działu":mode==="compare"?"Porównywanie liczb":mode==="mixed"?(reviewMode?"Powtórz trudniejsze":"Trening mieszany"):"Lekcja "+(chapterForLesson(current).lessonIds.indexOf(current)+1);let counter=isFinal()?(cardIndex+1)+" / "+finalTotal():mode==="lesson"?(lessonStart+cardIndex+1)+" / "+LESSON_GOAL:cardIndex+1;
+ screen.innerHTML='<article class="panel task-card" id="taskCard"><div class="tag">'+label+' · '+(lessonReview&&mode==="lesson"?"Powtórka ":"Zadanie ")+counter+'</div><div id="taskProgress">'+taskProgressMarkup()+'</div>'+miauBubble()+'<h2>'+(mode==="compare"?"O ile czy ile razy?":l.title)+'</h2><div id="body"></div><div class="actions" id="buttons"></div><div class="task-nav" id="taskNav"></div></article>'}
+function taskProgressMarkup(){if(isFinal())return '<div class="final-task-counter"><span>Rozwiązane: '+finalAnswered()+'/'+finalTotal()+'</span><span>Samodzielnie za 1. razem: '+finalCorrect()+'</span></div>'+pawMeter(finalAnswered(),4,finalTotal(),"Rozwiązane zadania testu");if(mode==="lesson")return pawMeter(lessonCount(current),current)+(lessonReview?'<div class="review-session">Zaliczona lekcja ✓ · Powtórka: '+historyCards.filter(c=>c.solved).length+'/5</div>':'');return '<div class="review-session">Łapki tej lekcji</div>'+pawMeter(lessonCount(current),current)}
+function syncTaskProgress(){const el=$("taskProgress");if(el)el.innerHTML=taskProgressMarkup();renderChapterPicker()}
+function renderLesson(){frame();let l=lessons[current];if(phase<2){say(phase===0?"Najpierw zrozummy zasadę.":"Poznajmy szybszą metodę!");$("body").innerHTML='<p>'+ (phase===0?l.rule:l.tip)+'</p><div class="equation">'+l.example+'</div>';$("buttons").append(btn("Dalej",()=>{phase++;if(phase===2)newTask();else renderLesson()}));return}newTask()}
+function pickMixed(){let ids=chapterIds();if(reviewMode){let weak=ids.filter(i=>!lessonComplete(i));if(weak.length)ids=weak}current=ids[r(0,ids.length-1)]}
+
+function chapterSummary(){
+ const t=chapterTotals(),last=chapterResult();if(!t.ready){home();return}
+ document.body.classList.remove("home-view","task-view");say("Miau! Czas na wielki finał!","happy");
+ screen.innerHTML='<article class="panel lesson-summary chapter-summary"><div class="tag">🏆 '+activeChapter().name+' · Podsumowanie</div><h2>'+activeChapter().title+'</h2><div class="chapter-trophy">🏆</div><h3>'+t.paws+'/'+t.total+' łapek zdobytych!</h3><p>Wszystkie '+t.ids.length+' lekcji ukończone.</p>'+t.ids.map(i=>'<div class="chapter-result-row"><strong>'+lessonLooks[i].title+'</strong>'+pawMeter(lessonCount(i),i)+'</div>').join("")+miauBubble()+'<div class="final-rules"><strong>Test mieszany – '+t.ids.length*2+' zadań</strong><p>Po dwa zadania z każdej lekcji, w losowej kolejności. Wynik liczy poprawne odpowiedzi za pierwszym razem, bez pomocy. Do zaliczenia: co najmniej 80%.</p>'+(last?'<p>Ostatni wynik: '+last.correct+'/'+last.total+' · '+(last.passed?"Zaliczony ✓":"Spróbuj ponownie")+'</p>':'')+'</div><div class="actions" id="finalActions"></div></article>';
+ presentMiau($("miauNoteText"),"Wszystkie łapki są Twoje! Gotowa na wielki finał? 🎤🏆","celebrate");$("finalActions").append(btn(last?"Powtórz test":"Rozpocznij test →",startFinal),btn("Wróć do działu",home,true));window.scrollTo(0,0)
+}
+function startFinal(){const t=chapterTotals();if(!t.ready){home();return}finalPlan=t.ids.flatMap(i=>[i,i]);for(let i=finalPlan.length-1;i>0;i--){const j=r(0,i);[finalPlan[i],finalPlan[j]]=[finalPlan[j],finalPlan[i]]}finalRecorded=false;mode="chapter-final";lessonReview=false;reviewMode=false;historyCards=[];cardIndex=-1;phase=3;newTask()}
+function finalSummary(){
+ if(!isFinal()||finalAnswered()<finalTotal())return;
+ const total=finalTotal(),correct=finalCorrect(),passed=correct*5>=total*4;
+ if(!finalRecorded){stats.tests.push({kind:"chapter-final",chapterId:activeChapterId,date:new Date().toISOString(),correct,total,passed});statSave();finalRecorded=true}
+ document.body.classList.remove("home-view","task-view");say(passed?(accountNick?"Brawo, "+accountNick+"! Finał zaliczony!":"Miau! Finał zaliczony!"):"Miau! Każda próba to nauka!",passed?"happy":"");
+ screen.innerHTML='<article class="panel lesson-summary chapter-summary"><div class="tag">Finał działu · Wynik</div><div class="chapter-trophy">'+(passed?"🏆":"🌟")+'</div><h2>'+(passed?"Finał zaliczony!":"Dobra próba!")+'</h2><h3>'+correct+'/'+total+' samodzielnie za pierwszym razem</h3>'+pawMeter(correct,4,total,"Wynik testu")+'<p>'+Math.round(correct/total*100)+'% · Próg zaliczenia: 80%</p>'+miauBubble()+'<div class="actions" id="finalActions"></div></article>';
+ presentMiau($("miauNoteText"),passed?"Wielki finał! Koci fandom bije brawo! 🏆🎉":"Jeszcze jedna próba? Każdy trening przybliża Cię do celu! 💜🐾",passed?"celebrate":"greet");$("finalActions").append(btn("Wróć do działu",home),btn("Powtórz test",startFinal,true));window.scrollTo(0,0)
+}
+function celebratePaw(i){
+ if(miauReduced())return;
+ const old=$("pawReward");if(old)old.remove();
+ const el=document.createElement("div");el.id="pawReward";el.className="paw-reward l"+i;el.setAttribute("aria-hidden","true");el.innerHTML='<div class="paw-reward-inner">'+miniPaw(true)+'<strong>+1 łapka!</strong></div>';document.body.append(el);const m=screen.querySelector(".miau-mini");if(m){animateMiau(m,"greet");if(typeof m.getBoundingClientRect==="function"){const b=m.getBoundingClientRect();el.style.setProperty("--reward-x",(b.left+b.width*.78-window.innerWidth/2)+"px");el.style.setProperty("--reward-y",(b.top+b.height*.48-window.innerHeight/2)+"px")}}el.addEventListener("animationend",e=>{if(e.target===el)el.remove()});window.setTimeout(()=>el.remove(),1700)
+}
+function startMixed(review){mode="mixed";reviewMode=review;historyCards=[];cardIndex=-1;pickMixed();phase=3;newTask()}
+function startComparison(){mode="compare";reviewMode=false;historyCards=[];cardIndex=-1;phase=3;newTask()}
+function makeComparison(previous){
+ const lo=previous?previous.lo:r(3,12), times=previous?previous.times:r(2,8), hi=lo*times;
+ const more=previous?previous.more:!!r(0,1), ratio=previous?!previous.ratio:!!r(0,1);
+ const ans=ratio?times:hi-lo;
+ return {lo,times,more,ratio,q:(ratio?"Ile razy ":"O ile ")+(more?hi+" jest większe od "+lo+"?":lo+" jest mniejsze od "+hi+"?"),ans,op:ratio?"÷":"−",hint:ratio?"Pytanie „ile razy” oznacza, że szukamy liczby równych grup. Podziel większą liczbę przez mniejszą.":"Pytanie „o ile” oznacza, że szukamy różnicy. Odejmij mniejszą liczbę od większej.",work:hi+(ratio?" ÷ ":" − ")+lo+" = "+ans};
+}
+let historyCards=[],cardIndex=-1,solved=false;
+
+const miauMessages={"0":["Rozgrzej łapki! Czas na matematyczny debiut! 🐾🎤","Mikrofon gotowy, łapki gotowe. Zaczynamy! 🎤😺","Miau, czas na pierwszy hit tej lekcji! 🎶✨","Nawet największa gwiazda zaczyna od próby. 💜⭐"],"1":["Pierwszy hit zaliczony! Miau jest Twoim największym fanem. 🎉😻","Jedno zadanie za nami. Mój ogon już łapie rytm! 🎵🐾","Pierwszy krok choreografii gotowy. Lecimy dalej! 💃✨","Miau! Pierwsza matematyczna nuta trafiona. 🎶😺"],"2":["Te rachunki mają lepszy rytm niż mój ulubiony K-pop! 🎧🎶","Dwa hity za nami! Rozgrzewka łapek działa. 🐾💪","Miau robi fan chant: da-sz ra-dę! 📣💜","Jeszcze trzy zadania i finał. Koci zespół kibicuje! 🐱✨"],"3":["Dwa zadania do finału! Moje łapki już tańczą choreografię! 💃🎵","Trzy hity na koncie! Mój ogon tańczy w rytm. 🎶😸","Finał już blisko. Miau szykuje lightstick! 💜✨","Jeszcze dwa zadania. Kocia ekipa trzyma łapki! 🐾🤞"],"4":["Ostatnie zadanie! Czas na wielki finał! 🎤⭐","Jeszcze jeden hit! Miau szykuje konfetti. 🎉🐱","Ostatni krok choreografii. Dasz radę! 💃💜","Jedno zadanie do bisu. Kocie łapki gotowe do braw! 👏🐾"],"5":["Standing ovation! Nawet mój ogon bije brawo! 👏😻","Pięć na pięć! Miau robi zwycięski taniec. 🏆💃","Wielki finał! Koci fandom szaleje! 🎊🎶","Konfetti dla Ciebie, chrupki dla Miau! Lekcja gotowa. 🎉🐟"],"wrong":["Spokojnie! Nawet idole K-popu muszą ćwiczyć przed koncertem. 💜🎤","Ups! Moja łapka też czasem trafia w zły klawisz. 🙈🐾","Każdy kotek ma dziewięć żyć, a Ty masz kolejną próbę! 🐱💪","To tylko próba, nie koncert. Spróbuj jeszcze raz! 🎶🤍","Miau też czasem gubi rytm. Znajdźmy go razem! 🎧🐾","Koci fandom nie znika po jednej pomyłce. Kibicuję Ci! 🫶😺"],"next":["Jeden koncert za nami! Czas na kolejny hit? 🎤✨","Matematyczna gwiazda w trasie koncertowej! ⭐🎶","Nie chowaj jeszcze łapek! Kolejna misja czeka! 🐾😸","Miau ma już playlistę na następną lekcję! 🎧💜","Koci fandom prosi o bis! Może następna lekcja? 👏🎵"],"all":["Wszystkie sześć lekcji! Miau ogłasza wielką trasę koncertową! 🏆🎤","Cała akademia zaliczona! Mój ogon tańczy z radości. 🎊😻"],"practice":["Miau jest Twoim największym fanem. Ćwiczymy! 💜🐱","Łapki w rytm, głowa do liczenia! 🐾🎶","Czas na matematyczny hit! 🎤✨"],"practiceDone":["Miau! Kolejny hit zaliczony. 🎉😸","Koci fandom bije brawo! 👏💜","Dobra robota! Mój ogon tańczy. 💃🐾"]};
+function pickMiau(kind,previous=""){const pool=miauMessages[kind]||miauMessages.practice;const choices=pool.filter(x=>x!==previous);return choices[r(0,choices.length-1)]||pool[0]}
+function miauBubble(){
+ const taskView=document.body.classList.contains("task-view");
+ return '<div class="miau-note'+(taskView?' miau-integrated':'')+'"><span class="miau-avatar"><img class="miau-mini'+(taskView?' miau-cutout':'')+'" src="miau-v2.webp" width="220" height="209" alt="'+(taskView?'Miau, koci przewodnik':'')+'"></span><div class="miau-copy"><strong>Miau</strong><span id="miauNoteText" aria-live="polite"></span></div></div>'
+}
+function presentMiau(el,message,motion="greet"){
+ if(!el||el.textContent===message)return false;
+ el.textContent=message;
+ const note=typeof el.closest==="function"?el.closest(".miau-note"):null;
+ if(!note||miauReduced())return true;
+ const avatar=note.querySelector(".miau-avatar"),img=note.querySelector(".miau-mini");
+ if(!avatar||!img)return true;
+ note.classList.remove("miau-arriving");
+ const width=avatar.offsetWidth||42;
+ const shift=Math.max(0,(note.clientWidth||width)/2-width/2-(avatar.offsetLeft||0));
+ const scale=Math.min(3,104/width);
+ note.style.setProperty("--miau-enter-x",shift+"px");
+ note.style.setProperty("--miau-enter-scale",String(scale));
+ note.style.setProperty("--miau-enter-y",Math.max(0,(width*scale-width)/2-12)+"px");
+ void note.offsetWidth;
+ note.classList.add("miau-arriving");
+ animateMiau(img,motion);
+ return true;
+}
+function showMiau(kind,refresh=false){const el=$("miauNoteText");if(!el)return;const motion=kind==="wrong"?"think":solved?"celebrate":"greet";const card=historyCards[cardIndex];if(!card){presentMiau(el,pickMiau(kind),motion);return}if(refresh||card.miauKind!==kind||!card.miauText){card.miauText=pickMiau(kind,card.miauText);card.miauKind=kind}presentMiau(el,solved&&accountNick?accountNick+", "+card.miauText:card.miauText,motion)}
+function cardMiauKind(){return mode==="lesson"&&!lessonReview?lessonCount(current):solved?"practiceDone":"practice"}
+
+function newTask(){if(isFinal()){current=finalPlan[historyCards.length];task=lessons[current].make()}else if(mode==="compare"){const previous=historyCards.length%2===1?historyCards[historyCards.length-1].task:null;task=makeComparison(previous);current=task.ratio?4:0}else task=lessons[current].make();assisted=false;helpLevel=0;solved=false;historyCards.push({current,task,assisted:false,helpLevel:0,solved:false,firstTry:true,value:"",feedback:""});cardIndex=historyCards.length-1;renderTask()}
+function stashTask(){if(cardIndex<0||!historyCards[cardIndex]||!$("number"))return;Object.assign(historyCards[cardIndex],{current,task,assisted,helpLevel,solved,value:$("number").value,feedback:$("feedback").classList.contains("hide")?"":($("feedback").firstChild?.textContent||"")})}
+function restoreTask(index){stashTask();cardIndex=index;const s=historyCards[index];({current,task,assisted,helpLevel,solved}=s);renderTask()}
+function nextTask(){if(!solved)return;stashTask();if(cardIndex+1<historyCards.length){restoreTask(cardIndex+1);return}if(lastLessonCard()){if(isFinal())finalSummary();else lessonSummary();return}if(mode==="mixed")pickMixed();newTask()}
+function prevTask(){if(cardIndex>0)restoreTask(cardIndex-1)}
+function endPractice(){stashTask();const last=historyCards[historyCards.length-1];if(isFinal()&&finalAnswered()>=finalTotal()){finalSummary();return}if(mode==="lesson"&&last?.solved&&lessonStart+historyCards.length>=LESSON_GOAL){lessonSummary();return}home()}
+function renderTask(){frame();const saved=historyCards[cardIndex];showMiau(saved.miauKind==="wrong"&&!solved?"wrong":cardMiauKind());say("Wpisz wynik lub poproś Miau o pomoc.");$("body").innerHTML='<p class="equation" id="question">'+task.q+'</p><form id="form"><label for="number">Twój wynik</label><input id="number" type="number" step="1" required inputmode="numeric" placeholder="?" autocomplete="off"><div class="actions"><button type="submit">Sprawdź odpowiedź</button></div></form><div class="feedback hide" id="feedback" role="status"></div><div class="actions" id="helpActions"></div><dialog class="help-sheet" id="helpSheet" aria-labelledby="sheetTitle"><div class="sheet-head" id="sheetHead"><span class="sheet-handle" aria-hidden="true"></span><div class="sheet-title"><div class="sheet-heading"><div class="sheet-kicker">TWÓJ KOCI PRZEWODNIK</div><h2 id="sheetTitle">Pomoc Miau</h2></div><button type="button" class="sheet-close" id="closeHelp" aria-label="Zamknij pomoc"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="sheet-stages" id="helpStages" aria-label="Etapy pomocy"></div></div><div class="sheet-content"><div class="sheet-miau-row"><div class="sheet-chat"><span class="sheet-sender">Miau</span><p class="sheet-message" id="helpMessage" aria-live="polite"></p></div><div class="sheet-mascot"><img class="help-miau miau-cutout" src="miau-v2.webp" width="220" height="209" alt=""></div></div><div id="optionalHelp"></div><div class="actions" id="sheetActions"></div></div></dialog>';$("number").value=saved.value;$("form").onsubmit=e=>{e.preventDefault();check()};$("helpActions").append(btn("Miau, pomóż mi!",giveHelp,true));$("closeHelp").onclick=closeHelp;$("helpSheet").addEventListener("close",()=>{if($("number")&&!$("number").disabled)$("number").focus({preventScroll:true})});$("helpSheet").addEventListener("click",e=>{if(e.target===$("helpSheet")){const b=$("helpSheet").getBoundingClientRect();if(e.clientY<b.top||e.clientX<b.left||e.clientX>b.right)closeHelp()}});const prev=btn("← Poprzednie",prevTask,true);prev.disabled=cardIndex===0;$("taskNav").append(prev);const end=btn("Zakończ",endPractice);end.className="end-practice";$("taskNav").append(end);const note=document.createElement("small");note.textContent="Przesuń w prawo, aby wrócić.";if(cardIndex===0)note.textContent="";$("taskNav").append(note);wireSwipe($("taskCard"),(dx,dy)=>{if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.5||$("helpSheet").open)return;if(dx<0&&solved)nextTask();if(dx>0&&cardIndex>0)prevTask()});wireSwipe($("sheetHead"),(dx,dy)=>{if(dy>60&&dy>Math.abs(dx)*1.5)closeHelp()},true);if(solved)finishCard();else if(saved.feedback)feedback(saved.feedback);window.scrollTo(0,0)}
+function wireSwipe(el,fn,allowControls=false){let start=null;el.addEventListener("touchstart",e=>{start=null;if(e.touches.length!==1||(!allowControls&&e.target.closest("input,button,dialog,summary")))return;const t=e.touches[0];start=[t.clientX,t.clientY]},{passive:true});el.addEventListener("touchend",e=>{if(!start||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;fn(dx,dy)},{passive:true});el.addEventListener("touchcancel",()=>start=null,{passive:true})}
+function closeHelp(){const d=$("helpSheet");if(d?.open)d.close()}
+function finishCard(){const s=historyCards[cardIndex];let contrast="";if(mode==="compare"&&cardIndex%2===1){const hi=task.lo*task.times;contrast="\n\nTe same liczby, dwa różne pytania:\nO ile? "+hi+" − "+task.lo+" = "+(hi-task.lo)+"\nIle razy? "+hi+" ÷ "+task.lo+" = "+task.times}feedback("Brawo! "+task.work+(assisted?"\nRozwiązanie z pomocą.":"\nSamodzielne rozwiązanie!")+contrast,false);$("form").querySelectorAll("button,input").forEach(el=>el.disabled=true);$("helpActions").replaceChildren();if(lastLessonCard()){$("buttons").replaceChildren(btn(isFinal()?"Zobacz wynik →":"Podsumowanie →",nextTask))}else{$("buttons").replaceChildren(btn("Następne zadanie →",nextTask))}$("taskNav").querySelector("small").textContent=lastLessonCard()?"Przesuń w lewo, aby zakończyć.":"Przesuń w lewo, aby przejść dalej.";syncTaskProgress();showMiau(cardMiauKind())}
+function exampleFor(i,t){if(mode==="compare")return "Przykład z tymi samymi liczbami: 20 i 5.\nO ile więcej? 20 − 5 = 15.\nIle razy więcej? 20 ÷ 5 = 4.\nZwróć uwagę na słowa w swoim pytaniu.";if(i===0)return "Przykład: O ile 15 jest większe od 9? 15 − 9 = 6.";
+if(i===1)return t.op==="÷"?"Przykład: 24 ÷ 6 = 4, bo 6 × 4 = 24.":"Przykład: 3 × 4 = 4 + 4 + 4 = 12.";
+if(i===2)return "Przykład: 29 × 4 = 30 × 4 − 4 = 120 − 4 = 116.";
+if(i===3)return t.op==="÷"?"Przykład: 3500 ÷ 100 = 35. Każda cyfra przesuwa się o dwa miejsca w prawo.":"Przykład: 23 × 100 = 2300. Każda cyfra przesuwa się o dwa miejsca w lewo.";
+if(i===4||t.q.includes("Ile razy"))return "Przykład: 18 jest 3 razy większe od 6, bo 18 ÷ 6 = 3.";
+if(t.op==="−")return "Przykład: Miau ma 12 naklejek, Kiki 8. Różnica: 12 − 8 = 4.";
+if(t.op==="÷")return "Przykład: 12 naklejek dla 3 kotków. Każdy dostaje 4, bo 12 ÷ 3 = 4.";
+return "Przykład: 3 albumy po 4 naklejki. Razem 3 × 4 = 12.";}
+function giveHelp(){if(solved)return;assisted=true;if(helpLevel===0)helpLevel=1;renderHelp();const d=$("helpSheet");if(!d.open)d.showModal();animateMiau(d.querySelector(".help-miau"),"think")}
+function renderHelp(){
+ const message=$("helpMessage"),actions=$("sheetActions"),box=$("optionalHelp"),stages=$("helpStages");
+ actions.replaceChildren();
+ const labels=["Wskazówka","Sposób","Rozwiązanie"];
+ stages.innerHTML=labels.map((name,i)=>'<span class="sheet-stage'+(i+1===helpLevel?' active':i+1<helpLevel?' passed':'')+'"'+(i+1===helpLevel?' aria-current="step"':'')+'><i aria-hidden="true">'+(i+1<helpLevel?'✓':i+1)+'</i>'+name+'</span>').join("");
+ if(helpLevel===1){
+  message.textContent=task.hint+"\n\n"+exampleFor(current,task)+"\nSpróbuj obliczyć swoje zadanie. 🐾";
+  box.replaceChildren();actions.append(btn("Pokaż mi sposób →",()=>{helpLevel=2;renderHelp()}));
+ }else if(helpLevel===2){
+  message.textContent=task.hint+"\nZobacz, jak to policzyć. 💜";
+  if(!box.firstChild){const lab=visualLab(task);lab.open=true;box.append(lab)}
+  actions.append(btn("Pokaż całe rozwiązanie →",()=>{helpLevel=3;renderHelp()},true));
+ }else{
+  box.replaceChildren();message.textContent="Rozwiązanie:\n"+task.work+"\nWpisz wynik i spróbuj następnego zadania samodzielnie. 🌟";
+ }
+ actions.append(btn("Wróć do zadania",closeHelp,helpLevel!==3));
+ const d=$("helpSheet");if(d?.open){animateMiau(d.querySelector(".help-miau"),helpLevel===3?"celebrate":"think")}
+}
+function visualLab(t){
+ const host=document.createElement("details");host.className="lab";host.open=false;host.innerHTML='<summary><strong>Przykład krok po kroku</strong></summary><p></p><div class="lab-stage"></div><div class="lab-grid lab-controls"></div><p class="lab-status" aria-live="polite"></p>';
+ const guide=host.querySelector("p"),stage=host.querySelector(".lab-stage"),controls=host.querySelector(".lab-controls"),status=host.querySelector(".lab-status");
+ host.addEventListener("toggle",()=>{if(host.open)assisted=true});
+ const [first,second]=(t.q.match(/\d+/g)||[]).map(Number);const a=current===5&&t.op==="÷"&&!t.q.includes("Ile razy")?first:first,b=second;
+ function add(label,fn){const el=btn(label,()=>{assisted=true;fn()},true);el.type="button";controls.append(el);return el}
+ function bar(n,max,label){const p=document.createElement("div");p.textContent=label;const track=document.createElement("div");track.className="lab-track";const fill=document.createElement("div");fill.className="lab-fill";fill.style.width=(n/max*100)+"%";track.append(fill);stage.append(p,track)}
+ if(current===3){
+  let value=a,step=0,limit=Math.round(Math.log10(b));guide.textContent="Przesuwaj cyfry o jedno miejsce. Każdy krok to "+(t.op==="×"?"mnożenie":"dzielenie")+" przez 10.";
+  function draw(){stage.replaceChildren();const grid=document.createElement("div");grid.className="lab-places";const digits=String(value).padStart(5,"0");["Dzies. tys.","Tysiące","Setki","Dziesiątki","Jedności"].forEach((label,i)=>{const cell=document.createElement("div");cell.innerHTML="<small>"+label+"</small><strong>"+digits[i]+"</strong>";grid.append(cell)});stage.append(grid);status.textContent=step+" z "+limit+" kroków: "+value;next.disabled=step===limit}
+  const next=add("Przesuń cyfry",()=>{if(step<limit){step++;value=t.op==="×"?value*10:value/10;draw()}});add("Od nowa",()=>{value=a;step=0;draw()});draw();
+ }else if(current===2){
+ let step=0;guide.textContent="Zamień trudne mnożenie na łatwe, a potem odejmij jedną grupę.";
+ function draw(){stage.replaceChildren();const steps=[[a+" × "+b,"Nasze zadanie"],[(a+1)+" × "+b+" = "+((a+1)*b),"Zaokrąglamy "+a+" do "+(a+1)], [((a+1)*b)+" − "+b+" = "+t.ans,"Odejmujemy jedną dodatkową grupę"]];for(let i=0;i<=step;i++){const card=document.createElement("div");card.className="lab";card.innerHTML='<div class="tag">'+steps[i][1]+'</div><div class="equation">'+steps[i][0]+'</div>';stage.append(card)}status.textContent=step===0?"Zobacz, jak uprościć rachunek.":step===1?"Policzyliśmy o jedną grupę za dużo. Co teraz?":"Gotowe! Wpisz wynik w pole odpowiedzi.";next.textContent=step===0?"Pokaż łatwiejsze mnożenie":step===1?"Odejmij dodatkową grupę":"Wpisz wynik";next.disabled=false}
+ const next=add("Pokaż łatwiejsze mnożenie",()=>{if(step===2){closeHelp();return}step=Math.min(2,step+1);draw()});add("Od nowa",()=>{step=0;draw()});draw();
+ }else if(t.op==="−"||current===4||t.q.includes("Ile razy")){
+  let hi=Math.max(a,b),lo=Math.min(a,b),ratio=t.op==="÷",n=0,limit=ratio?hi/lo:hi-lo;
+  guide.textContent=ratio?"Sprawdź, ile krótszych pasków mieści się w dłuższym.":"Uzupełnij krótszy pasek do długości większego.";
+  function draw(){stage.replaceChildren();bar(hi,hi,"Większa: "+hi);bar(lo,hi,"Mniejsza: "+lo);bar(ratio?n*lo:lo+n,hi,ratio?"Ułożone części: "+n:"Uzupełniamy: "+lo+" + "+n);status.textContent=n===limit?(ratio?"Liczba części: ":"Różnica: ")+limit:"Naciśnij przycisk, aby zobaczyć wynik porównania.";next.disabled=n===limit}
+  const next=add(ratio?"Pokaż równe części":"Pokaż różnicę",()=>{n=limit;draw()});add("Od nowa",()=>{n=0;draw()});draw();
+ }else{
+  const division=t.op==="÷",count=division?b:a,each=division?a/b:b,total=count*each;let step=0;
+  guide.textContent=division?"Rozdzielamy "+total+" naklejek po równo między "+count+" kotków. Każdy kotek musi dostać tyle samo.":"Mamy "+count+" albumów. W każdym ma być po "+each+" naklejek. Zobacz, jak powstają równe grupy.";
+  function draw(){stage.replaceChildren();const grid=document.createElement("div");grid.className="star-bowls";for(let i=0;i<count;i++){const card=document.createElement("div");card.className="group-card";const title=document.createElement("strong");title.textContent=(division?"🐱 Kot ":"📒 Album ")+(i+1);const items=document.createElement("div");items.className="group-items";for(let j=0;j<step;j++){const dot=document.createElement("span");dot.textContent="●";dot.setAttribute("aria-hidden","true");items.append(dot)}const label=document.createElement("small");label.textContent=step+" szt.";card.append(title,items,label);grid.append(card)}stage.append(grid);status.textContent=step===each?(division?"Każdy dostał tyle samo. Policz naklejki u jednego kotka.":"Wszystkie albumy gotowe. Policz naklejki razem."):"Rozłożono "+(count*step)+" z "+total+" naklejek.";next.disabled=step===each;next.textContent=division?"Rozdaj po równo":"Pokaż równe grupy"}
+  const next=add(division?"Rozdaj po równo":"Pokaż równe grupy",()=>{step=each;draw()});add("Od nowa",()=>{step=0;draw()});draw();
+
+ }
+ return host;
+}
+
+function feedback(t,dismiss=true){const f=$("feedback");f.classList.remove("hide");f.replaceChildren();const msg=document.createElement("span");msg.textContent=t;f.append(msg);if(dismiss){const close=btn("Zamknij",()=>{f.classList.add("hide");$("number")?.focus({preventScroll:true})},true);close.classList.add("feedback-close");f.append(close)}}
+function chooseOp(op){if(op!==task.op){assisted=true;feedback(task.hint+"\nWróć do pytania i wybierz inne działanie.");say("Dobrze, że próbujesz. Sprawdźmy, czego szukamy.","think");return}$("ops").querySelectorAll("button").forEach(b=>b.disabled=true);$("answer").innerHTML='<p>Teraz oblicz wynik.</p><form id="form"><label for="number">Twój wynik</label><br><input id="number" type="number" step="1" required inputmode="numeric"><div class="actions"><button>Sprawdź rozumowanie</button></div></form>';$("form").onsubmit=e=>{e.preventDefault();check()};if(phase===2){feedback(task.hint);say("To właściwe działanie. Teraz spróbuj policzyć.")}else say("Dobre działanie! Teraz oblicz wynik.")}
+function check(){
+ if(solved)return;const v=$("number").value;if(v==="")return;
+ if(Number(v)!==task.ans){record(current,false,false);if(historyCards[cardIndex])historyCards[cardIndex].firstTry=false;feedback("Jeszcze nie. Spróbuj ponownie albo naciśnij „Miau, pomóż mi!”.");$("number").focus({preventScroll:true});$("number").select();return}
+ record(current,true,!assisted);const gained=!isFinal()&&earnPaw(current);solved=true;stashTask();finishCard();stashTask();if(gained)celebratePaw(current);say(accountNick?"Brawo, "+accountNick+"! Świetnie!":"Miau! Świetnie!","happy")
+}
+let installPrompt=null,installConfirmed=false;
+function isInstalled(){return installConfirmed||navigator.standalone===true||(typeof window.matchMedia==="function"&&window.matchMedia("(display-mode: standalone)").matches)}
+function syncInstall(){const box=$("installApp");if(box)box.hidden=!!isInstalled()}
+function installationInstructions(ua){
+ if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1))return "Otwórz MiauMatykę w Safari. Stuknij Udostępnij, wybierz „Dodaj do ekranu początkowego”, a potem „Dodaj”.";
+ if(/Android/i.test(ua))return "Otwórz MiauMatykę w Chrome. Stuknij menu ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”. Jeżeli jesteś w przeglądarce wewnątrz innej aplikacji, najpierw otwórz stronę w Chrome.";
+ return "W Chrome lub Edge otwórz menu przeglądarki i wybierz opcję instalacji MiauMatyki (może też pojawić się ikona instalacji w pasku adresu).";
+}
+function openInstallHelp(){const d=$("installDialog");$("installInstructions").textContent=installationInstructions(navigator.userAgent||"");if(!d.open)d.showModal()}
+async function requestInstall(){
+ if(isInstalled()){syncInstall();return}
+ if(!installPrompt){openInstallHelp();return}
+ const event=installPrompt;installPrompt=null;
+ try{await event.prompt();await event.userChoice}catch(e){openInstallHelp()}
+ syncInstall();
+}
+if(typeof window.addEventListener==="function"){
+ window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;syncInstall()});
+ window.addEventListener("appinstalled",()=>{installConfirmed=true;installPrompt=null;syncInstall()});
+}
+if(typeof window.matchMedia==="function")window.matchMedia("(display-mode: standalone)").addEventListener?.("change",syncInstall);
+$("installButton").onclick=requestInstall;$("installClose").onclick=$("installDone").onclick=()=>{$("installDialog").close()};syncInstall();
+function prepareLaunch(){
+ const preview=typeof location.search==="string"&&/(?:^|[?&])intro=1(?:&|$)/.test(location.search);
+ if(preview||navigator.standalone===true)document.body.classList.add("launch-preview");
+}
+prepareLaunch();
+$("miauTap").addEventListener("click",greetMiau);
+document.addEventListener("click",e=>{const menu=$("chapterSwitch");if(menu?.open&&!menu.contains(e.target))menu.open=false});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("chapterSwitch")?.open){$("chapterSwitch").open=false;$("chapterSwitch").querySelector("summary")?.focus()}});
+
+document.addEventListener("click",e=>{const el=e.target.closest?.(".miau-avatar,.sheet-mascot,.journey-miau");if(el){const img=el.querySelector("img");if(img&&!miauReduced())animateMiau(img,"greet")}});
+$("home").onclick=home;$("brandHome").addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();home();window.scrollTo(0,0)});home();
+window.miauAccounts={
+ activate(uid,nick){if(accountUid===uid){accountNick=nick;return}accountUid=uid;accountNick=nick;progressData={};stats={days:{},topics:{},tests:[]};try{progressData=JSON.parse(localStorage.getItem(key+":"+uid)||"{}")||{}}catch(e){}try{const old=JSON.parse(localStorage.getItem(statsKey+":"+uid)||"null");if(old&&old.days&&old.topics&&Array.isArray(old.tests))stats=old}catch(e){}migratePaws();day().visits++;lastActivity=Date.now();statSave();home()},
+ deactivate(){accountUid=null;accountNick="";progressData={};stats={days:{},topics:{},tests:[]};historyCards=[];cardIndex=-1;screen.replaceChildren();document.getElementById("accountIdentity").textContent=""}
+};
+</script><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, reload, getIdToken, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDocFromServer, setDoc, updateDoc, onSnapshot, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+// Public Firebase web configuration. No Analytics or Admin SDK credentials.
+const firebaseConfig = {
+  "apiKey": "AIzaSyB8yVEOXX_GTMyqn1so-IZp1wdtzK5CiuI",
+  "authDomain": "miaumatyka.firebaseapp.com",
+  "projectId": "miaumatyka",
+  "storageBucket": "miaumatyka.firebasestorage.app",
+  "messagingSenderId": "273480223324",
+  "appId": "1:273480223324:web:a2d45f6174b91251a17499"
+};
+
+
+const $=id=>document.getElementById(id), gate=$("accountGate"), main=$("academyMain"), form=$("accountForm"), msg=$("accountMessage"), controls=$("accountControls"), adminList=$("adminList");
+const bridge=window.miauAccounts;
+let auth,db,mode="login",busy=false,profileStop,adminStop,generation=0;
+const notify=(s)=>{msg.textContent=s};
+const nick=()=> $("accountNick").value.trim();
+const email=()=> $("accountEmail").value.trim();
+const button=(label,action)=>{const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=label;b.addEventListener("click",()=>run(action));return b};
+function lock(){main.hidden=true;gate.hidden=false;bridge.deactivate()}
+function stop(){profileStop?.();adminStop?.();profileStop=adminStop=undefined}
+function setMode(next){mode=next;$("accountPassword").value="";$("accountNickRow").hidden=mode!=="register";$("accountNick").required=mode==="register";$("accountPasswordRow").hidden=mode==="reset";$("accountPassword").required=mode!=="reset";$("accountPassword").autocomplete=mode==="register"?"new-password":"current-password";$("accountSubmit").textContent=mode==="register"?"Załóż konto":mode==="reset"?"Wyślij link":"Zaloguj się";$("accountTitle").textContent=mode==="register"?"Dołącz do MiauMatyki":mode==="reset"?"Odzyskaj hasło":"Witaj w MiauMatyce";form.hidden=false;controls.replaceChildren(button(mode==="login"?"Załóż konto":"Wróć do logowania",()=>{setMode(mode==="login"?"register":"login");notify("")}));if(mode==="login")controls.append(button("Nie pamiętam hasła",()=>{setMode("reset");notify("")}));adminList.replaceChildren()}
+const errors={"auth/invalid-credential":"Nieprawidłowy e-mail lub hasło.","auth/email-already-in-use":"Konto może już istnieć. Spróbuj się zalogować lub odzyskać hasło.","auth/weak-password":"Wybierz silniejsze hasło.","auth/too-many-requests":"Zbyt wiele prób. Spróbuj później.","auth/network-request-failed":"Sprawdź połączenie z internetem.","permission-denied":"Brak dostępu. Sprawdź konfigurację lub status konta."};
+async function run(action){if(busy)return;busy=true;$("accountSubmit").disabled=true;try{await action()}catch(e){notify(errors[e.code]||"Nie udało się wykonać operacji. Spróbuj ponownie.")}finally{busy=false;$("accountSubmit").disabled=false}}
+function showSigned(label){lock();form.hidden=true;adminList.replaceChildren();$("accountTitle").textContent=label;controls.replaceChildren(button("Wyloguj się",()=>signOut(auth)))}
+function profileRef(u){return doc(db,"profiles",u.uid)}
+async function createProfile(u,name){if(name.length<1||name.length>32)throw new Error("invalid nick");await setDoc(profileRef(u),{nick:name,email:u.email,status:"pending",createdAt:serverTimestamp()})}
+function showAdmin(u){showSigned("Panel administratora");notify("Zatwierdzaj wyłącznie znane Ci konta. Blokada odcina dostęp do danych aplikacji. Usuwanie kont Firebase Authentication wykonuj w konsoli.");adminStop=onSnapshot(collection(db,"profiles"),snapshot=>{adminList.replaceChildren();snapshot.forEach(d=>{const p=d.data(),row=document.createElement("article"),title=document.createElement("strong"),detail=document.createElement("p");row.className="panel";title.textContent=p.nick;detail.textContent=p.email+" · "+(p.createdAt?.toDate?.().toLocaleDateString("pl-PL")||"")+" · "+({pending:"Oczekuje",approved:"Aktywne",blocked:"Zablokowane"}[p.status]||"Nieznany status");row.append(title,detail);for(const [label,status] of [["Zatwierdź","approved"],["Zablokuj","blocked"]])if(p.status!==status)row.append(button(label,()=>updateDoc(d.ref,{status})));adminList.append(row)})},()=>notify("Nie udało się pobrać listy kont."))}
+async function watch(u){const id=++generation;stop();lock();notify("");if(!u){setMode("login");return}showSigned("Sprawdzamy konto");try{await reload(u);await getIdToken(u,true);if(id!==generation)return;
+if(!u.emailVerified){showSigned("Potwierdź swój e-mail");notify("Otwórz link w wiadomości e-mail, a potem wróć tutaj.");controls.prepend(button("E-mail już potwierdzony",()=>watch(u)),button("Wyślij link ponownie",async()=>{await sendEmailVerification(u);notify("Link wysłany.")}));return}
+const admin=await getDocFromServer(doc(db,"admins",u.uid));if(id!==generation)return;if(admin.exists()&&admin.data().active===true){showAdmin(u);return}
+const own=await getDocFromServer(profileRef(u));if(id!==generation)return;
+if(!own.exists()){showSigned("Uzupełnij swój nick");const input=document.createElement("input");input.maxLength=32;input.placeholder="Twój nick";input.setAttribute("aria-label","Twój nick");input.value=u.displayName||"";controls.prepend(input,button("Zapisz nick",async()=>{await createProfile(u,input.value.trim());await watch(u)}));return}
+profileStop=onSnapshot(profileRef(u),{includeMetadataChanges:true},snap=>{if(id!==generation)return;if(snap.metadata.fromCache){showSigned("Sprawdzamy dostęp");notify("Połącz się z internetem, aby potwierdzić dostęp do konta.");return}const p=snap.data();if(!p||p.status!=="approved"){showSigned(p?.status==="blocked"?"Konto zablokowane":"Czekasz na akceptację");notify(p?.status==="blocked"?"Skontaktuj się z administratorem.":"Administrator musi zaakceptować Twoje konto.");return}gate.hidden=true;main.hidden=false;bridge.activate(u.uid,p.nick);$("accountIdentity").textContent=p.nick;},()=>{showSigned("Nie udało się sprawdzić konta");notify("Połącz się z internetem i zaloguj ponownie.")});
+}catch(e){if(id===generation){showSigned("Nie udało się sprawdzić konta");notify(errors[e.code]||"Sprawdź konfigurację i połączenie.")}}}
+form.addEventListener("submit",e=>{e.preventDefault();run(async()=>{if(mode==="reset"){try{await sendPasswordResetEmail(auth,email())}catch(e){if(e.code!=="auth/user-not-found")throw e}notify("Jeśli konto istnieje, otrzymasz link do zmiany hasła.");return}if(mode==="register"){const name=nick();if(!name||name.length>32){notify("Podaj nick od 1 do 32 znaków.");return}const credential=await createUserWithEmailAndPassword(auth,email(),$("accountPassword").value);await updateProfile(credential.user,{displayName:name});await createProfile(credential.user,name);await sendEmailVerification(credential.user);$("accountPassword").value="";await watch(credential.user);return}await signInWithEmailAndPassword(auth,email(),$("accountPassword").value);$("accountPassword").value=""})});
+$("accountLogout").onclick=()=>run(()=>signOut(auth));
+$("accountRename").onclick=()=>run(async()=>{const u=auth.currentUser;if(!u)return;const name=window.prompt("Nowy nick (maks. 32 znaki)",$("accountIdentity").textContent)?.trim();if(name&&name.length<=32)await updateDoc(profileRef(u),{nick:name})});
+if(!firebaseConfig){form.hidden=true;notify("Logowanie nie jest jeszcze skonfigurowane. Wymagana konfiguracja projektu Firebase.");}else{try{const app=initializeApp(firebaseConfig);auth=getAuth(app);auth.languageCode="pl";db=getFirestore(app);setMode("login");onAuthStateChanged(auth,u=>watch(u))}catch(e){form.hidden=true;notify("Nie można uruchomić Firebase. Sprawdź konfigurację.")}}
+</script></body></html>
