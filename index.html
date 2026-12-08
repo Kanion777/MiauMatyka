@@ -607,7 +607,7 @@ function finalSummary(){
  if(!isFinal()||finalAnswered()<finalTotal())return;
  const total=finalTotal(),correct=finalCorrect(),passed=correct*5>=total*4;
  if(!finalRecorded){stats.tests.push({kind:"chapter-final",chapterId:activeChapterId,date:new Date().toISOString(),correct,total,passed});statSave();finalRecorded=true}
- document.body.classList.remove("home-view","task-view");say(passed?"Miau! Finał zaliczony!":"Miau! Każda próba to nauka!",passed?"happy":"");
+ document.body.classList.remove("home-view","task-view");say(passed?(accountNick?"Brawo, "+accountNick+"! Finał zaliczony!":"Miau! Finał zaliczony!"):"Miau! Każda próba to nauka!",passed?"happy":"");
  screen.innerHTML='<article class="panel lesson-summary chapter-summary"><div class="tag">Finał działu · Wynik</div><div class="chapter-trophy">'+(passed?"🏆":"🌟")+'</div><h2>'+(passed?"Finał zaliczony!":"Dobra próba!")+'</h2><h3>'+correct+'/'+total+' samodzielnie za pierwszym razem</h3>'+pawMeter(correct,4,total,"Wynik testu")+'<p>'+Math.round(correct/total*100)+'% · Próg zaliczenia: 80%</p>'+miauBubble()+'<div class="actions" id="finalActions"></div></article>';
  presentMiau($("miauNoteText"),passed?"Wielki finał! Koci fandom bije brawo! 🏆🎉":"Jeszcze jedna próba? Każdy trening przybliża Cię do celu! 💜🐾",passed?"celebrate":"greet");$("finalActions").append(btn("Wróć do działu",home),btn("Powtórz test",startFinal,true));window.scrollTo(0,0)
 }
@@ -651,7 +651,7 @@ function presentMiau(el,message,motion="greet"){
  animateMiau(img,motion);
  return true;
 }
-function showMiau(kind,refresh=false){const el=$("miauNoteText");if(!el)return;const motion=kind==="wrong"?"think":solved?"celebrate":"greet";const card=historyCards[cardIndex];if(!card){presentMiau(el,pickMiau(kind),motion);return}if(refresh||card.miauKind!==kind||!card.miauText){card.miauText=pickMiau(kind,card.miauText);card.miauKind=kind}presentMiau(el,card.miauText,motion)}
+function showMiau(kind,refresh=false){const el=$("miauNoteText");if(!el)return;const motion=kind==="wrong"?"think":solved?"celebrate":"greet";const card=historyCards[cardIndex];if(!card){presentMiau(el,pickMiau(kind),motion);return}if(refresh||card.miauKind!==kind||!card.miauText){card.miauText=pickMiau(kind,card.miauText);card.miauKind=kind}presentMiau(el,solved&&accountNick?accountNick+", "+card.miauText:card.miauText,motion)}
 function cardMiauKind(){return mode==="lesson"&&!lessonReview?lessonCount(current):solved?"practiceDone":"practice"}
 
 function newTask(){if(isFinal()){current=finalPlan[historyCards.length];task=lessons[current].make()}else if(mode==="compare"){const previous=historyCards.length%2===1?historyCards[historyCards.length-1].task:null;task=makeComparison(previous);current=task.ratio?4:0}else task=lessons[current].make();assisted=false;helpLevel=0;solved=false;historyCards.push({current,task,assisted:false,helpLevel:0,solved:false,firstTry:true,value:"",feedback:""});cardIndex=historyCards.length-1;renderTask()}
