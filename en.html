@@ -1233,7 +1233,7 @@ window.miauAccounts={
 };
 </script><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, reload, getIdToken, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, doc, getDocFromServer, getDocsFromServer, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, doc, getDocFromServer, getDocsFromServer, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, runTransaction, query, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 // Public Firebase web configuration. No Analytics or Admin SDK credentials.
 const firebaseConfig = {
   "apiKey": "AIzaSyB8yVEOXX_GTMyqn1so-IZp1wdtzK5CiuI",
@@ -1253,7 +1253,7 @@ const nick=()=> $("accountNick").value.trim();
 const email=()=> $("accountEmail").value.trim();
 const button=(label,action)=>{const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=label;b.addEventListener("click",()=>run(action));return b};
 function lock(){window.miauNavSet("root");stopCloud();$("accountMenu").open=false;$("syncState").hidden=true;$("syncState").textContent="";main.hidden=true;gate.hidden=false;bridge.deactivate()}
-function stop(){profileStop?.();adminStop?.();profileStop=adminStop=undefined}
+function stop(){profileStop?.();adminStop?.();profileStop=adminStop=undefined;stopApprovalAlert()}
 function setMode(next){window.miauNavSet(next==="login"?"root":"auth");mode=next;$("accountPassword").value="";$("accountNickRow").hidden=mode!=="register";$("accountNick").required=mode==="register";$("accountPasswordRow").hidden=mode==="reset";$("accountPassword").required=mode!=="reset";$("accountPassword").autocomplete=mode==="register"?"new-password":"current-password";$("accountSubmit").textContent=mode==="register"?"Create account":mode==="reset"?"Send link":"Sign in";$("accountTitle").textContent=mode==="register"?"Join MiauMatyka":mode==="reset"?"Reset password":"Welcome to MiauMatyka";form.hidden=false;controls.replaceChildren(button(mode==="login"?"Create account":"Back to sign-in",()=>{setMode(mode==="login"?"register":"login");notify("")}));if(mode==="login")controls.append(button("Forgot password",()=>{setMode("reset");notify("")}));adminList.replaceChildren()}
 const errors={"auth/invalid-credential":"Incorrect email or password.","auth/email-already-in-use":"An account may already exist. Try signing in or resetting your password.","auth/weak-password":"Choose a stronger password.","auth/too-many-requests":"Too many attempts. Try again later.","auth/network-request-failed":"Check your internet connection.","permission-denied":"Access denied. Check your configuration or account status."};
 async function run(action){if(busy)return;busy=true;$("accountSubmit").disabled=true;try{await action()}catch(e){notify(errors[e.code]||"The action failed. Try again.")}finally{busy=false;$("accountSubmit").disabled=false}}
@@ -1387,18 +1387,38 @@ function adminStatsPanel(uid){
  return box;
 }
 
+// Admin-only live approval reminder. No extra Firestore writes or personal information in the alert.
+let approvalAlertStop, approvalAlert;
+function stopApprovalAlert(){approvalAlertStop?.();approvalAlertStop=undefined;approvalAlert?.remove();approvalAlert=undefined}
+function watchApprovalAlert(u,adminView){
+ stopApprovalAlert();
+ const pl=document.documentElement.lang==="pl";
+ const alert=document.createElement("div"), status=document.createElement("span"), open=document.createElement("button");
+ approvalAlert=alert;alert.id="adminApprovalAlert";alert.hidden=true;
+ Object.assign(alert.style,{position:"fixed",right:"12px",bottom:"calc(12px + env(safe-area-inset-bottom, 0px))",zIndex:"1000",maxWidth:"min(340px, calc(100vw - 24px))",padding:"12px",borderRadius:"14px",background:"#fff4d1",color:"#392400",border:"1px solid #c79030",boxShadow:"0 4px 20px #0003"});
+ status.setAttribute("role","status");status.setAttribute("aria-live","polite");status.style.display="block";status.style.fontWeight="700";
+ open.type="button";open.className="secondary";open.style.marginTop="8px";open.textContent=pl?"Sprawdź zgłoszenia":"Review requests";
+ open.addEventListener("click",()=>{if(approvalAlert!==alert)return;if(adminView){const row=adminList.querySelector('[data-approval-pending="true"]');(row||adminList).scrollIntoView({behavior:"auto",block:"center"});row?.querySelector("button")?.focus({preventScroll:true})}else{$("accountAdmin").click()}});
+ alert.append(status,open);document.body.append(alert);
+ approvalAlertStop=onSnapshot(query(collection(db,"profiles"),where("status","==","pending")),{includeMetadataChanges:true},snap=>{
+  if(approvalAlert!==alert||snap.metadata.fromCache)return;
+  const n=snap.docs.filter(d=>d.id!==u.uid).length;
+  status.textContent=pl?"🔔 Konta oczekujące na zatwierdzenie: "+n:"🔔 Accounts awaiting approval: "+n;
+  alert.hidden=n===0;
+ },()=>{if(approvalAlert===alert)alert.hidden=true});
+}
 function showAdmin(u,ownProfile){showSigned("Admin panel");if(ownProfile?.status==="approved")window.miauNavSet("admin");notify("Approve only accounts you know. Delete Firebase Authentication accounts in the console. Your practice progress is separate from students’ progress.");
 controls.prepend(button(ownProfile?.status==="approved"?"Back to MiauMatyka":"Activate your practice profile",async()=>{
  if(!ownProfile){const name=window.prompt("Your practice nickname",u.displayName||"Administrator")?.trim();if(!name||name.length>32)return;await createProfile(u,name)}
  if(ownProfile?.status!=="approved")await updateDoc(profileRef(u),{status:"approved"});
  await watch(u);
-}));adminStop=onSnapshot(collection(db,"profiles"),snapshot=>{adminList.replaceChildren();snapshot.forEach(d=>{const p=d.data(),row=document.createElement("article"),title=document.createElement("strong"),detail=document.createElement("p");row.className="panel";title.textContent=p.nick;detail.textContent=p.email+" · "+(p.createdAt?.toDate?.().toLocaleDateString("en-US")||"")+" · "+({pending:"Pending",approved:"Active",blocked:"Blocked"}[p.status]||"Unknown status");row.append(title,detail);if(d.id===u.uid){const self=document.createElement("small");self.textContent="Your account · administrator";row.append(self)}else for(const [label,status] of [["Approve","approved"],["Block","blocked"]])if(p.status!==status)row.append(button(label,()=>updateDoc(d.ref,{status})));row.append(adminStatsPanel(d.id));adminList.append(row)})},()=>notify("Unable to load accounts."))}
+}));adminStop=onSnapshot(collection(db,"profiles"),snapshot=>{adminList.replaceChildren();snapshot.forEach(d=>{const p=d.data(),row=document.createElement("article"),title=document.createElement("strong"),detail=document.createElement("p");row.className="panel";if(p.status==="pending"&&d.id!==u.uid)row.dataset.approvalPending="true";title.textContent=p.nick;detail.textContent=p.email+" · "+(p.createdAt?.toDate?.().toLocaleDateString("en-US")||"")+" · "+({pending:"Pending",approved:"Active",blocked:"Blocked"}[p.status]||"Unknown status");row.append(title,detail);if(d.id===u.uid){const self=document.createElement("small");self.textContent="Your account · administrator";row.append(self)}else for(const [label,status] of [["Approve","approved"],["Block","blocked"]])if(p.status!==status)row.append(button(label,()=>updateDoc(d.ref,{status})));row.append(adminStatsPanel(d.id));adminList.append(row)})},()=>notify("Unable to load accounts."))}
 async function watch(u,preferAdmin=false){const id=++generation;stop();lock();$("accountAdmin").hidden=true;notify("");if(!u){setMode("login");window.miauEndLaunch();return}window.miauBeginLaunch();showSigned("Checking your account");try{await reload(u);await getIdToken(u,true);if(id!==generation)return;
 if(!u.emailVerified){showSigned("Verify your email");notify("Open the link in your email, then return here.");controls.prepend(button("Email already verified",()=>watch(u)),button("Resend link",async()=>{await sendEmailVerification(u);notify("Link sent.")}));return}
 const admin=await getDocFromServer(doc(db,"admins",u.uid));if(id!==generation)return;
 const isAdmin=admin.exists()&&admin.data().active===true;
 const own=await getDocFromServer(profileRef(u));if(id!==generation)return;
-if(isAdmin&&(preferAdmin||!own.exists()||own.data().status!=="approved")){showAdmin(u,own.exists()?own.data():null);return}
+const adminView=isAdmin&&(preferAdmin||!own.exists()||own.data().status!=="approved");if(isAdmin)watchApprovalAlert(u,adminView);if(adminView){showAdmin(u,own.exists()?own.data():null);return}
 $("accountAdmin").hidden=!isAdmin;
 if(!own.exists()){showSigned("Enter your nickname");const input=document.createElement("input");input.maxLength=32;input.placeholder="Your nickname";input.setAttribute("aria-label","Your nickname");input.value=u.displayName||"";controls.prepend(input,button("Save nickname",async()=>{await createProfile(u,input.value.trim());await watch(u)}));return}
 let profileConfirmed=false;profileStop=onSnapshot(profileRef(u),{includeMetadataChanges:true},snap=>{if(id!==generation)return;if(snap.metadata.fromCache){if(!profileConfirmed)return;showSigned("Checking access");notify("Connect to the internet to confirm account access.");return}profileConfirmed=true;const p=snap.data();if(!p||p.status!=="approved"){showSigned(p?.status==="blocked"?"Account blocked":"Waiting for approval");notify(p?.status==="blocked"?"Contact the administrator.":"An administrator must approve your account.");return}if(!cloudScope?.ready)window.miauBeginLaunch();startCloud(u,p.nick);},()=>{showSigned("Unable to verify your account");notify("Connect to the internet and sign in again.")});
