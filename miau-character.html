@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miau character · production 6</title><style>html,body,#stage{width:100%;height:100%;margin:0;overflow:hidden;background:transparent}canvas{display:block}</style><div id="stage" aria-label="Miau"></div><script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const scene=new T.Scene();scene.background=null;const camera=new T.PerspectiveCamera(40,1,.1,100);camera.position.set(0,2.3,7);camera.lookAt(0,1.4,0);const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.querySelector('#stage').append(renderer.domElement);
+scene.add(new T.HemisphereLight(0xffffff,0x454267,2));const light=new T.DirectionalLight(0xffffff,2);light.position.set(3,7,5);scene.add(light);
+const mat=(c)=>new T.MeshStandardMaterial({color:c,roughness:.82});const fur=mat(0x918477),dark=mat(0x4c4239),cream=mat(0xd9d3c7),purple=mat(0x7646bd),accent=mat(0xb99aeb),black=mat(0x24212e),pink=mat(0xe995a4),white=mat(0xffffff);
+function ball(parent,m,x,y,z,sx,sy,sz){let o=new T.Mesh(new T.SphereGeometry(1,20,14),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o}
+const root=new T.Group();scene.add(root);const torso=new T.Group();torso.position.y=1.5;root.add(torso);
+const pants=mat(0x313548),shoe=mat(0xede8f5),iris=mat(0x8aad58),seam=mat(0x503489);
+function tube(parent,points,radius,material){let curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));let o=new T.Mesh(new T.TubeGeometry(curve,24,radius,8,false),material);parent.add(o);return o}
+ball(torso,purple,0,0,0,.65,.7,.4);
+ball(torso,purple,0,.44,-.19,.48,.30,.33);
+ball(torso,seam,0,-.18,.34,.36,.19,.075);
+ball(torso,purple,0,-.15,.39,.32,.16,.06);
+for(const s of [-1,1])tube(torso,[[s*.14,.46,.38],[s*.17,.20,.43],[s*.15,.05,.43]],.018,accent);
+const head=new T.Group();head.position.set(0,.89,0);torso.add(head);
+// Prototype 6: friendly artwork-led tabby face. Keep the existing head, ear and eye pivots.
+const ears=[],eyes=[];
+const softGray=mat(0x958779),ivory=mat(0xd9d3c7),muzzleFur=mat(0xdcd0bf);
+const stripe=mat(0x423a33),earInner=mat(0xa9827f),earShadow=mat(0x69554c);
+const noseMat=mat(0xa77973),lipMat=mat(0x625049),eyeRim=mat(0x4a3e34);
+const eyelid=mat(0x928475),eyeGold=mat(0xb2a16e),eyeOuter=mat(0x756b46);
+const pupil=mat(0x171719),catchlight=new T.MeshBasicMaterial({color:0xffffff});
+const whiskerMat=mat(0xbdb7ac);
+function smooth(a,b,x){const q=Math.max(0,Math.min(1,(x-a)/(b-a)));return q*q*(3-2*q)}
+function segmentDistance(x,y,ax,ay,bx,by){
+ const dx=bx-ax,dy=by-ay,k=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));
+ return Math.hypot(x-ax-k*dx,y-ay-k*dy);
+}
+// The markings live in the coat texture rather than floating above the head.
+const coatCanvas=document.createElement('canvas');coatCanvas.width=1024;coatCanvas.height=512;
+const ctx=coatCanvas.getContext('2d'), pixels=ctx.createImageData(1024,512);
+const forehead=[[0,.18,.10,.32],[.10,.32,.18,.21],[.18,.21,.23,.39],[.23,.39,.29,.45],[.33,.43,.40,.32]];
+const cheek=[[.32,.19,.52,.27],[.36,.00,.57,.11],[.37,-.16,.58,-.045],[.33,-.28,.54,-.22]];
+for(let j=0;j<512;j++)for(let i=0;i<1024;i++){
+ const phi=i/1023*Math.PI*2,theta=j/511*Math.PI;
+ const x=-Math.cos(phi)*Math.sin(theta)*.60,y=Math.cos(theta)*.55,z=Math.sin(phi)*Math.sin(theta)*.48;
+ const ax=Math.abs(x),front=smooth(.03,.24,z);
+ const lightPatch=Math.exp(-((x/.34)**2+((y+.34)/.20)**2))*front;
+ const noseBridge=Math.exp(-((x/.12)**2+((y+.015)/.27)**2))*front;
+ const mottling=3*Math.sin(phi*39+theta*25)+2*Math.sin(phi*91-theta*52);
+ const hair=Math.sin(phi*810+Math.sin(theta*30)*2.5+theta*55)*4+Math.sin(phi*249-theta*450)*2;
+ const rand=((Math.imul(i+1,374761393)^Math.imul(j+1,668265263))>>>0)%23-11;
+ let r=131+13*noseBridge+66*lightPatch+mottling+hair+rand*.35;
+ let g=120+11*noseBridge+65*lightPatch+mottling+hair+rand*.35;
+ let b=108+9*noseBridge+67*lightPatch+mottling+hair+rand*.35;
+ let d=10;
+ for(const p of forehead)d=Math.min(d,segmentDistance(ax,y,...p));
+ for(const p of cheek)d=Math.min(d,segmentDistance(ax,y,...p));
+ const mask=(1-smooth(.012,.036,d))*front*(1-.45*lightPatch);
+ const back=(1-front)*smooth(.45,.87,Math.sin(phi*8+theta*5))*.46;
+ const m=Math.max(mask*.68,back);r=r*(1-m)+57*m;g=g*(1-m)+49*m;b=b*(1-m)+43*m;
+ const k=(j*1024+i)*4;pixels.data[k]=r;pixels.data[k+1]=g;pixels.data[k+2]=b;pixels.data[k+3]=255;
+}
+ctx.putImageData(pixels,0,0);
+const coatMap=new T.CanvasTexture(coatCanvas);coatMap.colorSpace=T.SRGBColorSpace;coatMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const coat=new T.MeshStandardMaterial({map:coatMap,roughness:.96});
+const skullGeo=new T.SphereGeometry(1,80,56);
+const pos=skullGeo.attributes.position;
+for(let i=0;i<pos.count;i++){
+ const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+ const width=1+.15*Math.exp(-(((y+.20)/.38)**2))-.10*Math.max(0,-y-.35);
+ pos.setXYZ(i,x*.60*width,y*.55,z*.48+.035*Math.max(0,-y));
+}
+skullGeo.computeVertexNormals();head.add(new T.Mesh(skullGeo,coat));
+// Light chin and softly blended, compact muzzle.
+ball(head,ivory,0,-.32,.366,.255,.165,.155);
+for(const s of [-1,1]){
+ const pad=ball(head,muzzleFur,s*.122,-.180,.445,.183,.137,.115);
+ pad.rotation.z=s*.08;
+}
+// Rounded triangular ears, darker rim and muted inner pink.
+function earShape(parent,material,scale,z){
+ const sh=new T.Shape();sh.moveTo(-.19,-.09);sh.quadraticCurveTo(-.20,.12,-.06,.40);
+ sh.quadraticCurveTo(-.005,.53,.065,.40);sh.quadraticCurveTo(.23,.12,.20,-.09);sh.quadraticCurveTo(0,-.17,-.19,-.09);sh.closePath();
+ const g=new T.ExtrudeGeometry(sh,{depth:.052,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.024,bevelThickness:.025,curveSegments:18});
+ const o=new T.Mesh(g,material);o.scale.setScalar(scale);o.position.z=z;parent.add(o);return o;
+}
+function almond(parent,material,sx,sy,z){
+ const sh=new T.Shape();sh.moveTo(-1,0);sh.quadraticCurveTo(-.70,1.08,0,1);
+ sh.quadraticCurveTo(.70,1.08,1,0);sh.quadraticCurveTo(.70,-1.02,0,-.98);
+ sh.quadraticCurveTo(-.70,-1.02,-1,0);sh.closePath();
+ const g=new T.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelSegments:3,bevelSize:.055,bevelThickness:.035,curveSegments:20});
+ const o=new T.Mesh(g,material);o.scale.set(sx,sy,.20);o.position.z=z;parent.add(o);return o;
+}
+for(const s of [-1,1]){
+ const ear=new T.Group();ear.position.set(s*.39,.36,-.045);head.add(ear);ear.rotation.z=-s*.27;
+ earShape(ear,softGray,1,0);earShape(ear,earShadow,.80,.055);earShape(ear,earInner,.58,.095);
+ for(let k=0;k<4;k++){
+  const q=(k-1.5)*.043;
+  tube(ear,[[q,-.025,.146],[q*.65,.095,.15],[q*.37,.18,.143]],.0045,ivory);
+ }
+ ears.push(ear);
+ const eye=new T.Group();eye.position.set(s*.238,.090,.445);eye.rotation.y=s*.18;eye.rotation.z=s*.035;head.add(eye);eyes.push(eye);
+ almond(eye,eyelid,.208,.166,0);
+ almond(eye,eyeRim,.187,.148,.018);
+ // Cats show almost no white sclera. A large hazel iris, dark pupil and small reflections.
+ ball(eye,eyeOuter,-s*.010,0,.043,.134,.139,.043);
+ ball(eye,eyeGold,-s*.010,0,.066,.119,.123,.035);
+ ball(eye,pupil,-s*.010,0,.090,.086,.106,.028);
+ ball(eye,catchlight,-.042,.052,.116,.032,.035,.012);
+ ball(eye,catchlight,.043,-.043,.114,.015,.017,.007);
+ // Fine lower lash line and dark tear duct, close to the eye surface.
+ tube(eye,[[-.174,0,.036],[-.10,-.103,.055],[0,-.123,.067],[.10,-.103,.055],[.174,0,.036]],.006,eyeRim);
+ for(let j=0;j<3;j++){
+  ball(head,stripe,s*(.14+j*.039),-.187+(j%2)*.036,.538-j*.009,.008,.008,.006);
+  tube(head,[[s*.18,-.195+j*.035,.532],[s*.39,-.22+j*.065,.56],[s*.64,-.25+j*.09,.48]],.0038,whiskerMat);
+ }
+}
+// Small soft triangular nose with a narrow bridge and natural mouth line.
+const nShape=new T.Shape();nShape.moveTo(-.083,.020);nShape.quadraticCurveTo(-.075,.053,0,.047);nShape.quadraticCurveTo(.075,.053,.083,.020);nShape.quadraticCurveTo(.073,-.005,0,-.048);nShape.quadraticCurveTo(-.073,-.005,-.083,.020);
+const nose=new T.Mesh(new T.ExtrudeGeometry(nShape,{depth:.032,bevelEnabled:true,bevelSize:.012,bevelThickness:.010,bevelSegments:4,curveSegments:20}),noseMat);nose.scale.set(.86,.86,1);nose.position.set(0,-.100,.545);head.add(nose);
+for(const s of [-1,1])ball(head,lipMat,s*.033,-.110,.585,.014,.006,.005);
+tube(head,[[0,-.136,.573],[0,-.190,.566],[0,-.218,.562]],.007,lipMat);
+for(const s of [-1,1])tube(head,[[0,-.218,.562],[s*.065,-.246,.567],[s*.133,-.236,.564],[s*.193,-.191,.548]],.009,lipMat);
+// The reference wears purple headphones around the neck, leaving the ears visible.
+// Attach to the torso so the existing head turn and ear motion remain independent.
+const phones=new T.Group();phones.position.set(0,.57,.025);torso.add(phones);
+const phonePurple=mat(0x7650a4),phoneTrim=mat(0xa68bc9);
+const band=[];for(let i=0;i<=24;i++){const a=Math.PI*i/24;band.push([Math.cos(a)*.47,-.025,-Math.sin(a)*.34])}
+tube(phones,band,.052,black);
+for(const s of [-1,1]){
+ const cup=new T.Group();cup.position.set(s*.405,-.07,.15);cup.rotation.z=-s*.18;cup.rotation.y=-s*.32;phones.add(cup);
+ ball(cup,black,0,0,0,.122,.181,.155);
+ ball(cup,phonePurple,s*.060,0,.018,.105,.173,.151);
+ ball(cup,phoneTrim,s*.12,0,.019,.034,.143,.126);
+}
+const arms=[],legs=[];for(const s of [-1,1]){let a=new T.Group();a.position.set(s*.58,.35,0);torso.add(a);ball(a,purple,s*.1,-.27,0,.22,.38,.24);ball(a,fur,s*.1,-.61,.04,.19,.18,.19);arms.push(a);let l=new T.Group();l.position.set(s*.31,1.02,0);root.add(l);ball(l,pants,0,-.36,0,.25,.47,.26);ball(l,shoe,0,-.85,.12,.28,.075,.39);ball(l,black,0,-.76,.13,.27,.14,.38);ball(l,accent,0,-.70,.26,.22,.035,.12);legs.push(l)}
+const tail=new T.Group();tail.position.set(0,1.25,-.35);root.add(tail);
+const tailCurve=new T.CatmullRomCurve3([[0,0,0],[.12,-.03,-.35],[.38,.12,-.65],[.60,.42,-.78],[.65,.77,-.77],[.54,1.02,-.64]].map(p=>new T.Vector3(...p)));
+const tailGeo=new T.TubeGeometry(tailCurve,72,.125,12,false);
+tailGeo.clearGroups();for(let i=0;i<72;i++)tailGeo.addGroup(i*12*6,12*6,Math.floor(i/7)%2);
+tail.add(new T.Mesh(tailGeo,[fur,dark]));const tip=tailCurve.getPoint(1);ball(tail,dark,tip.x,tip.y,tip.z,.115,.115,.115);
+const floor=new T.Mesh(new T.CircleGeometry(2.5,48),mat(0x282a48));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;// Dance floor belongs to the host game, not the character.
+const MOVES=new Set(['idle','dance','run','jump','slide','moonwalk','split','spin','victory','glide']);
+let move='idle',blend=0,last=performance.now(),ready=false,firstFrame=true;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const stage=document.querySelector('#stage');
+function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.position.set(0,2.15,Math.max(5.8,5.8/Math.min(1,w/h)));camera.lookAt(0,1.57,0);camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='miau:move'||!MOVES.has(e.data.move))return;move=e.data.move;blend=0});
+function announce(){if(parent!==window)parent.postMessage({type:'miau:ready',version:6},location.origin)}
+renderer.domElement.addEventListener('webglcontextlost',()=>{if(parent!==window)parent.postMessage({type:'miau:unavailable'},location.origin)});
+function frame(now){requestAnimationFrame(frame);const t=reduced.matches?0:now/1000;const dt=Math.min((now-last)/1000,.1);last=now;blend=Math.min(1,blend+dt*3);let v=blend;const requested=move;if(reduced.matches)move='idle';const p=move==='dance'?Math.sin(t*5):0,run=move==='run'?Math.sin(t*10):0;const celebration=['moonwalk','split','spin','victory','glide'].includes(move);const phase=(t%3.6)/3.6;const active=Math.sin(Math.PI*Math.min(1,phase));const targetY=move==='jump'?Math.max(0,Math.sin(t*3))*1.05:move==='split'?-0.42*active:move==='victory'?.12*Math.abs(Math.sin(t*8)):0;root.position.y+=(targetY-root.position.y)*Math.min(1,dt*9);root.rotation.y+=( (move==='spin'?Math.PI*2*phase:move==='dance'?Math.sin(t*2)*.28:0)-root.rotation.y)*Math.min(1,dt*6);root.position.x+=( (move==='glide'?Math.sin(t*1.7)*.65:move==='moonwalk'?-phase*.8:0)-root.position.x)*Math.min(1,dt*7);torso.rotation.z+=((move==='dance'?p*.17:move==='slide'?.6:move==='glide'?.16*Math.sin(t*2):0)-torso.rotation.z)*Math.min(1,dt*7);torso.position.y+=( (move==='slide'?.95:move==='split'?1.25:1.5)+(move==='dance'?Math.abs(p)*.08:0)-torso.position.y)*Math.min(1,dt*7);
+arms.forEach((a,i)=>{let s=i?1:-1;let target=move==='dance'?s*.9+p*.65:move==='run'?s*run*.85:move==='jump'?s*2.4:move==='slide'?s*.4:move==='victory'?s*2.2+Math.sin(t*10)*.25:move==='spin'?s*.85:move==='glide'?s*.6:move==='split'?s*.7:move==='moonwalk'?s*Math.sin(t*5)*.25:s*.12;a.rotation.x+=(target-a.rotation.x)*Math.min(1,dt*9);a.rotation.z+=( (move==='dance'?s*.4:move==='victory'?s*.3:0)-a.rotation.z)*Math.min(1,dt*9)});
+legs.forEach((l,i)=>{let s=i?1:-1;let target=move==='run'?s*run*.85:move==='dance'?s*p*.42:move==='slide'?-1.05:move==='moonwalk'?s*Math.sin(t*5)*.32:move==='split'?s*1.12*active:move==='victory'?s*Math.sin(t*8)*.25:move==='glide'?s*Math.sin(t*3)*.24:0;l.rotation.x+=(target-l.rotation.x)*Math.min(1,dt*9);l.rotation.z+=((move==='split'?(i?1:-1)*.95*active:0)-l.rotation.z)*Math.min(1,dt*9)});const cycle=t%4.7;const blink=cycle<.18?1-.96*Math.sin(Math.PI*cycle/.18):1;eyes.forEach(e=>e.scale.y=blink);ears.forEach((e,i)=>{const s=i?1:-1;e.rotation.z=-s*.27+s*.09*Math.sin(t*1.4+i)*Math.pow(Math.max(0,Math.sin(t*.7+i)),6)});head.rotation.y=Math.sin(t*.9)*.035;tail.rotation.y=Math.sin(t*2.1)*.32;tail.rotation.z=Math.sin(t*2.8)*.13;renderer.render(scene,camera);move=requested;if(firstFrame){firstFrame=false;announce()}}requestAnimationFrame(frame);
+</script></html>
