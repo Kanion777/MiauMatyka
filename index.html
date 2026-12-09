@@ -504,7 +504,9 @@ body.game-view #academyMain>.hero,body.game-view #installApp,body.game-view head
 @media(prefers-reduced-motion:reduce){.dance-disco *, .dance-loader-disc{animation:none!important}.dance-disco-confetti{display:none}.dance-disco{transition:none}}
 /* Miau Dance: in-stage live reward HUD and responsive artwork. */
 .dance-stage{height:clamp(190px,40dvh,340px)}
-.dance-disco-ball{display:none}
+/* The mirror ball is a separate scalable SVG layer: the stage artwork never needs to be cropped to fit it. */
+.dance-disco-ball{display:block;top:0;left:50%;width:clamp(42px,7vw,64px);height:auto;aspect-ratio:120/126;border-radius:0;background: url("miau-disco-ball-v1.svg") center/contain no-repeat;box-shadow:none;animation:none;pointer-events:none}
+@media(max-width:520px){.dance-disco-ball{top:22px;width:42px}.dance-disco-ball::before{content:"";position:absolute;left:50%;top:-22px;height:22px;width:1px;background:#c8bddb;transform:translateX(-50%)}}
 .dance-stage>.dance-scoreboard{position:absolute;top:7px;right:8px;left:8px;z-index:5;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 9px;margin:0;pointer-events:none}
 .dance-stage .dance-paw-meter{gap:clamp(2px,0.6vw,4px);color:#ffd66a;flex-shrink:0;padding:4px 0}
 .dance-stage .dance-paw-meter .mini-paw{width:clamp(10px,3.4vw,17px);opacity:1;fill:#29174c;stroke:#e2caff;stroke-width:3;filter:drop-shadow(0 1px 2px #090312)}
