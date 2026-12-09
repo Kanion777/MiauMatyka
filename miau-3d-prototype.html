@@ -58,7 +58,7 @@ const skullGeo=new T.SphereGeometry(1,80,56);
 const pos=skullGeo.attributes.position;
 for(let i=0;i<pos.count;i++){
  const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
- const width=1+.09*Math.exp(-((y+.26)/.34)**2)-.16*Math.max(0,-y-.35);
+ const width=1+.09*Math.exp(-(((y+.26)/.34)**2))-.16*Math.max(0,-y-.35);
  pos.setXYZ(i,x*.60*width,y*.55,z*.48+.035*Math.max(0,-y));
 }
 skullGeo.computeVertexNormals();head.add(new T.Mesh(skullGeo,coat));
