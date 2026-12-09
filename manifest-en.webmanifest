@@ -1,0 +1,32 @@
+{
+  "name": "MiauMatyka – Learning Academy",
+  "short_name": "MiauMatyka",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8eeff",
+  "theme_color": "#7754cb",
+  "icons": [
+    {
+      "src": "miau-launch-v21-192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "miau-launch-v21-512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "miau-photo-v20-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "./",
+  "description": "Explore the world of learning with Miau the cat! Practice math, history and more, earn paws and trophies, and track your progress on any device."
+}

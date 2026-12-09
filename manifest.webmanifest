@@ -1,5 +1,5 @@
 {
-  "name": "MiauMatyka – Matematyczna Akademia",
+  "name": "MiauMatyka – Akademia nauki",
   "short_name": "MiauMatyka",
   "lang": "pl",
   "start_url": "./",
@@ -28,5 +28,5 @@
     }
   ],
   "id": "./",
-  "description": "Matematyczna akademia z Miau – ćwicz zadania i śledź swoje postępy."
+  "description": "Odkrywaj świat wiedzy z kotkiem Miau! Ucz się matematyki, historii i kolejnych przedmiotów, zdobywaj łapki i trofea oraz śledź swoje postępy na każdym urządzeniu."
 }
