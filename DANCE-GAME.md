@@ -1,0 +1,3 @@
+# Miau Dance 0.14.0
+
+Ten timed questions and ten distinct SVG/CSS articulated dance moves in random order. 18 seconds per question, 24 for combined century/half-century. Math, History or all subjects; personal best separately for each mode and lifetime golden paws summed across distinct game IDs. Each correct answer persists immediately through existing learningSessions tests list with kind dance-game, score snapshots deduplicated by game ID (maximum score). No lesson paws or XP awarded. Ending early retains score. Timer pauses while document is hidden. Existing Firebase rules do not need changing. Animations respect reduced-motion. No audio or external animation assets.
