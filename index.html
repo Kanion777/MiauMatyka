@@ -422,7 +422,8 @@ body.account-loading .launch-screen{display:flex;pointer-events:auto;opacity:1;v
 @media(max-width:410px){#academyMain>header .chapter-switch summary{padding:7px;gap:4px;min-width:44px;min-height:44px;justify-content:center}#academyMain>header .chapter-switch summary>span{display:none}#academyMain>header .chapter-switch summary svg:first-child{width:17px}#academyMain>header h1{font-size:clamp(19px,6.1vw,25px)}}
 @media(max-width:320px){#academyMain>header h1{font-size:19px}#academyMain>header{gap:5px}#academyMain>header #home.header-miau{flex-basis:44px;width:44px}}
 </style><style>/* 0.14.2 Miau Dance */
-#academyMain>header .header-game{flex:0 0 44px;width:44px;height:46px;min-height:44px;display:grid;place-items:center;gap:0;line-height:1;padding:2px;border-radius:14px;border:1px solid #dfd0f3;background:#fff9;color:#56358d;box-shadow:0 2px 6px #6844a214}.header-game svg{width:24px;height:22px}.header-game small{font-size:10px;font-weight:800;line-height:1.15}#academyMain>header .header-game[aria-current="true"]{background:#6945b5;color:white}
+#academyMain>header .header-game{flex:0 0 44px;width:44px;height:46px;min-height:44px;display:grid;place-items:center;gap:0;line-height:1;padding:2px;border-radius:14px;border:1px solid #dfd0f3;background:#fff9;color:#56358d;box-shadow:0 2px 6px #6844a214}.header-game svg{width:24px;height:22px}.header-game small{font-size:10px;font-weight:800;line-height:1.15}#academyMain>header .header-game[aria-current="true"],#academyMain>header .header-level[aria-current="true"]{background:#6945b5;color:white}
+#academyMain>header .header-level[aria-current="true"] .level-number{color:white}
 @media(max-width:410px){#academyMain>header{gap:5px}#academyMain>header h1{font-size:clamp(17px,5.4vw,23px)}}@media(max-width:320px){#academyMain>header h1{font-size:17px}#academyMain>header{gap:4px}#academyMain>header .header-level{flex-basis:44px;width:44px}}
 body.game-view #academyMain>.hero,body.game-view #installApp,body.game-view header .chapter-switch{display:none!important}
 .dance-panel{padding:14px!important;margin:10px auto!important;max-width:640px;overflow:hidden}.dance-panel h2{color:#432e78;margin:4px 0 8px;font-size:23px}.dance-panel p{font-size:14px}.dance-scoreboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}.dance-stat{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 4px;background:#f1e9fb;border-radius:12px;min-width:0}.dance-stat small{font-size:10px;color:#67578b;line-height:1.2}.dance-stat strong{font-size:21px;color:#54368b;font-variant-numeric:tabular-nums}.dance-stat:first-child strong{color:#946213}
@@ -885,6 +886,7 @@ function navSet(view){
  if(view==="task"&&navView!=="task"&&navView!=="lesson-summary"&&navView!=="final-summary")navTaskParent=navView;
  if(view==="stats"&&navView!=="stats")navStatsParent=navView==="dashboard"?"dashboard":"root";
  navView=view;
+ for(const [id,target] of [["gameOpen","game"],["masteryOpen","trophies"]]){const el=$(id);if(el){if(view===target)el.setAttribute("aria-current","true");else el.removeAttribute("aria-current")}}
  try{
   if(view==="root"){if(navGuard()&&!navDraining){navDraining=true;history.back()}}
   else if(!navGuard()&&!navDraining)history.pushState({miauGuard:navKey},"",location.href);
