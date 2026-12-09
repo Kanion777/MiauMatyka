@@ -1395,15 +1395,20 @@ function watchApprovalAlert(u,adminView){
  const pl=document.documentElement.lang==="pl";
  const alert=document.createElement("div"), status=document.createElement("span"), open=document.createElement("button");
  approvalAlert=alert;alert.id="adminApprovalAlert";alert.hidden=true;
- Object.assign(alert.style,{position:"fixed",right:"12px",bottom:"calc(12px + env(safe-area-inset-bottom, 0px))",zIndex:"1000",maxWidth:"min(340px, calc(100vw - 24px))",padding:"12px",borderRadius:"14px",background:"#fff4d1",color:"#392400",border:"1px solid #c79030",boxShadow:"0 4px 20px #0003"});
- status.setAttribute("role","status");status.setAttribute("aria-live","polite");status.style.display="block";status.style.fontWeight="700";
- open.type="button";open.className="secondary";open.style.marginTop="8px";open.textContent=pl?"Sprawdź zgłoszenia":"Review requests";
+ Object.assign(alert.style,{position:"fixed",right:"max(12px, env(safe-area-inset-right, 0px))",bottom:"calc(12px + env(safe-area-inset-bottom, 0px))",zIndex:"1000"});
+ open.type="button";open.className="secondary";
+ Object.assign(open.style,{display:"inline-flex",alignItems:"center",justifyContent:"center",gap:"6px",minWidth:"48px",minHeight:"48px",width:"auto",margin:"0",padding:"8px 12px",borderRadius:"999px",background:"#b91c1c",color:"#fff",border:"2px solid #fff",boxShadow:"0 3px 12px #0004",fontWeight:"700",lineHeight:"1.2"});
+ const bell=document.createElement("span");bell.textContent="🔔";bell.setAttribute("aria-hidden","true");
+ status.setAttribute("aria-live","polite");status.style.fontVariantNumeric="tabular-nums";
+ open.append(bell,status);
  open.addEventListener("click",()=>{if(approvalAlert!==alert)return;if(adminView){const row=adminList.querySelector('[data-approval-pending="true"]');(row||adminList).scrollIntoView({behavior:"auto",block:"center"});row?.querySelector("button")?.focus({preventScroll:true})}else{$("accountAdmin").click()}});
- alert.append(status,open);document.body.append(alert);
+ alert.append(open);document.body.append(alert);
  approvalAlertStop=onSnapshot(query(collection(db,"profiles"),where("status","==","pending")),{includeMetadataChanges:true},snap=>{
-  if(approvalAlert!==alert||snap.metadata.fromCache)return;
+  if(approvalAlert!==alert)return;
+  if(snap.metadata.fromCache){alert.hidden=true;return}
   const n=snap.docs.filter(d=>d.id!==u.uid).length;
-  status.textContent=pl?"🔔 Konta oczekujące na zatwierdzenie: "+n:"🔔 Accounts awaiting approval: "+n;
+  const label=pl?"Konta oczekujące na zatwierdzenie: "+n:"Accounts awaiting approval: "+n;
+  status.textContent=String(n);open.setAttribute("aria-label",label);open.title=label;
   alert.hidden=n===0;
  },()=>{if(approvalAlert===alert)alert.hidden=true});
 }
