@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miau 3D — Prototype</title><style>body{margin:0;background:#15162b;color:white;font:16px system-ui}header{padding:14px;text-align:center}#stage{height:65vh;position:relative;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}#stage canvas{display:block;touch-action:none}.view{position:absolute;top:8px;right:8px;z-index:1;padding:9px 12px;font-size:12px;background:#333551}small{padding:0 12px}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}button{padding:12px 18px;border:0;border-radius:12px;background:#7653d8;color:white;font-weight:700}button[aria-pressed=true]{background:#d49a38;color:#181022}small{display:block;text-align:center;color:#c6c4d5}</style><header><strong>Miau — reusable 3D character · Prototype 4 · facial refinement</strong></header><div id="stage"><button class="view" id="resetView" type="button">Reset view</button></div><nav><button data-move="idle">Idle</button><button data-move="dance">Dance</button><button data-move="run">Run</button><button data-move="jump">Jump</button><button data-move="slide">Slide</button><button data-move="moonwalk">Moonwalk</button><button data-move="split">Split</button><button data-move="spin">Spin</button><button data-move="victory">Victory</button><button data-move="glide">Glide & pose</button></nav><small>Drag to rotate · Pinch or scroll to zoom. The character stays identical across movements. Five experimental celebrations added. Facial geometry, tabby markings and tail refined; exact artwork matching remains under review.</small><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miau 3D — Prototype</title><style>body{margin:0;background:#15162b;color:white;font:16px system-ui}header{padding:14px;text-align:center}#stage{height:65vh;position:relative;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}#stage canvas{display:block;touch-action:none}.view{position:absolute;top:8px;right:8px;z-index:1;padding:9px 12px;font-size:12px;background:#333551}small{padding:0 12px}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}button{padding:12px 18px;border:0;border-radius:12px;background:#7653d8;color:white;font-weight:700}button[aria-pressed=true]{background:#d49a38;color:#181022}small{display:block;text-align:center;color:#c6c4d5}</style><header><strong>Miau — reusable 3D character · Prototype 5 · original-artwork face</strong></header><div id="stage"><button class="view" id="resetView" type="button">Reset view</button></div><nav><button data-move="idle">Idle</button><button data-move="dance">Dance</button><button data-move="run">Run</button><button data-move="jump">Jump</button><button data-move="slide">Slide</button><button data-move="moonwalk">Moonwalk</button><button data-move="split">Split</button><button data-move="spin">Spin</button><button data-move="victory">Victory</button><button data-move="glide">Glide & pose</button></nav><small>Drag to rotate · Pinch or scroll to zoom. The character stays identical across movements. Ten movements retained. Artwork-led tabby face, almond eyes and neck headphones. <a href="miau-v2.webp" target="_blank" rel="noopener" style="color:#d5baff">Original artwork</a></small><script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const scene=new T.Scene();scene.background=new T.Color(0x15162b);const camera=new T.PerspectiveCamera(40,1,.1,100);camera.position.set(0,2.3,7);camera.lookAt(0,1.4,0);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.querySelector('#stage').append(renderer.domElement);
 scene.add(new T.HemisphereLight(0xffffff,0x454267,2));const light=new T.DirectionalLight(0xffffff,2);light.position.set(3,7,5);scene.add(light);
-const mat=(c)=>new T.MeshStandardMaterial({color:c,roughness:.82});const fur=mat(0x9c633e),dark=mat(0x533421),cream=mat(0xf1d5ac),purple=mat(0x7646bd),accent=mat(0xb99aeb),black=mat(0x24212e),pink=mat(0xe995a4),white=mat(0xffffff);
+const mat=(c)=>new T.MeshStandardMaterial({color:c,roughness:.82});const fur=mat(0x918477),dark=mat(0x4c4239),cream=mat(0xd9d3c7),purple=mat(0x7646bd),accent=mat(0xb99aeb),black=mat(0x24212e),pink=mat(0xe995a4),white=mat(0xffffff);
 function ball(parent,m,x,y,z,sx,sy,sz){let o=new T.Mesh(new T.SphereGeometry(1,20,14),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o}
 const root=new T.Group();scene.add(root);const torso=new T.Group();torso.position.y=1.5;root.add(torso);
 const pants=mat(0x313548),shoe=mat(0xede8f5),iris=mat(0x8aad58),seam=mat(0x503489);
@@ -13,34 +13,117 @@ ball(torso,seam,0,-.18,.34,.36,.19,.075);
 ball(torso,purple,0,-.15,.39,.32,.16,.06);
 for(const s of [-1,1])tube(torso,[[s*.14,.46,.38],[s*.17,.20,.43],[s*.15,.05,.43]],.018,accent);
 const head=new T.Group();head.position.set(0,.89,0);torso.add(head);
-ball(head,fur,0,0,0,.60,.55,.50);
-ball(head,fur,-.25,-.12,.13,.34,.35,.37);ball(head,fur,.25,-.12,.13,.34,.35,.37);
+// Prototype 5: artwork-led tabby face. Keep the existing head, ear and eye pivots.
 const ears=[],eyes=[];
-// Layered facial structure: a soft forehead, cheek silhouette and contrasting chin.
-ball(head,fur,0,.17,.16,.49,.37,.40);
-ball(head,cream,0,-.33,.40,.30,.16,.17);
-for(const side of [-1,1]){ball(head,fur,side*.43,-.17,.23,.23,.28,.30);ball(head,cream,side*.37,-.28,.39,.16,.12,.13)}
-function earShape(parent,material,scale,z){const sh=new T.Shape();sh.moveTo(-.19,-.09);sh.quadraticCurveTo(-.18,.16,-.025,.41);sh.quadraticCurveTo(.035,.48,.085,.36);sh.quadraticCurveTo(.23,.08,.20,-.09);sh.closePath();const g=new T.ExtrudeGeometry(sh,{depth:.075,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.045,bevelThickness:.045,curveSegments:12});const m=new T.Mesh(g,material);m.scale.setScalar(scale);m.position.z=z;parent.add(m);return m}
-for(const s of [-1,1]){
-const ear=new T.Group();ear.position.set(s*.39,.35,-.06);head.add(ear);ear.rotation.z=-s*.27;earShape(ear,fur,1,0);earShape(ear,pink,.66,.085);ears.push(ear);
-const eye=new T.Group();eye.position.set(s*.23,.10,.435);eye.rotation.y=s*.18;head.add(eye);eyes.push(eye);
-ball(eye,dark,0,0,0,.198,.205,.09);ball(eye,cream,0,0,.041,.174,.177,.085);
-ball(eye,iris,-s*.012,0,.103,.119,.144,.045);ball(eye,black,-s*.012,0,.137,.045,.112,.025);
-ball(eye,white,-.037,.055,.157,.037,.041,.014);ball(eye,white,.036,-.038,.15,.016,.018,.008);
-tube(head,[[s*.13,.31,.43],[s*.23,.35,.41],[s*.35,.28,.39]],.023,dark);
-for(let j=0;j<2;j++)tube(head,[[s*.53,.06-j*.12,.20],[s*.50,.04-j*.12,.34],[s*.40,-.015-j*.12,.43]],.025,dark);
-ball(head,cream,s*.135,-.19,.46,.215,.165,.17);
-// Cheek and brow stripes are sculpted above the fur instead of flat colour patches.
-for(let k=0;k<2;k++)tube(head,[[s*(.36+k*.055),.17-k*.09,.37],[s*(.45+k*.04),.12-k*.09,.33],[s*(.50+k*.03),.055-k*.09,.26]],.018,dark);
-for(let j=0;j<3;j++){ball(head,dark,s*(.17+j*.037),-.19+(j%2)*.04,.575,.012,.012,.012);tube(head,[[s*.22,-.18+j*.045,.55],[s*.48,-.21+j*.07,.60],[s*.73,-.25+j*.10,.54]],.008,cream)}
-ball(head,black,s*.59,-.03,-.025,.15,.24,.23);ball(head,accent,s*.64,-.03,-.025,.14,.20,.18);
+const softGray=mat(0x958779),ivory=mat(0xd9d3c7),muzzleFur=mat(0xc8bcb0);
+const stripe=mat(0x423a33),earInner=mat(0xa9827f),earShadow=mat(0x69554c);
+const noseMat=mat(0x87615b),lipMat=mat(0x4b3b34),eyeRim=mat(0x342d28);
+const eyelid=mat(0x928475),eyeGold=mat(0x97936a),eyeOuter=mat(0x635e45);
+const pupil=mat(0x171719),catchlight=new T.MeshBasicMaterial({color:0xffffff});
+const whiskerMat=mat(0xbdb7ac);
+function smooth(a,b,x){const q=Math.max(0,Math.min(1,(x-a)/(b-a)));return q*q*(3-2*q)}
+function segmentDistance(x,y,ax,ay,bx,by){
+ const dx=bx-ax,dy=by-ay,k=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));
+ return Math.hypot(x-ax-k*dx,y-ay-k*dy);
 }
-for(const s of [-1,0,1])tube(head,[[s*.15,.50,.20],[s*.13,.43,.34],[s*.065,.34,.44]],.026,dark);
-ball(head,cream,0,-.33,.36,.21,.13,.17);
-ball(head,pink,0,-.12,.64,.105,.065,.055);
-tube(head,[[0,-.16,.616],[0,-.235,.59],[-.09,-.263,.56],[-.16,-.23,.54]],.013,dark);
-tube(head,[[0,-.235,.59],[.09,-.263,.56],[.16,-.23,.54]],.013,dark);
-const band=[];for(let i=0;i<=18;i++){const a=Math.PI*i/18;band.push([Math.cos(a)*.65,Math.sin(a)*.62-.03,-.19])}tube(head,band,.045,black);
+// The markings live in the coat texture rather than floating above the head.
+const coatCanvas=document.createElement('canvas');coatCanvas.width=1024;coatCanvas.height=512;
+const ctx=coatCanvas.getContext('2d'), pixels=ctx.createImageData(1024,512);
+const forehead=[[0,.18,.10,.32],[.10,.32,.18,.21],[.18,.21,.23,.39],[.23,.39,.29,.45],[.33,.43,.40,.32]];
+const cheek=[[.32,.19,.52,.27],[.36,.00,.57,.11],[.37,-.16,.58,-.045],[.33,-.28,.54,-.22]];
+for(let j=0;j<512;j++)for(let i=0;i<1024;i++){
+ const phi=i/1023*Math.PI*2,theta=j/511*Math.PI;
+ const x=-Math.cos(phi)*Math.sin(theta)*.60,y=Math.cos(theta)*.55,z=Math.sin(phi)*Math.sin(theta)*.48;
+ const ax=Math.abs(x),front=smooth(.03,.24,z);
+ const lightPatch=Math.exp(-((x/.34)**2+((y+.34)/.20)**2))*front;
+ const noseBridge=Math.exp(-((x/.12)**2+((y+.015)/.27)**2))*front;
+ const mottling=3*Math.sin(phi*39+theta*25)+2*Math.sin(phi*91-theta*52);
+ const hair=Math.sin(phi*810+Math.sin(theta*30)*2.5+theta*55)*4+Math.sin(phi*249-theta*450)*2;
+ const rand=((Math.imul(i+1,374761393)^Math.imul(j+1,668265263))>>>0)%23-11;
+ let r=131+13*noseBridge+66*lightPatch+mottling+hair+rand*.35;
+ let g=120+11*noseBridge+65*lightPatch+mottling+hair+rand*.35;
+ let b=108+9*noseBridge+67*lightPatch+mottling+hair+rand*.35;
+ let d=10;
+ for(const p of forehead)d=Math.min(d,segmentDistance(ax,y,...p));
+ for(const p of cheek)d=Math.min(d,segmentDistance(ax,y,...p));
+ const mask=(1-smooth(.012,.036,d))*front*(1-.45*lightPatch);
+ const back=(1-front)*smooth(.45,.87,Math.sin(phi*8+theta*5))*.46;
+ const m=Math.max(mask*.80,back);r=r*(1-m)+57*m;g=g*(1-m)+49*m;b=b*(1-m)+43*m;
+ const k=(j*1024+i)*4;pixels.data[k]=r;pixels.data[k+1]=g;pixels.data[k+2]=b;pixels.data[k+3]=255;
+}
+ctx.putImageData(pixels,0,0);
+const coatMap=new T.CanvasTexture(coatCanvas);coatMap.colorSpace=T.SRGBColorSpace;coatMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const coat=new T.MeshStandardMaterial({map:coatMap,roughness:.96});
+const skullGeo=new T.SphereGeometry(1,80,56);
+const pos=skullGeo.attributes.position;
+for(let i=0;i<pos.count;i++){
+ const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+ const width=1+.09*Math.exp(-((y+.26)/.34)**2)-.16*Math.max(0,-y-.35);
+ pos.setXYZ(i,x*.60*width,y*.55,z*.48+.035*Math.max(0,-y));
+}
+skullGeo.computeVertexNormals();head.add(new T.Mesh(skullGeo,coat));
+// Light chin and softly blended, compact muzzle.
+ball(head,ivory,0,-.35,.355,.235,.145,.16);
+for(const s of [-1,1]){
+ const pad=ball(head,muzzleFur,s*.113,-.188,.445,.164,.119,.105);
+ pad.rotation.z=s*.13;
+}
+// Rounded triangular ears, darker rim and muted inner pink.
+function earShape(parent,material,scale,z){
+ const sh=new T.Shape();sh.moveTo(-.19,-.09);sh.quadraticCurveTo(-.20,.12,-.06,.40);
+ sh.quadraticCurveTo(-.005,.53,.065,.40);sh.quadraticCurveTo(.23,.12,.20,-.09);sh.quadraticCurveTo(0,-.17,-.19,-.09);sh.closePath();
+ const g=new T.ExtrudeGeometry(sh,{depth:.052,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.024,bevelThickness:.025,curveSegments:18});
+ const o=new T.Mesh(g,material);o.scale.setScalar(scale);o.position.z=z;parent.add(o);return o;
+}
+function almond(parent,material,sx,sy,z){
+ const sh=new T.Shape();sh.moveTo(-1,0);sh.quadraticCurveTo(-.53,.96,0,1);
+ sh.quadraticCurveTo(.58,.93,1,0);sh.quadraticCurveTo(.55,-.86,0,-.86);
+ sh.quadraticCurveTo(-.62,-.80,-1,0);sh.closePath();
+ const g=new T.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelSegments:3,bevelSize:.055,bevelThickness:.035,curveSegments:20});
+ const o=new T.Mesh(g,material);o.scale.set(sx,sy,.20);o.position.z=z;parent.add(o);return o;
+}
+for(const s of [-1,1]){
+ const ear=new T.Group();ear.position.set(s*.39,.36,-.045);head.add(ear);ear.rotation.z=-s*.27;
+ earShape(ear,softGray,1,0);earShape(ear,earShadow,.80,.055);earShape(ear,earInner,.58,.095);
+ for(let k=0;k<4;k++){
+  const q=(k-1.5)*.043;
+  tube(ear,[[q,-.025,.146],[q*.65,.095,.15],[q*.37,.18,.143]],.0045,ivory);
+ }
+ ears.push(ear);
+ const eye=new T.Group();eye.position.set(s*.233,.075,.429);eye.rotation.y=s*.28;eye.rotation.z=s*.15;head.add(eye);eyes.push(eye);
+ almond(eye,eyelid,.194,.126,0);
+ almond(eye,eyeRim,.177,.110,.018);
+ // Cats show almost no white sclera. A large hazel iris, dark pupil and small reflections.
+ ball(eye,eyeOuter,-s*.012,0,.033,.102,.107,.041);
+ ball(eye,eyeGold,-s*.012,0,.052,.086,.093,.033);
+ ball(eye,pupil,-s*.012,0,.075,.055,.084,.026);
+ ball(eye,catchlight,-.034,.043,.099,.022,.024,.009);
+ ball(eye,catchlight,.038,-.038,.091,.010,.011,.006);
+ // Fine lower lash line and dark tear duct, close to the eye surface.
+ tube(eye,[[-.164,0,.032],[-.08,-.075,.050],[0,-.085,.057],[.08,-.069,.048],[.164,0,.032]],.008,eyeRim);
+ for(let j=0;j<3;j++){
+  ball(head,stripe,s*(.14+j*.039),-.187+(j%2)*.036,.538-j*.009,.008,.008,.006);
+  tube(head,[[s*.18,-.195+j*.035,.532],[s*.39,-.22+j*.065,.56],[s*.64,-.25+j*.09,.48]],.0038,whiskerMat);
+ }
+}
+// Small soft triangular nose with a narrow bridge and natural mouth line.
+const nShape=new T.Shape();nShape.moveTo(-.083,.020);nShape.quadraticCurveTo(-.075,.053,0,.047);nShape.quadraticCurveTo(.075,.053,.083,.020);nShape.quadraticCurveTo(.073,-.005,0,-.048);nShape.quadraticCurveTo(-.073,-.005,-.083,.020);
+const nose=new T.Mesh(new T.ExtrudeGeometry(nShape,{depth:.032,bevelEnabled:true,bevelSize:.012,bevelThickness:.010,bevelSegments:4,curveSegments:20}),noseMat);nose.position.set(0,-.105,.517);head.add(nose);
+for(const s of [-1,1])ball(head,lipMat,s*.041,-.115,.559,.019,.009,.007);
+tube(head,[[0,-.149,.548],[0,-.207,.539],[0,-.238,.527]],.008,lipMat);
+for(const s of [-1,1])tube(head,[[0,-.238,.527],[s*.075,-.255,.525],[s*.135,-.237,.512]],.008,lipMat);
+// The reference wears purple headphones around the neck, leaving the ears visible.
+// Attach to the torso so the existing head turn and ear motion remain independent.
+const phones=new T.Group();phones.position.set(0,.57,.025);torso.add(phones);
+const phonePurple=mat(0x7650a4),phoneTrim=mat(0xa68bc9);
+const band=[];for(let i=0;i<=24;i++){const a=Math.PI*i/24;band.push([Math.cos(a)*.47,-.025,-Math.sin(a)*.34])}
+tube(phones,band,.052,black);
+for(const s of [-1,1]){
+ const cup=new T.Group();cup.position.set(s*.405,-.07,.15);cup.rotation.z=-s*.18;cup.rotation.y=-s*.32;phones.add(cup);
+ ball(cup,black,0,0,0,.122,.181,.155);
+ ball(cup,phonePurple,s*.060,0,.018,.105,.173,.151);
+ ball(cup,phoneTrim,s*.12,0,.019,.034,.143,.126);
+}
 const arms=[],legs=[];for(const s of [-1,1]){let a=new T.Group();a.position.set(s*.58,.35,0);torso.add(a);ball(a,purple,s*.1,-.27,0,.22,.38,.24);ball(a,fur,s*.1,-.61,.04,.19,.18,.19);arms.push(a);let l=new T.Group();l.position.set(s*.31,1.02,0);root.add(l);ball(l,pants,0,-.36,0,.25,.47,.26);ball(l,shoe,0,-.85,.12,.28,.075,.39);ball(l,black,0,-.76,.13,.27,.14,.38);ball(l,accent,0,-.70,.26,.22,.035,.12);legs.push(l)}
 const tail=new T.Group();tail.position.set(0,1.25,-.35);root.add(tail);
 const tailCurve=new T.CatmullRomCurve3([[0,0,0],[.12,-.03,-.35],[.38,.12,-.65],[.60,.42,-.78],[.65,.77,-.77],[.54,1.02,-.64]].map(p=>new T.Vector3(...p)));
