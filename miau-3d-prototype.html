@@ -1,18 +1,61 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miau 3D — Prototype</title><style>body{margin:0;background:#15162b;color:white;font:16px system-ui}header{padding:14px;text-align:center}#stage{height:65vh}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}button{padding:12px 18px;border:0;border-radius:12px;background:#7653d8;color:white;font-weight:700}button[aria-pressed=true]{background:#d49a38;color:#181022}small{display:block;text-align:center;color:#c6c4d5}</style><header><strong>Miau — reusable 3D character prototype</strong></header><div id="stage"></div><nav><button data-move="idle">Idle</button><button data-move="dance">Dance</button><button data-move="run">Run</button><button data-move="jump">Jump</button><button data-move="slide">Slide</button></nav><small>Prototype: procedural cartoon model and motion tests, not final artwork.</small><script type="module">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miau 3D — Prototype</title><style>body{margin:0;background:#15162b;color:white;font:16px system-ui}header{padding:14px;text-align:center}#stage{height:65vh;position:relative;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}#stage canvas{display:block;touch-action:none}.view{position:absolute;top:8px;right:8px;z-index:1;padding:9px 12px;font-size:12px;background:#333551}small{padding:0 12px}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}button{padding:12px 18px;border:0;border-radius:12px;background:#7653d8;color:white;font-weight:700}button[aria-pressed=true]{background:#d49a38;color:#181022}small{display:block;text-align:center;color:#c6c4d5}</style><header><strong>Miau — reusable 3D character · Prototype 2</strong></header><div id="stage"><button class="view" id="resetView" type="button">Reset view</button></div><nav><button data-move="idle">Idle</button><button data-move="dance">Dance</button><button data-move="run">Run</button><button data-move="jump">Jump</button><button data-move="slide">Slide</button></nav><small>Drag to rotate · Pinch or scroll to zoom. The character stays identical across movements. Procedural model and motion test, not final artwork.</small><script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const scene=new T.Scene();scene.background=new T.Color(0x15162b);const camera=new T.PerspectiveCamera(40,1,.1,100);camera.position.set(0,2.3,7);camera.lookAt(0,1.4,0);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.querySelector('#stage').append(renderer.domElement);
 scene.add(new T.HemisphereLight(0xffffff,0x454267,2));const light=new T.DirectionalLight(0xffffff,2);light.position.set(3,7,5);scene.add(light);
 const mat=(c)=>new T.MeshStandardMaterial({color:c,roughness:.82});const fur=mat(0x9c633e),dark=mat(0x533421),cream=mat(0xf1d5ac),purple=mat(0x7646bd),accent=mat(0xb99aeb),black=mat(0x24212e),pink=mat(0xe995a4),white=mat(0xffffff);
 function ball(parent,m,x,y,z,sx,sy,sz){let o=new T.Mesh(new T.SphereGeometry(1,20,14),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o}
-const root=new T.Group();scene.add(root);const torso=new T.Group();torso.position.y=1.5;root.add(torso);ball(torso,purple,0,0,0,.65,.7,.4);ball(torso,accent,0,-.14,.37,.34,.35,.07);ball(torso,fur,0,.92,0,.59,.56,.48);
-for(const s of [-1,1]){let ear=ball(torso,fur,s*.42,1.37,0,.23,.33,.15);ear.rotation.z=-s*.28;ball(torso,pink,s*.42,1.39,.13,.12,.19,.05);ball(torso,white,s*.22,1.01,.44,.18,.22,.09);ball(torso,black,s*.22,1.01,.52,.095,.13,.04);ball(torso,dark,s*.29,1.13,.48,.045,.065,.025);ball(torso,black,s*.57,.88,0,.18,.27,.22);ball(torso,accent,s*.57,.88,.19,.15,.23,.08)}
-ball(torso,cream,0,.74,.45,.3,.19,.14);ball(torso,pink,0,.8,.59,.11,.07,.06);
-const arms=[],legs=[];for(const s of [-1,1]){let a=new T.Group();a.position.set(s*.58,.35,0);torso.add(a);ball(a,purple,s*.1,-.27,0,.22,.38,.24);ball(a,fur,s*.1,-.61,.04,.19,.18,.19);arms.push(a);let l=new T.Group();l.position.set(s*.31,1.02,0);root.add(l);ball(l,dark,0,-.38,0,.25,.48,.27);ball(l,accent,0,-.78,.15,.28,.15,.4);legs.push(l)}
-const tail=new T.Group();tail.position.set(0,1.25,-.35);root.add(tail);for(let i=0;i<5;i++)ball(tail,i%2?dark:fur,.1+i*.09,.06+i*.15,-.1-i*.1,.16,.18,.17);
+const root=new T.Group();scene.add(root);const torso=new T.Group();torso.position.y=1.5;root.add(torso);
+const pants=mat(0x313548),shoe=mat(0xede8f5),iris=mat(0x8aad58),seam=mat(0x503489);
+function tube(parent,points,radius,material){let curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));let o=new T.Mesh(new T.TubeGeometry(curve,24,radius,8,false),material);parent.add(o);return o}
+ball(torso,purple,0,0,0,.65,.7,.4);
+ball(torso,purple,0,.44,-.19,.48,.30,.33);
+ball(torso,seam,0,-.18,.34,.36,.19,.075);
+ball(torso,purple,0,-.15,.39,.32,.16,.06);
+for(const s of [-1,1])tube(torso,[[s*.14,.46,.38],[s*.17,.20,.43],[s*.15,.05,.43]],.018,accent);
+const head=new T.Group();head.position.set(0,.89,0);torso.add(head);
+ball(head,fur,0,0,0,.60,.55,.50);
+ball(head,fur,-.25,-.12,.13,.34,.35,.37);ball(head,fur,.25,-.12,.13,.34,.35,.37);
+const ears=[],eyes=[];
+function earShape(parent,material,scale,z){const sh=new T.Shape();sh.moveTo(-.19,-.09);sh.quadraticCurveTo(-.18,.16,-.025,.41);sh.quadraticCurveTo(.035,.48,.085,.36);sh.quadraticCurveTo(.23,.08,.20,-.09);sh.closePath();const g=new T.ExtrudeGeometry(sh,{depth:.075,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.045,bevelThickness:.045,curveSegments:12});const m=new T.Mesh(g,material);m.scale.setScalar(scale);m.position.z=z;parent.add(m);return m}
+for(const s of [-1,1]){
+const ear=new T.Group();ear.position.set(s*.39,.35,-.06);head.add(ear);ear.rotation.z=-s*.27;earShape(ear,fur,1,0);earShape(ear,pink,.66,.085);ears.push(ear);
+const eye=new T.Group();eye.position.set(s*.23,.10,.435);eye.rotation.y=s*.18;head.add(eye);eyes.push(eye);
+ball(eye,dark,0,0,0,.198,.205,.09);ball(eye,cream,0,0,.041,.174,.177,.085);
+ball(eye,iris,-s*.012,0,.103,.119,.144,.045);ball(eye,black,-s*.012,0,.137,.045,.112,.025);
+ball(eye,white,-.037,.055,.157,.037,.041,.014);ball(eye,white,.036,-.038,.15,.016,.018,.008);
+tube(head,[[s*.13,.31,.43],[s*.23,.35,.41],[s*.35,.28,.39]],.023,dark);
+for(let j=0;j<2;j++)tube(head,[[s*.53,.06-j*.12,.20],[s*.50,.04-j*.12,.34],[s*.40,-.015-j*.12,.43]],.025,dark);
+ball(head,cream,s*.135,-.19,.43,.19,.15,.16);
+for(let j=0;j<3;j++){ball(head,dark,s*(.17+j*.037),-.19+(j%2)*.04,.575,.012,.012,.012);tube(head,[[s*.22,-.18+j*.045,.55],[s*.48,-.21+j*.07,.60],[s*.73,-.25+j*.10,.54]],.008,cream)}
+ball(head,black,s*.59,-.03,-.025,.15,.24,.23);ball(head,accent,s*.64,-.03,-.025,.14,.20,.18);
+}
+for(const s of [-1,0,1])tube(head,[[s*.15,.50,.20],[s*.13,.43,.34],[s*.065,.34,.44]],.026,dark);
+ball(head,cream,0,-.33,.36,.21,.13,.17);
+ball(head,pink,0,-.12,.58,.105,.065,.055);
+tube(head,[[0,-.16,.616],[0,-.235,.59],[-.09,-.263,.56],[-.16,-.23,.54]],.013,dark);
+tube(head,[[0,-.235,.59],[.09,-.263,.56],[.16,-.23,.54]],.013,dark);
+const band=[];for(let i=0;i<=18;i++){const a=Math.PI*i/18;band.push([Math.cos(a)*.65,Math.sin(a)*.62-.03,-.19])}tube(head,band,.045,black);
+const arms=[],legs=[];for(const s of [-1,1]){let a=new T.Group();a.position.set(s*.58,.35,0);torso.add(a);ball(a,purple,s*.1,-.27,0,.22,.38,.24);ball(a,fur,s*.1,-.61,.04,.19,.18,.19);arms.push(a);let l=new T.Group();l.position.set(s*.31,1.02,0);root.add(l);ball(l,pants,0,-.36,0,.25,.47,.26);ball(l,shoe,0,-.85,.12,.28,.075,.39);ball(l,black,0,-.76,.13,.27,.14,.38);ball(l,accent,0,-.70,.26,.22,.035,.12);legs.push(l)}
+const tail=new T.Group();tail.position.set(0,1.25,-.35);root.add(tail);
+const tailCurve=new T.CatmullRomCurve3([[0,0,0],[.12,-.03,-.35],[.38,.12,-.65],[.60,.42,-.78],[.65,.77,-.77],[.54,1.02,-.64]].map(p=>new T.Vector3(...p)));
+const tailGeo=new T.TubeGeometry(tailCurve,48,.115,12,false);
+tailGeo.clearGroups();for(let i=0;i<48;i++)tailGeo.addGroup(i*12*6,12*6,Math.floor(i/5)%2);
+tail.add(new T.Mesh(tailGeo,[fur,dark]));const tip=tailCurve.getPoint(1);ball(tail,dark,tip.x,tip.y,tip.z,.115,.115,.115);
 const floor=new T.Mesh(new T.CircleGeometry(2.5,48),mat(0x282a48));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;scene.add(floor);
-let move='idle',blend=0,last=performance.now();const buttons=[...document.querySelectorAll('button')];function select(m){move=m;blend=0;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.move===m)))}buttons.forEach(b=>b.onclick=()=>select(b.dataset.move));select('idle');
+let move='idle',blend=0,last=performance.now();const buttons=[...document.querySelectorAll('button[data-move]')];function select(m){move=m;blend=0;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.move===m)))}buttons.forEach(b=>b.onclick=()=>select(b.dataset.move));select('idle');
+// Orbit camera independently of the animated character, including touch and pinch.
+const canvas=renderer.domElement, target=new T.Vector3(0,1.55,0), pointers=new Map();
+let yaw=0,pitch=.12,radius=7.4;
+function updateView(){const cp=Math.cos(pitch);camera.position.set(target.x+radius*Math.sin(yaw)*cp,target.y+radius*Math.sin(pitch),target.z+radius*Math.cos(yaw)*cp);camera.lookAt(target)}
+const clamp=T.MathUtils.clamp;
+function pinch(){const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+canvas.addEventListener('pointermove',e=>{const old=pointers.get(e.pointerId);if(!old)return;const before=pointers.size===2?pinch():0;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){yaw-=(e.clientX-old.x)*.009;pitch=clamp(pitch+(e.clientY-old.y)*.007,-.75,1.2)}else if(pointers.size===2){const after=pinch();if(before>0&&after>0)radius=clamp(radius*before/after,3.3,12)}updateView()});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>pointers.delete(e.pointerId));
+canvas.addEventListener('wheel',e=>{e.preventDefault();radius=clamp(radius*Math.exp(e.deltaY*.001),3.3,12);updateView()},{passive:false});
+document.querySelector('#resetView').onclick=()=>{yaw=0;pitch=.12;radius=7.4;updateView()};updateView();
 function resize(){let el=document.querySelector('#stage');renderer.setSize(el.clientWidth,el.clientHeight);camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 function frame(now){requestAnimationFrame(frame);const t=now/1000;const dt=Math.min((now-last)/1000,.1);last=now;blend=Math.min(1,blend+dt*3);let v=blend;const p=move==='dance'?Math.sin(t*5):0,run=move==='run'?Math.sin(t*10):0;const targetY=move==='jump'?Math.max(0,Math.sin(t*3))*1.05:0;root.position.y+=(targetY-root.position.y)*Math.min(1,dt*9);root.rotation.y+=( (move==='dance'?Math.sin(t*2)*.28:0)-root.rotation.y)*Math.min(1,dt*6);torso.rotation.z+=((move==='dance'?p*.17:move==='slide'?.6:0)-torso.rotation.z)*Math.min(1,dt*7);torso.position.y+=( (move==='slide'?.95:1.5)+(move==='dance'?Math.abs(p)*.08:0)-torso.position.y)*Math.min(1,dt*7);
 arms.forEach((a,i)=>{let s=i?1:-1;let target=move==='dance'?s*.9+p*.65:move==='run'?s*run*.85:move==='jump'?s*2.4:move==='slide'?s*.4:s*.12;a.rotation.x+=(target-a.rotation.x)*Math.min(1,dt*9);a.rotation.z+=( (move==='dance'?s*.4:0)-a.rotation.z)*Math.min(1,dt*9)});
-legs.forEach((l,i)=>{let s=i?1:-1;let target=move==='run'?s*run*.85:move==='dance'?s*p*.42:move==='slide'?-1.05:0;l.rotation.x+=(target-l.rotation.x)*Math.min(1,dt*9)});tail.rotation.z=Math.sin(t*3)*.23;renderer.render(scene,camera)}requestAnimationFrame(frame);
+legs.forEach((l,i)=>{let s=i?1:-1;let target=move==='run'?s*run*.85:move==='dance'?s*p*.42:move==='slide'?-1.05:0;l.rotation.x+=(target-l.rotation.x)*Math.min(1,dt*9)});const cycle=t%4.7;const blink=cycle<.18?1-.96*Math.sin(Math.PI*cycle/.18):1;eyes.forEach(e=>e.scale.y=blink);ears.forEach((e,i)=>{const s=i?1:-1;e.rotation.z=-s*.27+s*.09*Math.sin(t*1.4+i)*Math.pow(Math.max(0,Math.sin(t*.7+i)),6)});head.rotation.y=Math.sin(t*.9)*.035;tail.rotation.y=Math.sin(t*2.1)*.32;tail.rotation.z=Math.sin(t*2.8)*.13;renderer.render(scene,camera)}requestAnimationFrame(frame);
 </script></html>
