@@ -856,6 +856,7 @@ function openDance(mode=activeChapter().subject){if(!accountUid||$("academyMain"
  poseDance(0,"idle");for(const m of danceModes()){const b=danceAction(danceModeName(m),m==="math"?"🔢":m==="history"?"🏛️":"🎲",()=>openDance(m),true);b.setAttribute("aria-pressed",String(m===danceMode));$("danceSubjects").append(b)}$("danceLobbyActions").append(danceAction(C.play,"🎵",()=>startDance(danceMode),false,"dance-play"),danceAction(C.back,"↩",home,true));updateDanceScore();window.scrollTo(0,0)}
 function startDance(mode){if(!accountUid||navView!=="game"||danceGame&&!danceGame.finished)return;const plan=dancePlan(mode);if(!plan.length)return;const id=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);
  danceGame={id,uid:accountUid,mode,plan,moves:danceShuffle(Array.from({length:10},(_,i)=>i)),index:0,score:0,streak:0,best:0,earned:0,previousBest:danceBest(mode),phase:"dance",remaining:0,last:0,finished:false,seen:new Set()};
+ saveDance(danceGame,false);
  const C=danceCopy;screen.innerHTML='<section class="panel dance-panel"><div class="dance-heading"><div class="dance-heading-title tag" id="danceRound"></div></div>'+danceStage()+'<div id="danceTiming" class="dance-timer-row" hidden><progress id="danceBar" max="1" value="1" aria-label="'+C.timer+'"></progress><strong id="danceSeconds"></strong></div><div id="danceQuestion" class="dance-question"></div><div class="dance-choices" id="danceChoices"></div><div id="danceFeedback" class="dance-feedback" role="status" hidden></div><div class="dance-controls" id="danceActions"></div></section>';
  updateDanceScore();beginDanceRound();if(danceTimer!==null)clearInterval(danceTimer);danceTimer=setInterval(danceTick,80);window.scrollTo(0,0)}
 function danceClock(ms){const g=danceGame;g.remaining=ms;g.last=performance.now()}
@@ -1230,7 +1231,7 @@ window.miauAccounts={
 };
 </script><script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, reload, getIdToken, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, doc, getDocFromServer, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, doc, getDocFromServer, getDocsFromServer, setDoc, updateDoc, onSnapshot, collection, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 // Public Firebase web configuration. No Analytics or Admin SDK credentials.
 const firebaseConfig = {
   "apiKey": "AIzaSyB8yVEOXX_GTMyqn1so-IZp1wdtzK5CiuI",
@@ -1318,12 +1319,78 @@ window.addEventListener("online",()=>{if(cloudScope)scheduleCloud(cloudScope,0)}
 
 function profileRef(u){return doc(db,"profiles",u.uid)}
 async function createProfile(u,name){if(name.length<1||name.length>32)throw new Error("invalid nick");await setDoc(profileRef(u),{nick:name,email:u.email,status:"pending",createdAt:serverTimestamp()})}
+
+function adminStatsPanel(uid){
+ const pl=document.documentElement.lang==="pl", tr=(a,b)=>pl?a:b;
+ const box=document.createElement("details"), summary=document.createElement("summary"), body=document.createElement("div");
+ box.className="admin-user-stats";box.style.marginTop="12px";
+ summary.textContent=tr("Statystyki użytkownika","User statistics");summary.style.cursor="pointer";summary.style.fontWeight="700";box.append(summary,body);
+ const el=(tag,value,cls)=>{const x=document.createElement(tag);if(value!==undefined)x.textContent=String(value);if(cls)x.className=cls;return x};
+ const pct=(a,b)=>b?Math.round(a*100/b)+"%":"—";
+ let loaded=false, loading=false;
+ async function load(){
+  if(loading)return;loading=true;body.replaceChildren(el("p",tr("Pobieranie statystyk…","Loading statistics…")));
+  try{
+   const snap=await getDocsFromServer(collection(db,"profiles",uid,"learningSessions"));
+   if(!box.isConnected)return;
+   const docs=snap.docs.map(d=>d.data()), {stats:S,progress:P}=aggregateSessions(docs);
+   const days=Object.entries(S.days).sort(([a],[b])=>b.localeCompare(a)), daySum=k=>days.reduce((n,[,d])=>n+count(d[k]),0);
+   const topics=Object.values(S.topics), topicSum=k=>topics.reduce((n,t)=>n+count(t[k]),0);
+   const games=Object.values(S.danceGames), maxBest=games.reduce((n,g)=>Math.max(n,count(g.best)),0);
+   const rounds=[];
+   for(const c of chapters){
+    const starts=new Set(S.masteryEvents.filter(t=>t.kind==="round-start"&&t.chapterId===c.id).map(t=>t.round));
+    let n=1;while(starts.has(n+1))n++;
+    for(let r=1;r<=n;r++){
+     const archive=S.masteryEvents.find(t=>t.kind==="round-start"&&t.chapterId===c.id&&t.round===r+1&&Array.isArray(t.lessonIds));
+     const ids=[...new Set(archive?archive.lessonIds.filter(i=>Number.isSafeInteger(i)&&i>=0):c.lessonIds.filter(i=>lessons[i]))];
+     const paws=ids.reduce((sum,i)=>sum+Math.min(5,count(r===1?P[i]?.paws:S.roundPaws["r:"+r+":"+i])),0);
+     const tests=S.tests.filter(t=>t.chapterId===c.id&&roundNumber(t.round)===r);
+     const silver=tests.some(passedTest),gold=tests.some(t=>passedTest(t)&&t.correct===t.total);
+     const bronze=(ids.length>0&&paws>=ids.length*5)||S.masteryEvents.some(t=>t.kind==="round-paws"&&t.chapterId===c.id&&t.round===r)||silver;
+     rounds.push({paws,bronze,silver,gold});
+    }
+   }
+   const paws=rounds.reduce((n,r)=>n+r.paws,0), bronze=rounds.filter(r=>r.bronze).length,silver=rounds.filter(r=>r.silver).length,gold=rounds.filter(r=>r.gold).length;
+   const xp=paws*10+bronze*50+silver*100+gold*50,level=[0,100,250,500,1000].filter(t=>xp>=t).length;
+   body.replaceChildren();
+   const section=(heading)=>{const x=el("section");x.style.marginTop="16px";x.append(el("h3",heading));body.append(x);return x};
+   const metrics=(host,items)=>{const grid=el("div",undefined,"grid");for(const [label,value] of items){const card=el("div",undefined,"metric-card");card.append(el("div",label,"metric-label"),el("div",value,"metric-value"));grid.append(card)}host.append(grid)};
+   if(!docs.length)body.append(el("p",tr("Nie ma jeszcze zapisanej aktywności.","No recorded activity yet.")));
+   const activity=section(tr("Aktywność","Activity"));
+   const last=days.find(([,d])=>d.visits||d.seconds||d.solved)?.[0];
+   const lastSync=docs.reduce((n,d)=>Math.max(n,d.updatedAt?.toMillis?.()||0),0);
+   const fmtTime=s=>Math.floor(s/3600)+" h "+Math.floor(s%3600/60)+" min";
+   metrics(activity,[[tr("Ostatni dzień aktywności","Last active day"),last||"—"],[tr("Ostatni zapis w chmurze","Last cloud update"),lastSync?new Date(lastSync).toLocaleString(pl?"pl-PL":"en-GB"):"—"],[tr("Otwarcia aplikacji","App sessions"),daySum("visits")],[tr("Dni aktywności","Active days"),days.filter(([,d])=>d.seconds||d.solved||d.visits).length],[tr("Czas aktywny (szac.)","Active time (est.)"),fmtTime(daySum("seconds"))]]);
+   activity.append(el("p",tr("Otwarcia to sesje aplikacji, nie logowania. Czas jest szacowany na podstawie aktywności strony.","Sessions are app openings, not logins. Time is estimated from page activity."),"metric-note"));
+   const learning=section(tr("Postępy w nauce","Learning progress"));
+   metrics(learning,[[tr("Rozwiązane zadania","Solved exercises"),topicSum("solved")],[tr("Próby odpowiedzi","Answer attempts"),topicSum("attempts")],[tr("Poprawne odpowiedzi","Correct answers"),pct(topicSum("solved"),topicSum("attempts"))],[tr("Samodzielnie","Solved independently"),topicSum("independent")],[tr("Z pomocą","Solved with help"),topicSum("help")],[tr("Poprawne za pierwszym razem","Correct on first try"),topicSum("firstTry")],[tr("Zaliczone testy działów","Passed unit tests"),S.tests.filter(passedTest).length]]);
+   learning.append(el("p",tr("Skuteczność = poprawne odpowiedzi / wszystkie próby w ćwiczeniach. Wyniki gry są osobno.","Accuracy = correct answers / all exercise attempts. Game results are separate."),"metric-note"));
+   const categories=section(tr("Skuteczność według tematu","Accuracy by topic"));
+   for(const c of chapters){categories.append(el("h4",subjectName(c)+" · "+c.title));for(const i of c.lessonIds){if(!lessons[i])continue;const t=S.topics[i]||{};const line=el("div",undefined,"lab");line.append(el("strong",lessons[i].title),el("p",tr("Próby: ","Attempts: ")+count(t.attempts)+" · "+tr("Poprawne: ","Correct: ")+count(t.solved)+" · "+pct(count(t.solved),count(t.attempts))+" · "+tr("Z pomocą: ","With help: ")+count(t.help)));categories.append(line)}}
+   const game=section("Miau Dance");
+   metrics(game,[[tr("Zarejestrowane rozgrywki","Recorded games"),games.length],[tr("Zakończone rozgrywki","Finished games"),games.filter(g=>g.finished).length],[tr("Rekord serii","Best streak"),maxBest],[tr("Nagrody z gry","Game rewards"),games.reduce((n,g)=>n+count(g.earned),0)],[tr("Poprawne odpowiedzi w grze","Correct game answers"),games.reduce((n,g)=>n+count(g.score),0)]]);
+   const modes=[...new Set([...danceModes(),...games.map(g=>g.mode)])].map(mode=>({mode,items:games.filter(g=>g.mode===mode)})).sort((a,b)=>b.items.length-a.items.length);
+   for(const m of modes){const name=danceModes().includes(m.mode)?danceModeName(m.mode):m.mode;game.append(el("p",name+" · "+m.items.length+" "+tr("rozgrywek","games")+" · "+tr("rekord: ","best: ")+m.items.reduce((n,g)=>Math.max(n,count(g.best)),0)))}
+   game.append(el("p",tr("Starsze rozgrywki bez zapisanego wyniku mogą nie być uwzględnione.","Older games without a saved result may not be included."),"metric-note"));
+   const achievements=section(tr("Poziom i osiągnięcia","Level and achievements"));
+   metrics(achievements,[[tr("Poziom","Level"),level+" · "+masteryCopy.levels[level-1]],["XP",xp],[tr("Łapki w nauce","Learning paws"),paws],[tr("Brązowe trofea","Bronze trophies"),bronze],[tr("Srebrne trofea","Silver trophies"),silver],[tr("Złote trofea","Gold trophies"),gold]]);
+   const history=section(tr("Ostatnie 7 dni","Last 7 days"));
+   for(let offset=0;offset<7;offset++){const date=new Date();date.setDate(date.getDate()-offset);const key=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0"),v=S.days[key]||{};history.append(el("p",key+" · "+count(v.visits)+" "+tr("otwarć","sessions")+" · "+fmtTime(count(v.seconds))+" · "+count(v.solved)+" "+tr("zadań","exercises")))}
+   body.append(button(tr("Odśwież statystyki","Refresh statistics"),load));loaded=true;
+  }catch(e){body.replaceChildren(el("p",tr("Nie udało się pobrać statystyk. Sprawdź dostęp i połączenie.","Unable to load statistics. Check access and connection.")),button(tr("Ponów","Retry"),load));}
+  finally{loading=false}
+ }
+ box.addEventListener("toggle",()=>{if(box.open&&!loaded)load()});
+ return box;
+}
+
 function showAdmin(u,ownProfile){showSigned("Panel administratora");if(ownProfile?.status==="approved")window.miauNavSet("admin");notify("Zatwierdzaj wyłącznie znane Ci konta. Usuwanie kont Firebase Authentication wykonuj w konsoli. Twoje postępy ćwiczeń są oddzielone od postępów uczniów.");
 controls.prepend(button(ownProfile?.status==="approved"?"Wróć do MiauMatyki":"Aktywuj własny profil do ćwiczeń",async()=>{
  if(!ownProfile){const name=window.prompt("Twój nick do ćwiczeń",u.displayName||"Administrator")?.trim();if(!name||name.length>32)return;await createProfile(u,name)}
  if(ownProfile?.status!=="approved")await updateDoc(profileRef(u),{status:"approved"});
  await watch(u);
-}));adminStop=onSnapshot(collection(db,"profiles"),snapshot=>{adminList.replaceChildren();snapshot.forEach(d=>{const p=d.data(),row=document.createElement("article"),title=document.createElement("strong"),detail=document.createElement("p");row.className="panel";title.textContent=p.nick;detail.textContent=p.email+" · "+(p.createdAt?.toDate?.().toLocaleDateString("pl-PL")||"")+" · "+({pending:"Oczekuje",approved:"Aktywne",blocked:"Zablokowane"}[p.status]||"Nieznany status");row.append(title,detail);if(d.id===u.uid){const self=document.createElement("small");self.textContent="Twoje konto · administrator";row.append(self)}else for(const [label,status] of [["Zatwierdź","approved"],["Zablokuj","blocked"]])if(p.status!==status)row.append(button(label,()=>updateDoc(d.ref,{status})));adminList.append(row)})},()=>notify("Nie udało się pobrać listy kont."))}
+}));adminStop=onSnapshot(collection(db,"profiles"),snapshot=>{adminList.replaceChildren();snapshot.forEach(d=>{const p=d.data(),row=document.createElement("article"),title=document.createElement("strong"),detail=document.createElement("p");row.className="panel";title.textContent=p.nick;detail.textContent=p.email+" · "+(p.createdAt?.toDate?.().toLocaleDateString("pl-PL")||"")+" · "+({pending:"Oczekuje",approved:"Aktywne",blocked:"Zablokowane"}[p.status]||"Nieznany status");row.append(title,detail);if(d.id===u.uid){const self=document.createElement("small");self.textContent="Twoje konto · administrator";row.append(self)}else for(const [label,status] of [["Zatwierdź","approved"],["Zablokuj","blocked"]])if(p.status!==status)row.append(button(label,()=>updateDoc(d.ref,{status})));row.append(adminStatsPanel(d.id));adminList.append(row)})},()=>notify("Nie udało się pobrać listy kont."))}
 async function watch(u,preferAdmin=false){const id=++generation;stop();lock();$("accountAdmin").hidden=true;notify("");if(!u){setMode("login");window.miauEndLaunch();return}window.miauBeginLaunch();showSigned("Sprawdzamy konto");try{await reload(u);await getIdToken(u,true);if(id!==generation)return;
 if(!u.emailVerified){showSigned("Potwierdź swój e-mail");notify("Otwórz link w wiadomości e-mail, a potem wróć tutaj.");controls.prepend(button("E-mail już potwierdzony",()=>watch(u)),button("Wyślij link ponownie",async()=>{await sendEmailVerification(u);notify("Link wysłany.")}));return}
 const admin=await getDocFromServer(doc(db,"admins",u.uid));if(id!==generation)return;
