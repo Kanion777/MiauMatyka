@@ -474,10 +474,11 @@ body.game-view #academyMain>.hero,body.game-view #installApp,body.game-view head
 /* Miau Dance: animated, layered disco stage; character stays independent. */
 .dance-stage{height:clamp(170px,34dvh,270px);background:#100b28;isolation:isolate}
 .dance-stage::before,.dance-stage::after{content:none}
-.dance-disco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 30%,#50317e 0%,#1b123c 62%,#100b28 100%);transition:filter .55s ease,opacity .55s ease}
+.dance-disco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#100b28 url("miau-dance-stage-v1.svg") center center/100% 100% no-repeat;background-image:url("miau-dance-stage-v1.svg"),radial-gradient(ellipse at 50% 30%,#50317e 0%,#1b123c 62%,#100b28 100%);transition:filter .55s ease,opacity .55s ease}
+.dance-disco-floor{display:none}
 .dance-disco-glow{position:absolute;inset:-25%;background:radial-gradient(ellipse at 20% 30%,#fa4fc76b,transparent 36%),radial-gradient(ellipse at 80% 25%,#21dfff70,transparent 37%),radial-gradient(ellipse at 50% 75%,#8657ff9c,transparent 45%);animation:miauDiscoGlow 8s ease-in-out infinite alternate}
 @keyframes miauDiscoGlow{from{transform:translate(-5%,-3%) scale(1)}to{transform:translate(5%,4%) scale(1.13)}}
-.dance-disco-beam{position:absolute;top:-8%;left:var(--left);width:43%;height:100%;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(to bottom,var(--beam),transparent 91%);opacity:.65;animation:miauDiscoSweep var(--speed) var(--delay) ease-in-out infinite alternate}
+.dance-disco-beam{position:absolute;top:-8%;left:var(--left);width:43%;height:100%;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(to bottom,var(--beam),transparent 91%);opacity:.45;animation:miauDiscoSweep var(--speed) var(--delay) ease-in-out infinite alternate}
 @keyframes miauDiscoSweep{from{transform:translateX(-50%) rotate(-32deg)}to{transform:translateX(-50%) rotate(32deg)}}
 .dance-disco-floor{position:absolute;left:-32%;right:-32%;bottom:-30%;height:74%;transform:perspective(170px) rotateX(42deg);transform-origin:center 45%;background:repeating-linear-gradient(90deg,transparent 0 29px,#ffffff54 30px 31px),repeating-linear-gradient(0deg,transparent 0 24px,#ffffff54 25px 26px),conic-gradient(from 90deg,#e85cbf 25%,#6636c0 0 50%,#2cbad8 0 75%,#7849e7 0) 0 0/62px 52px;box-shadow:0 -4px 38px #ad66ff80;animation:miauDiscoFloor 6s ease-in-out infinite alternate}
 @keyframes miauDiscoFloor{from{filter:hue-rotate(0deg) brightness(.78)}to{filter:hue-rotate(85deg) brightness(1.15)}}
